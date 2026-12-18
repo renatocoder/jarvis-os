@@ -1,0 +1,9 @@
+[Desktop Entry]
+Name=Jarvis
+Comment=Central e Painel do Jarvis (app desktop)
+Exec=flatpak run com.google.Chrome --app=http://127.0.0.1:3100/central.html
+Icon=jarvis
+Type=Application
+Terminal=false
+StartupWMClass=chrome-127.0.0.1__central.html-Default
+Categories=Utility;

@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jarvis · Voz</title>
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="stylesheet" href="/obsidiana.css">
+<style>
+.tela-voz .app{min-height:100dvh;display:flex;flex-direction:column}.tela-voz .corpo{flex:1}.voz-layout{display:grid;grid-template-columns:minmax(16.5rem,.85fr) minmax(0,1.4fr);gap:var(--space-6);align-items:start;max-width:64rem;margin:0 auto}.pop{display:grid;justify-items:center;gap:var(--space-3);text-align:center}.pop-top{width:100%;display:flex;flex-wrap:wrap;justify-content:space-between;gap:var(--space-2)}.palco{position:relative;width:min(100%,16rem);aspect-ratio:1;display:grid;place-items:center}.arco{position:absolute;inset:var(--space-3);border:.125rem solid var(--controle);border-top-color:var(--ciano);border-bottom-color:var(--ciano);border-radius:50%;transform:rotate(var(--arco,30deg));opacity:var(--forca,.35);pointer-events:none}#arco.falando{border-color:var(--ciano);opacity:1;animation:voz-falando 900ms ease-in-out infinite alternate}#esfera{position:absolute;width:100%;height:100%;pointer-events:none}#fase-texto{font-size:1.5rem}#voz.parado #arco{border-color:var(--controle);opacity:1;animation-play-state:paused}#voz.parado #fase-texto{color:var(--texto-secundario)}#conexao.ok{color:var(--ciano);border-color:var(--ciano)}.acoes svg{width:1rem;height:1rem}.transcricao>.linha{display:block;padding:var(--space-5)}.fala{margin-top:var(--space-2);white-space:pre-wrap;overflow-wrap:anywhere}#acao-status{min-height:1.5rem;font-size:.875rem;color:var(--ciano);overflow-wrap:anywhere}#acao-status:empty{display:none}#acao-status.erro{color:var(--texto);background:var(--elevado);border:1px solid var(--controle);border-radius:var(--radius-card)}
+@keyframes voz-falando{to{transform:rotate(var(--arco,30deg)) scale(1.04)}}
+@media(max-width:1000px){.voz-layout{grid-template-columns:minmax(0,1fr);gap:var(--space-5)}}
+@media(prefers-reduced-motion:reduce){#arco.falando{animation:none}}
+</style>
+</head>
+<body class="tela-obsidiana tela-voz">
+<div class="app">
+<header><a class="marca" href="/central.html" aria-label="Jarvis Central">JARVIS</a><span class="selo" id="conexao" role="status">Conectando…</span><div class="relogio"><time id="hora"></time><span class="mono" id="data">Brasília</span></div></header>
+<div class="corpo">
+<script src="/menu.js"></script>
+<main>
+<div class="titulo"><div><h1>Voz</h1><p>Converse com o Jarvis pelo microfone</p></div></div>
+<div class="voz-layout">
+<section class="card-hero pop parado" id="voz" aria-labelledby="fase-texto">
+  <div class="pop-top mono"><span>Assistente local</span><span id="fase-rotulo">Indisponível</span></div>
+  <div class="palco"><div class="arco" id="arco" aria-hidden="true"></div><canvas id="esfera" width="600" height="600" role="img" aria-label="Esfera de partículas brancas do Jarvis"></canvas></div>
+  <h2 class="fase" id="fase-texto" role="status">Em espera</h2>
+  <p class="microfone" id="microfone">Consultando a voz…</p>
+  <div class="acoes">
+    <button class="btn-secondary" type="button" id="pausar" aria-label="Pausar" title="Pausar" disabled><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 5v14M16 5v14"/></svg>Pausar</button>
+    <button class="btn-primary" type="button" id="ouvir" aria-label="Ouvir" title="Ouvir" disabled><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>Ouvir</button>
+  </div>
+</section>
+<div class="card lista-agrupada transcricao">
+  <section class="linha" aria-labelledby="t-ouvi"><h2 id="t-ouvi">Ouvi</h2><p class="fala" id="ouvi">Nenhuma fala ouvida. Escolha Ouvir para começar.</p></section>
+  <section class="linha" aria-labelledby="t-resposta"><h2 id="t-resposta">Resposta</h2><p class="fala" id="resposta">A resposta aparece aqui depois da sua fala.</p></section>
+  <p class="linha" id="acao-status" role="status"></p>
+</div>
+</div>
+</main>
+</div>
+<footer class="mono" id="atualizado">Aguardando leitura da voz</footer>
+</div>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const TZ = 'America/Sao_Paulo';
+async function api(url, corpo) {
+  const r = await fetch(url, {cache:'no-store',signal:AbortSignal.timeout(5000), ...(corpo === undefined ? {} : {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(corpo)})});
+  const texto = await r.text();
+  let j; try { j = JSON.parse(texto); } catch { throw new Error('Resposta inválida do Jarvis'); }
+  if (r.status !== 200) throw new Error(j.error || 'Jarvis indisponível');
+  return j;
+}
+// Mesma fórmula de Fibonacci da Central; parâmetros da tabela do DESIGN-DESKTOP.md.
+function esfera(n,raio,giro,ruido,brilho,semente,centro) {
+  let s=semente; const rnd=() => (s=(s*16807)%2147483647)/2147483647;
+  const ouro=Math.PI*(3-Math.sqrt(5)),pts=[];
+  for (let i=0;i<n;i++) {
+    const y=1-(i/(n-1))*2,r=Math.sqrt(1-y*y),th=ouro*i+giro;
+    const x=Math.cos(th)*r,z=Math.sin(th)*r,k=raio*(1+(rnd()-.5)*ruido);
+    const frente=(z+1)/2,tam=1.2+frente*2.2*rnd(),op=Math.min(1,(.18+frente*.8)*brilho);
+    pts.push({x:centro+x*k,y:centro+y*k,tam,op,z});
+  }
+  return pts.sort((a,b) => a.z-b.z);
+}
+const FASES={
+  espera:{n:320,r:62,ruido:.10,brilho:.45,arco:30,forca:.35,rotulo:'Em espera',texto:'Em espera'},
+  ouvindo:{n:560,r:84,ruido:.22,brilho:1,arco:70,forca:.9,rotulo:'Ouvindo',texto:'Ouvindo'},
+  pensando:{n:560,r:74,ruido:.06,brilho:.8,arco:120,forca:.7,rotulo:'Processando',texto:'Pensando'},
+  falando:{n:620,r:88,ruido:.34,brilho:1,arco:50,forca:1,rotulo:'Falando',texto:'Falando'}
+};
+let fase=null, disponivel=false, enviando=false, quadro=0, nivelAlvo=0, nivel=0, ultimaImagem=null;
+const reduz=window.matchMedia('(prefers-reduced-motion: reduce)');
+const canvas=$('esfera'),ctx=canvas.getContext('2d');
+function desenhar(tempo=0) {
+  if (!ctx) return;
+  ctx.setTransform(2,0,0,2,0,0);ctx.clearRect(0,0,300,300);
+  const p=FASES[fase] || FASES.espera;
+  const giro=reduz.matches || !fase ? 0 : tempo*.00016;
+  nivel+=(nivelAlvo-nivel)*.3;
+  let raio=p.r,ruido=p.ruido;
+  if (!reduz.matches && fase==='ouvindo') { raio*=1+.32*nivel; ruido+=.18*nivel; }
+  const brilho=fase ? p.brilho : p.brilho*.15;
+  for (const pt of esfera(p.n,raio,giro,ruido,brilho,17,150)) {
+    ctx.fillStyle='rgba(255,255,255,'+pt.op+')';ctx.shadowColor='rgba(255,255,255,'+pt.op+')';ctx.shadowBlur=pt.tam*2;
+    ctx.beginPath();ctx.arc(pt.x,pt.y,pt.tam/2,0,Math.PI*2);ctx.fill();
+  }
+}
+function animar(t) { desenhar(t); if (!reduz.matches && fase) quadro=requestAnimationFrame(animar); }
+function movimento() { cancelAnimationFrame(quadro); if (reduz.matches || !fase) desenhar(0); else quadro=requestAnimationFrame(animar); }
+reduz.addEventListener('change',movimento);movimento();
+function botoes() { for (const id of ['pausar','ouvir']) $(id).disabled=!disponivel || enviando; }
+function renderVoz(d) {
+  disponivel=d?.daemon===true && Object.hasOwn(FASES,d.fase);
+  fase=disponivel ? d.fase : null;
+  nivelAlvo=fase==='ouvindo' && !d.mudo ? Math.min(1,Math.max(0,Number(d.nivel)||0)) : 0;
+  if (fase!=='ouvindo') nivel=0;
+  const p=FASES[fase] || FASES.espera;
+  $('conexao').textContent=d?.daemon===true ? 'Voz conectada' : d?.daemon===false ? 'Voz desligada' : 'Jarvis indisponível';
+  $('conexao').classList.toggle('ok',d?.daemon===true);
+  $('voz').classList.toggle('parado',!disponivel);
+  $('arco').style.setProperty('--arco',p.arco+'deg');$('arco').style.setProperty('--forca',fase ? p.forca : .15);
+  $('arco').classList.toggle('falando',fase==='falando');
+  $('fase-rotulo').textContent=fase ? p.rotulo : 'Indisponível';
+  $('fase-texto').textContent=p.texto;
+  $('microfone').textContent=disponivel ? (d.mudo ? 'Microfone mudo' : 'Microfone ativo') : 'Voz indisponível. Ligue o assistente de voz no computador; esta tela tenta se conectar de novo.';
+  $('ouvi').textContent=disponivel ? d.ouvi || 'Nenhuma fala ouvida. Escolha Ouvir para começar.' : 'Nenhuma fala ouvida.';
+  $('resposta').textContent=disponivel ? d.resposta || 'A resposta aparece aqui depois da sua fala.' : 'Aguardando conexão com o assistente de voz.';
+  $('atualizado').textContent=disponivel ? 'Estado: ' + p.texto + (d.em>0 ? ' · ' + new Date(d.em).toLocaleString('pt-BR',{timeZone:TZ}) : '') : 'Sem estado atual da voz. Tentando conectar de novo…';
+  botoes();
+  // Volume muda o alvo sem reiniciar a animação; reduzir movimento mantém um quadro por estado.
+  if (ultimaImagem!==fase) { ultimaImagem=fase;movimento(); }
+}
+async function atualizarVoz() {
+  try { renderVoz(await api('/dados/voz')); }
+  catch { renderVoz(null); }
+}
+async function comando(acao) {
+  if (!disponivel || enviando) return;
+  enviando=true;botoes();$('acao-status').textContent='Enviando comando…';$('acao-status').classList.remove('erro');
+  try { await api('/api/voz/comando',{acao});$('acao-status').textContent=acao==='pausar' ? 'Pedido de pausa enviado ao Jarvis.' : 'Pedido de escuta enviado ao Jarvis.'; }
+  catch { $('acao-status').textContent='Não foi possível enviar o comando. Tente novamente.';$('acao-status').classList.add('erro'); }
+  finally { enviando=false;botoes(); }
+}
+$('pausar').addEventListener('click',() => comando("pausar"));
+$('ouvir').addEventListener('click',() => comando("ouvir"));
+function relogio() { const agora=new Date();$('data').textContent=agora.toLocaleDateString('pt-BR',{timeZone:TZ,weekday:'short',day:'2-digit',month:'short',year:'numeric'}).toUpperCase();$('hora').textContent=agora.toLocaleTimeString('pt-BR',{timeZone:TZ});$('hora').dateTime=agora.toISOString(); }
+// Reagenda depois da resposta: uma fonte lenta não acumula requisições.
+async function repetir(fn,ms) { await fn();setTimeout(() => repetir(fn,ms),ms); }
+relogio();setInterval(relogio,1000);repetir(atualizarVoz,250);
+</script>
+</body>
+</html>

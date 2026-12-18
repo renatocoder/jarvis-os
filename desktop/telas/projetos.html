@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jarvis · Projetos</title>
+<link rel="icon" type="image/png" href="/favicon.png">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#04070C;color:#F2F2F0;font-family:system-ui,sans-serif;font-variant-numeric:tabular-nums}a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;background:transparent;border:1px solid #526774;padding:10px 16px;cursor:pointer}button,a{min-height:44px;touch-action:manipulation}button:disabled{opacity:.6;cursor:default}button:focus-visible,a:focus-visible{outline:2px solid #9CEBFF;outline-offset:3px}[hidden]{display:none!important}h1,h2,h3,p{margin:0}h1{font-size:32px;font-weight:500}h2{font-size:20px;font-weight:500}h3{font-size:12px;text-transform:uppercase;letter-spacing:.12em;color:#B4B6B9}p{font-size:14px;line-height:1.7;overflow-wrap:anywhere}header{padding:18px 24px;border-bottom:1px solid #29363E;display:flex;align-items:center;gap:24px;flex-wrap:wrap}.marca{display:inline-flex;align-items:center;letter-spacing:.3em;font-weight:700}.corpo{display:flex;align-items:flex-start;gap:28px;padding:24px}.vidro{border:1px solid #29363E;background:linear-gradient(155deg,#111F2A,#060D14)}nav{width:100px;flex-shrink:0;padding:8px;display:flex;flex-direction:column;gap:4px}.nav{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:64px;font-size:12px;color:#B4B6B9}.nav svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8}.nav[aria-current]{background:#173544;color:#F2F2F0}a.nav:hover{background:#112B39}main{flex:1;min-width:0;max-width:960px}.titulo,.topo{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}.titulo{margin-bottom:24px}.sub,.meta{color:#B4B6B9}.sub{margin-top:6px}.meta{font-size:12px}.projeto{padding:0 0 24px;margin-bottom:24px;border-bottom:1px solid #29363E;min-width:0}.projeto h2{overflow-wrap:anywhere}.projeto h3{margin:20px 0 6px}.gate{font-size:14px;color:#B4B6B9}.ok{color:#9FE1C2}.falhou{color:#FFB8C8}ul{list-style:none;padding:0;margin:0}li{padding:12px 0;border-bottom:1px solid #29363E}li:last-child{border-bottom:0}.vazio{color:#B4B6B9;padding:12px 0}.erro{padding:12px 0;color:#FFB8C8}
+@media(max-width:760px){header{padding:12px}.corpo{flex-direction:column;padding:12px;gap:24px}nav{width:100%;flex-direction:row;flex-wrap:wrap;justify-content:space-around}.nav{width:64px;font-size:11px}main{width:100%}h1{font-size:28px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header><a class="marca" href="/central.html" aria-label="Jarvis Central">JARVIS</a><span id="conexao" role="status">Conectando</span></header>
+<div class="corpo">
+<script src="/menu.js"></script>
+<main>
+<div class="titulo"><div><h1>Projetos</h1><p class="sub">Tarefas do Flow, último commit e gate de cada projeto</p></div><button id="atualizar" type="button">Atualizar</button></div>
+<p id="erro" class="erro" role="alert" hidden></p>
+<div id="projetos"><p class="vazio">Carregando projetos…</p></div>
+</main>
+</div>
+<script>
+const lista=document.getElementById('projetos'),erro=document.getElementById('erro'),conexao=document.getElementById('conexao'),botao=document.getElementById('atualizar');
+let temporizador;
+function elemento(tag,classe,texto){const el=document.createElement(tag);if(classe)el.className=classe;if(texto!==undefined)el.textContent=texto;return el}
+function renderizar(projetos){
+  lista.replaceChildren();
+  if(!projetos.length){lista.append(elemento('p','vazio','Nenhum projeto disponível.'));return}
+  projetos.forEach((p,i)=>{
+    const secao=elemento('section','projeto'),topo=elemento('div','topo'),titulo=elemento('h2','',p.nome);
+    titulo.id='projeto-'+i;secao.setAttribute('aria-labelledby',titulo.id);
+    topo.append(titulo,elemento('p','gate'+(p.gate==='ok'?' ok':p.gate==='falhou'?' falhou':''),'Gate: '+p.gate));
+    secao.append(topo,elemento('h3','','Último commit'));
+    if(p.commit){
+      const meta=elemento('p','meta'),quando=elemento('time','',new Date(p.commit.data).toLocaleString('pt-BR',{timeZone:'America/Sao_Paulo',dateStyle:'short',timeStyle:'short'}));
+      quando.dateTime=p.commit.data;meta.textContent=p.commit.sha+' · ';meta.append(quando);
+      secao.append(elemento('p','',p.commit.assunto),meta);
+    }else secao.append(elemento('p','vazio','Commit indisponível.'));
+    secao.append(elemento('h3','','Tarefas do Flow'));
+    if(p.tarefas.length){
+      const tarefas=elemento('ul');
+      p.tarefas.forEach(t=>{
+        const item=elemento('li');
+        item.append(elemento('p','',t.resumo),elemento('p','meta',t.estado+' · '+(t.idadeMin===null?'idade indisponível':'há '+t.idadeMin+' min')),elemento('p','meta',t.id));
+        tarefas.append(item);
+      });
+      secao.append(tarefas);
+    }else secao.append(elemento('p','vazio','Nenhuma tarefa neste projeto.'));
+    lista.append(secao);
+  });
+}
+async function carregar(){
+  clearTimeout(temporizador);botao.disabled=true;
+  try{
+    const resposta=await fetch('/dados/projetos',{cache:'no-store',signal:AbortSignal.timeout(10000)});
+    if(!resposta.ok)throw new Error();
+    const projetos=await resposta.json();if(!Array.isArray(projetos))throw new Error();
+    renderizar(projetos);erro.hidden=true;conexao.textContent='Conectado';
+    if(projetos.some(p=>p.tarefas.some(t=>t.estado==='rodando')))temporizador=setTimeout(()=>{if(document.visibilityState==='visible')carregar()},5000);
+  }catch{
+    lista.replaceChildren();erro.textContent='Não foi possível carregar os projetos. Tente atualizar.';erro.hidden=false;conexao.textContent='Indisponível';
+  }finally{botao.disabled=false}
+}
+botao.addEventListener('click',carregar);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&!botao.disabled)carregar()});
+carregar();
+</script>
+</body>
+</html>

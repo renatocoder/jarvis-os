@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jarvis · Rotina</title>
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#04070C;color:#F2F2F0;font-family:'Space Grotesk',system-ui,sans-serif;font-variant-numeric:tabular-nums}button{font:inherit;color:inherit;cursor:pointer}button,a{min-height:44px;touch-action:manipulation}button:disabled{cursor:default;opacity:.6}button:focus-visible,a:focus-visible{outline:2px solid #9CEBFF;outline-offset:3px}a{color:#C8C9CB;text-decoration:none}a:hover{color:#9CEBFF}[hidden]{display:none!important}p,h1,h2{margin:0}ul,ol{list-style:none;margin:0;padding:0}
+.app{position:relative;isolation:isolate;min-height:100vh;display:flex;flex-direction:column;border:1px solid rgba(255,255,255,.22);background:radial-gradient(900px 600px at 55% 30%,rgba(60,140,220,.16),transparent 70%),radial-gradient(520px 380px at 50% 46%,rgba(60,215,255,.10),transparent 70%),radial-gradient(600px 460px at 0% 100%,rgba(40,90,180,.16),transparent 70%),#04070C}.app::before,.app::after{content:"";position:absolute;inset:0;pointer-events:none}.app::before{z-index:-1;background-image:radial-gradient(rgba(60,215,255,.12) 1px,transparent 1.4px);background-size:24px 24px}.app::after{z-index:5;background:repeating-linear-gradient(0deg,rgba(255,255,255,.018) 0 1px,transparent 1px 3px)}
+header{display:flex;align-items:center;gap:20px;min-height:72px;padding:12px 24px;border-bottom:1px solid rgba(255,255,255,.14);background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.02))}.marca{display:flex;align-items:center;gap:16px;font-size:20px;font-weight:700;letter-spacing:.42em}.logo{width:28px;height:28px;flex-shrink:0;border-radius:50%;background:radial-gradient(circle,#fff 0 18%,rgba(255,255,255,.9) 30%,transparent 62%);border:1px solid rgba(255,255,255,.7);box-shadow:0 0 16px 3px rgba(60,215,255,.6),inset 0 0 8px rgba(60,215,255,.8)}.mono{font:11px/1.6 'JetBrains Mono',monospace;letter-spacing:.06em;color:#B4B6B9}.selo{padding:6px 12px;border:1px solid rgba(160,230,255,.35);color:#9CEBFF;font-size:11px;letter-spacing:.12em}.relogio{margin-left:auto;display:grid;text-align:right}#hora{font-size:24px;letter-spacing:.08em;text-shadow:0 0 20px rgba(60,215,255,.6)}
+.corpo{flex:1;display:flex;gap:20px;padding:20px;min-width:0}.vidro{position:relative;background:linear-gradient(155deg,rgba(255,255,255,.06),rgba(255,255,255,.012) 45%,rgba(60,215,255,.035));border:1px solid rgba(160,230,255,.16);border-radius:20px;-webkit-backdrop-filter:blur(14px) saturate(140%);backdrop-filter:blur(14px) saturate(140%);box-shadow:inset 0 1px 0 rgba(255,255,255,.26),inset 0 0 40px rgba(60,215,255,.05),0 24px 60px -30px rgba(0,0,0,.55)}.vidro::before{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(118deg,rgba(255,255,255,.10),transparent 28%);pointer-events:none}.hud::after{content:"";position:absolute;inset:-1px;border-radius:inherit;pointer-events:none;background:linear-gradient(#3CD7FF,#3CD7FF) top left/18px 2px no-repeat,linear-gradient(#3CD7FF,#3CD7FF) top left/2px 18px no-repeat,linear-gradient(#3CD7FF,#3CD7FF) bottom right/18px 2px no-repeat,linear-gradient(#3CD7FF,#3CD7FF) bottom right/2px 18px no-repeat}
+nav{width:88px;flex-shrink:0;padding:10px 8px;display:flex;flex-direction:column;align-items:center;gap:4px}.nav{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;width:72px;min-height:64px;border-radius:14px;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#B4B6B9}.nav svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8}.nav small{font-size:10px;letter-spacing:0;text-transform:none}.nav[aria-current]{background:rgba(60,215,255,.14);color:#F2F2F0;box-shadow:inset 0 0 0 1px rgba(60,215,255,.45),0 0 18px -4px rgba(60,215,255,.6)}a.nav:hover{background:rgba(60,215,255,.08)}
+main{min-width:0;flex:1;display:flex;flex-direction:column;gap:20px}.titulo,.cab{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}h1{font-size:32px;letter-spacing:.12em;font-weight:500}.titulo p{margin-top:4px}.simples{padding:8px 14px;border:1px solid rgba(160,230,255,.3);border-radius:10px;background:rgba(4,7,12,.45);font-size:12px}.simples:hover{background:rgba(60,215,255,.12)}.rot{font-size:13px;letter-spacing:.18em;text-transform:uppercase;font-weight:600;color:#C8C9CB;display:flex;align-items:center;gap:10px}.rot::before{content:"";width:6px;height:6px;background:#3CD7FF;transform:rotate(45deg);box-shadow:0 0 8px #3CD7FF}.bloco{padding:24px;min-width:0}.grade{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(290px,1fr);gap:20px;align-items:start}.lateral{display:grid;gap:20px}.resumo{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:center}.agora-titulo{margin:12px 0 6px;font-size:clamp(24px,3vw,38px);font-weight:500;overflow-wrap:anywhere}.progresso{display:grid;justify-items:center;gap:8px}.anel{width:106px;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:radial-gradient(closest-side,#101E2A 87%,transparent 89%),conic-gradient(#3CD7FF var(--graus,0deg),rgba(255,255,255,.13) 0);font-size:24px;color:#9CEBFF}.progresso .mono{text-align:center}.filtros{display:flex;gap:4px;margin:18px 0 6px;flex-wrap:wrap}.filtros button{background:transparent;border:1px solid transparent;border-radius:8px;padding:8px 12px;color:#B4B6B9;font-size:12px}.filtros button[aria-pressed=true]{border-color:rgba(60,215,255,.35);color:#9CEBFF;background:rgba(60,215,255,.10)}
+.item{display:flex;align-items:center;gap:12px;min-height:78px;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.10)}.item:last-child{border:0}.item.agora{background:linear-gradient(90deg,rgba(60,215,255,.13),transparent);border-left:2px solid #3CD7FF;padding-left:12px}.horario{width:65px;flex-shrink:0;align-self:flex-start;padding-top:4px;color:#9CEBFF}.horario span{display:block;color:#B4B6B9}.conteudo{min-width:0;flex:1}.nome{font-size:16px;line-height:1.45;overflow-wrap:anywhere}.detalhe{margin-top:6px;font-size:10px;line-height:1.7;overflow-wrap:anywhere}.feito .nome{color:#B4B6B9;text-decoration:line-through}.tag{color:#C8C9CB}.tag.urgente{color:#FFB8C8}.tag.prioridade{color:#9CEBFF}.check{width:44px;flex-shrink:0;min-height:44px;border:1px solid rgba(160,230,255,.3);border-radius:12px;background:rgba(4,7,12,.35);font-size:20px}.check[aria-pressed=true]{color:#9CEBFF;border-color:#3CD7FF;background:rgba(60,215,255,.12)}.check:hover:not(:disabled){background:rgba(60,215,255,.2)}.vazio{padding:22px 0;color:#B4B6B9;font-size:14px;line-height:1.6}.habitos{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:18px}.habito{display:flex;align-items:center;gap:10px;text-align:left;min-height:68px;padding:12px;border:1px solid rgba(160,230,255,.18);border-radius:12px;background:rgba(4,7,12,.28);font-size:13px}.habito[aria-pressed=true]{border-color:rgba(60,215,255,.45);background:rgba(60,215,255,.09)}.habito .simbolo{font-size:18px;color:#9CEBFF}.habito small{display:block;font:10px/1.7 'JetBrains Mono',monospace;color:#B4B6B9}.habito:disabled{opacity:1;color:#B4B6B9}.fonte{line-height:1.7}.aviso{padding:12px 16px;border:1px solid #FFB8C8;border-radius:12px;color:#FFB8C8;background:rgba(30,15,26,.6);font-size:14px;line-height:1.6}#acao-status{min-height:22px;font-size:13px;color:#9CEBFF}#acao-status.erro{color:#FFB8C8}
+@media(max-width:1050px){.grade{grid-template-columns:minmax(0,1fr)}.lateral{grid-template-columns:1fr 1fr}.corpo,main{gap:16px}.bloco{padding:20px}.habitos{grid-template-columns:1fr}}
+@media(max-width:760px){header{padding:12px;gap:10px;flex-wrap:wrap}.marca{font-size:16px}.selo{font-size:10px}.relogio{width:100%;text-align:left}.corpo{padding:12px;flex-direction:column;gap:16px}nav{width:100%;flex-direction:row;flex-wrap:wrap;justify-content:space-around;padding:6px}.nav{width:60px;font-size:10px;letter-spacing:0}.bloco{padding:18px}.lateral{grid-template-columns:1fr}.habitos{grid-template-columns:1fr 1fr}h1{font-size:26px}.resumo{gap:12px}.anel{width:76px;font-size:18px}.horario{width:50px;font-size:10px}.item{gap:8px}.nome{font-size:14px}.progresso .mono{font-size:9px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="app">
+<header><a class="marca" href="/central.html" aria-label="Jarvis Central"><span class="logo" aria-hidden="true"></span>JARVIS</a><span class="mono">/ ROTINA</span><span class="selo" id="conexao" role="status">CONECTANDO</span><div class="relogio"><time id="hora"></time><span class="mono" id="data">Brasília</span></div></header>
+<div class="corpo">
+<script src="/menu.js"></script>
+<main>
+<div class="titulo"><div><h1>ROTINA</h1><p class="mono">SEU DIA, UM PASSO DE CADA VEZ</p></div><button class="simples" id="atualizar" type="button">Atualizar</button></div>
+<p id="fonte-status" class="aviso" role="alert" hidden></p>
+<section class="vidro hud bloco resumo" aria-labelledby="t-agora"><div><h2 class="rot" id="t-agora">Agora</h2><p class="agora-titulo" id="agora-texto">Carregando rotina…</p><p class="mono" id="agora-hora"></p><p class="mono" id="depois"></p></div><div class="progresso"><div class="anel" id="progresso" role="img" aria-label="Progresso indisponível">—</div><p class="mono" id="progresso-texto">BLOCOS DO DIA</p></div></section>
+<p id="acao-status" role="status"></p>
+<div class="grade">
+  <section class="vidro bloco" aria-labelledby="t-dia"><div class="cab"><h2 class="rot" id="t-dia">Linha do tempo</h2><span class="mono" id="blocos-n"></span></div><div class="filtros" role="group" aria-label="Filtrar blocos"><button type="button" data-filtro="todos" aria-pressed="true">Todos</button><button type="button" data-filtro="pendentes" aria-pressed="false">Pendentes</button><button type="button" data-filtro="feitos" aria-pressed="false">Feitos</button></div><ol id="blocos"><li class="vazio">Carregando blocos…</li></ol></section>
+  <div class="lateral">
+    <section class="vidro bloco" aria-labelledby="t-habitos"><div class="cab"><h2 class="rot" id="t-habitos">Hábitos</h2><span class="mono" id="habitos-n"></span></div><div class="habitos" id="habitos"><p class="vazio">Carregando hábitos…</p></div></section>
+    <section class="vidro bloco" aria-labelledby="t-tarefas"><div class="cab"><h2 class="rot" id="t-tarefas">Tarefas de hoje</h2><span class="mono" id="tarefas-n"></span></div><ul id="tarefas"><li class="vazio">Carregando tarefas…</li></ul></section>
+  </div>
+</div>
+<p class="mono fonte" id="ultima">Horários de Brasília · atualização a cada 20 s</p>
+</main>
+</div>
+</div>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const TZ = 'America/Sao_Paulo';
+const tags = {urgente:'Urgente',prioridade:'Prioridade do dia',importante:'Importante','se-possivel':'Fazer se possível',refeicao:'Refeição'};
+let dados = null, ocupado = false, desatualizado = true, filtro = 'todos', timer;
+function el(tag, props = {}, ...filhos) { const e=document.createElement(tag);Object.assign(e,props);e.append(...filhos);return e; }
+function vazio(texto, tag='li') { return el(tag,{className:'vazio'},texto); }
+function dia() { return new Date().toLocaleDateString('sv-SE',{timeZone:TZ}); }
+function hm() { return new Date().toLocaleTimeString('pt-BR',{timeZone:TZ,hour:'2-digit',minute:'2-digit',hourCycle:'h23'}); }
+function contar(xs) { return xs.filter(x=>x.done).length+' / '+xs.length; }
+async function api(url, corpo) {
+  const r=await fetch(url,{cache:'no-store',signal:AbortSignal.timeout(10000),...(corpo===undefined ? {} : {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(corpo)})});
+  let j;try{j=await r.json();}catch{throw new Error('Resposta indisponível. Atualize a rotina.');}
+  if(!r.ok)throw new Error(j.error || 'Jarvis indisponível.');return j;
+}
+async function ler() {
+  const d=await api('/dados/rotina');
+  if(d.date!==dia() || !(d.rotina===null || Array.isArray(d.rotina)) || !Array.isArray(d.habitos) || !Array.isArray(d.tarefas))throw new Error('Dados do dia indisponíveis. Atualize a rotina.');
+  dados=d;desatualizado=false;
+  $('fonte-status').hidden=true;$('conexao').textContent='DIA SINCRONIZADO';
+  $('ultima').textContent='Atualizado às '+hm()+' · Brasília · atualização a cada 20 s';
+}
+function travar() {
+  $('atualizar').disabled=ocupado;
+  document.querySelectorAll('[data-acao]').forEach(b=>{b.disabled=ocupado || desatualizado || b.dataset.auto==='true';});
+}
+function falha(e) {
+  desatualizado=true;$('conexao').textContent='SEM ATUALIZAÇÃO';
+  $('fonte-status').textContent=(dados ? 'Exibindo a última leitura. ' : '')+e.message;
+  $('fonte-status').hidden=false;
+}
+function agendar() { clearTimeout(timer);timer=setTimeout(atualizar,20000); }
+async function atualizar() {
+  if(ocupado)return;ocupado=true;travar();
+  try{await ler();}catch(e){falha(e);}
+  finally{ocupado=false;render();travar();agendar();}
+}
+async function marcar(corpo) {
+  if(ocupado || desatualizado || !dados)return;
+  ocupado=true;clearTimeout(timer);travar();
+  $('acao-status').className='';$('acao-status').textContent='Salvando…';
+  try{
+    const r=await api('/api/rotina',{...corpo,date:dados.date});
+    if(r.ok!==true)throw new Error('Não foi possível confirmar a alteração.');
+    await ler();$('acao-status').textContent='Alteração salva.';
+  }catch(e){falha(e);$('acao-status').className='erro';$('acao-status').textContent='Não foi possível confirmar. Atualize antes de tentar novamente.';}
+  finally{ocupado=false;render();travar();agendar();}
+}
+function check(id, nome, done, corpo, auto=false) {
+  const b=el('button',{type:'button',className:'check',textContent:done?'✓':'○'});
+  b.setAttribute('aria-pressed',String(done));b.setAttribute('aria-label',(done?'Desmarcar: ':'Marcar como feito: ')+nome);
+  b.dataset.acao=id;b.dataset.auto=String(auto);b.addEventListener('click',()=>marcar(corpo));return b;
+}
+function render() {
+  const foco=document.activeElement?.dataset?.acao;
+  if(!dados){
+    if(desatualizado){$('agora-texto').textContent='Rotina indisponível';$('blocos').replaceChildren(vazio('Não foi possível carregar os blocos.'));$('habitos').replaceChildren(vazio('Hábitos indisponíveis.','p'));$('tarefas').replaceChildren(vazio('Tarefas indisponíveis.'));}return;
+  }
+  const blocos=[...(dados.rotina || [])].sort((a,b)=>a.start.localeCompare(b.start)||a.line-b.line);
+  const hora=hm();
+  const atual=blocos.findLast((b,i)=>b.start<=hora && hora<(b.end || blocos[i+1]?.start || '24:00'));
+  const proximo=blocos.find(b=>b.start>hora && !b.done);
+  $('agora-texto').textContent=atual?.text || (blocos.length?'Sem bloco neste horário':'Sem rotina para hoje');
+  $('agora-hora').textContent=atual ? atual.start+(atual.end?' – '+atual.end:'')+(atual.done?' · Feito':'') : '';
+  $('depois').textContent=proximo ? 'DEPOIS · '+proximo.start+' · '+proximo.text : '';
+  const feitos=blocos.filter(b=>b.done).length;
+  $('progresso').textContent=blocos.length?Math.round(100*feitos/blocos.length)+'%':'—';
+  $('progresso').style.setProperty('--graus',(blocos.length?360*feitos/blocos.length:0)+'deg');
+  $('progresso').setAttribute('aria-label',feitos+' de '+blocos.length+' blocos feitos');
+  $('progresso-texto').textContent=contar(blocos)+' BLOCOS FEITOS';$('blocos-n').textContent=blocos.length+' BLOCOS';
+  const visiveis=blocos.filter(b=>filtro==='todos' || (filtro==='feitos'?b.done:!b.done));
+  $('blocos').replaceChildren(...(visiveis.length?visiveis.map(b=>{
+    const li=el('li',{className:'item'+(b.done?' feito':'')+(b===atual?' agora':'')});
+    if(b===atual)li.setAttribute('aria-current','time');
+    const detalhe=[b===atual?'AGORA':'',b.done?'FEITO':'',tags[b.tag] || ''].filter(Boolean).join(' · ');
+    li.append(el('div',{className:'mono horario'},b.start,...(b.end?[el('span',{},b.end)]:[])),el('div',{className:'conteudo'},el('p',{className:'nome'},b.text),el('p',{className:'mono detalhe tag '+(b.tag || '')},detalhe)),check('r'+b.line,b.text,b.done,{tipo:'rotina',line:b.line,start:b.start,end:b.end,text:b.text,tag:b.tag,done:!b.done}));return li;
+  }):[vazio(blocos.length?'Nenhum bloco neste filtro.':'Nenhuma rotina registrada para hoje.') ]));
+  $('habitos-n').textContent=contar(dados.habitos);
+  $('habitos').replaceChildren(...dados.habitos.map(h=>{
+    const b=check('h'+h.key,h.label,h.done,{tipo:'habito',key:h.key,done:!h.done},h.auto);
+    b.className='habito';b.replaceChildren(el('span',{className:'simbolo',ariaHidden:'true'},h.done?'✓':'○'),el('span',{},h.label,el('small',{},h.auto?(h.by==='relógio'?'Pelo relógio':'Pela rotina'):h.done?'Feito':'Pendente')));
+    if(h.auto){b.setAttribute('aria-label',h.label+': feito automaticamente, '+(h.by || 'rotina'));b.title='Confirmado pela rotina ou pelo relógio';}return b;
+  }));
+  if(!dados.habitos.length)$('habitos').append(vazio('Sem hábitos cadastrados.','p'));
+  $('tarefas-n').textContent=contar(dados.tarefas);
+  $('tarefas').replaceChildren(...(dados.tarefas.length?dados.tarefas.map(t=>el('li',{className:'item'+(t.done?' feito':'')},el('div',{className:'conteudo'},el('p',{className:'nome'},t.name),el('p',{className:'mono detalhe'},[t.time || 'Sem horário',t.course || t.area,t.done?'Feita':'Pendente'].filter(Boolean).join(' · '))),check('t'+t.file,t.name,t.done,{tipo:'tarefa',file:t.file,done:!t.done}))):[vazio('Nenhuma tarefa com prazo para hoje.')]));
+  document.querySelectorAll('[data-acao]').forEach(b=>{if(b.dataset.acao===foco)b.focus({preventScroll:true});});travar();
+}
+function relogio() {
+  $('hora').textContent=hm();$('data').textContent=new Date().toLocaleDateString('pt-BR',{timeZone:TZ,weekday:'long',day:'numeric',month:'long'})+' · Brasília';
+  if(dados && dados.date!==dia()){
+    dados=null;desatualizado=true;$('agora-hora').textContent='';$('depois').textContent='';$('progresso').textContent='—';$('progresso').style.setProperty('--graus','0deg');$('progresso-texto').textContent='BLOCOS DO DIA';$('progresso').setAttribute('aria-label','Progresso indisponível');
+    $('blocos-n').textContent='';$('habitos-n').textContent='';$('tarefas-n').textContent='';render();atualizar();
+  }
+}
+document.querySelectorAll('[data-filtro]').forEach(b=>b.addEventListener('click',()=>{filtro=b.dataset.filtro;document.querySelectorAll('[data-filtro]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));render();}));
+$('atualizar').addEventListener('click',atualizar);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)atualizar();});
+relogio();setInterval(relogio,1000);setInterval(()=>{if(!ocupado)render();},30000);atualizar();
+</script>
+</body>
+</html>

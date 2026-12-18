@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jarvis · Ultron</title>
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#04070C;color:#F2F2F0;font-family:'Space Grotesk',system-ui,sans-serif;font-variant-numeric:tabular-nums}button{font:inherit;color:inherit;cursor:pointer}button,a{min-height:44px;touch-action:manipulation}button:disabled{cursor:default;opacity:.6}button:focus-visible,a:focus-visible{outline:2px solid #9CEBFF;outline-offset:3px}a{color:#C8C9CB;text-decoration:none}a:hover{color:#9CEBFF}[hidden]{display:none!important}p,h1,h2{margin:0}ul,ol{list-style:none;margin:0;padding:0}
+.app{position:relative;isolation:isolate;min-height:100vh;display:flex;flex-direction:column;border:1px solid rgba(255,255,255,.22);background:radial-gradient(900px 600px at 55% 30%,rgba(60,140,220,.16),transparent 70%),radial-gradient(520px 380px at 50% 46%,rgba(60,215,255,.10),transparent 70%),radial-gradient(600px 460px at 0% 100%,rgba(40,90,180,.16),transparent 70%),#04070C}.app::before,.app::after{content:"";position:absolute;inset:0;pointer-events:none}.app::before{z-index:-1;background-image:radial-gradient(rgba(60,215,255,.12) 1px,transparent 1.4px);background-size:24px 24px}.app::after{z-index:5;background:repeating-linear-gradient(0deg,rgba(255,255,255,.018) 0 1px,transparent 1px 3px)}
+header{display:flex;align-items:center;gap:20px;min-height:72px;padding:12px 24px;border-bottom:1px solid rgba(255,255,255,.14);background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.02))}.marca{display:flex;align-items:center;gap:16px;font-size:20px;font-weight:700;letter-spacing:.42em}.logo{width:28px;height:28px;flex-shrink:0;border-radius:50%;background:radial-gradient(circle,#fff 0 18%,rgba(255,255,255,.9) 30%,transparent 62%);border:1px solid rgba(255,255,255,.7);box-shadow:0 0 16px 3px rgba(60,215,255,.6),inset 0 0 8px rgba(60,215,255,.8)}.mono{font:11px/1.6 'JetBrains Mono',monospace;letter-spacing:.06em;color:#B4B6B9}.selo{padding:6px 12px;border:1px solid rgba(160,230,255,.35);color:#9CEBFF;font-size:11px;letter-spacing:.12em}.relogio{margin-left:auto;display:grid;text-align:right}#hora{font-size:24px;letter-spacing:.08em;text-shadow:0 0 20px rgba(60,215,255,.6)}
+.corpo{flex:1;display:flex;gap:20px;padding:20px;min-width:0}.vidro{position:relative;background:linear-gradient(155deg,rgba(255,255,255,.06),rgba(255,255,255,.012) 45%,rgba(60,215,255,.035));border:1px solid rgba(160,230,255,.16);border-radius:20px;-webkit-backdrop-filter:blur(14px) saturate(140%);backdrop-filter:blur(14px) saturate(140%);box-shadow:inset 0 1px 0 rgba(255,255,255,.26),inset 0 0 40px rgba(60,215,255,.05),0 24px 60px -30px rgba(0,0,0,.55)}.vidro::before{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(118deg,rgba(255,255,255,.10),transparent 28%);pointer-events:none}.hud::after{content:"";position:absolute;inset:-1px;border-radius:inherit;pointer-events:none;background:linear-gradient(#3CD7FF,#3CD7FF) top left/18px 2px no-repeat,linear-gradient(#3CD7FF,#3CD7FF) top left/2px 18px no-repeat,linear-gradient(#3CD7FF,#3CD7FF) bottom right/18px 2px no-repeat,linear-gradient(#3CD7FF,#3CD7FF) bottom right/2px 18px no-repeat}
+nav{width:88px;flex-shrink:0;padding:10px 8px;display:flex;flex-direction:column;align-items:center;gap:4px}.nav{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;width:72px;min-height:64px;border-radius:14px;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#B4B6B9}.nav svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8}.nav[aria-current]{background:rgba(60,215,255,.14);color:#F2F2F0;box-shadow:inset 0 0 0 1px rgba(60,215,255,.45),0 0 18px -4px rgba(60,215,255,.6)}a.nav:hover{background:rgba(60,215,255,.08)}
+main{min-width:0;flex:1;display:flex;flex-direction:column;gap:20px}.titulo{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}h1{font-size:32px;letter-spacing:.12em;font-weight:500}.titulo p{margin-top:4px}.simples{padding:8px 14px;border:1px solid rgba(160,230,255,.3);border-radius:10px;background:rgba(4,7,12,.45);font-size:12px}.simples:hover{background:rgba(60,215,255,.12)}.rot{font-size:13px;letter-spacing:.18em;text-transform:uppercase;font-weight:600;color:#C8C9CB;display:flex;align-items:center;gap:10px}.rot::before{content:"";width:6px;height:6px;background:#3CD7FF;transform:rotate(45deg);box-shadow:0 0 8px #3CD7FF}.bloco{padding:24px;min-width:0}.vazio{padding:22px 0;color:#B4B6B9;font-size:14px;line-height:1.6}.fonte{line-height:1.7}.aviso{padding:12px 16px;border:1px solid rgba(160,230,255,.35);border-radius:12px;color:#C8C9CB;font-size:14px;line-height:1.6;overflow-wrap:anywhere}
+.prazo-topo{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}.dia{font-size:36px;font-weight:500;letter-spacing:-.03em}.prazos{display:flex;gap:12px 28px;flex-wrap:wrap;margin-top:16px;color:#B4B6B9;font-size:14px}.prazos strong{color:#F2F2F0;font-weight:500}.estado{border-radius:8px}.estado-ok{color:#9FE1C2;border-color:rgba(159,225,194,.4)}.estado-atencao{color:#FFD18A;border-color:rgba(255,209,138,.4)}.estado-parado{color:#FFB8C8;border-color:rgba(255,184,200,.4)}
+.funil{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(160px,100%),1fr));gap:12px;margin:20px 0 0}.etapa{min-width:0;padding:16px;border:1px solid rgba(160,230,255,.16);border-radius:14px;background:rgba(4,7,12,.3)}.etapa dt{font-size:12px;color:#B4B6B9}.etapa dd{margin:10px 0 0;font-size:30px;overflow-wrap:anywhere;letter-spacing:-.03em}.etapa small{display:block;font-size:12px;letter-spacing:0;color:#B4B6B9;margin-top:6px}.etapa.receita dd{font-size:26px;color:#9FE1C2}
+.tarefas{display:grid;gap:16px;margin-top:20px}.tarefa{display:grid;gap:10px;padding-bottom:16px;border-bottom:1px solid rgba(160,230,255,.12);overflow-wrap:anywhere;min-width:0}.tarefa:last-child{border-bottom:0;padding-bottom:0}.tarefa-topo{display:flex;gap:8px 20px;justify-content:space-between;align-items:baseline;flex-wrap:wrap}.projeto{font-size:14px;font-weight:500;color:#9CEBFF}.tarefa-estado{font-size:12px;color:#C8C9CB}.resumo{font-size:14px;line-height:1.7}
+@media(max-width:1050px){.corpo,main{gap:16px}.bloco{padding:20px}}
+@media(max-width:760px){header{padding:12px;gap:10px;flex-wrap:wrap}.marca{font-size:16px}.selo{font-size:10px}.relogio{width:100%;text-align:left}.corpo{padding:12px;flex-direction:column;gap:16px}nav{width:100%;flex-direction:row;flex-wrap:wrap;justify-content:space-around;padding:6px}.nav{width:60px;font-size:10px;letter-spacing:0}.bloco{padding:18px}h1{font-size:26px}.dia{font-size:28px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="app">
+<header><a class="marca" href="/central.html" aria-label="Jarvis Central"><span class="logo" aria-hidden="true"></span>JARVIS</a><span class="mono">/ ULTRON</span><span class="selo" id="conexao" role="status">CONECTANDO</span><div class="relogio"><time id="hora"></time><span class="mono" id="data">Brasília</span></div></header>
+<div class="corpo">
+<script src="/menu.js"></script>
+<main>
+<div class="titulo"><div><h1>ULTRON</h1><p class="mono">PRAZO, FUNIL E FLOW</p></div><button class="simples" id="atualizar" type="button">Atualizar</button></div>
+<p id="fonte-status" class="aviso" role="alert" hidden></p>
+<section class="vidro bloco" aria-labelledby="t-briefing">
+<h2 class="rot" id="t-briefing">Briefing</h2>
+<div class="vazio" id="briefing-texto" style="overflow-wrap:anywhere" role="status">Carregando…</div>
+<ul id="briefing-alertas" aria-label="Alertas de pipeline" hidden></ul>
+</section>
+<section class="vidro hud bloco" aria-labelledby="dia">
+<div class="prazo-topo"><h2 class="dia" id="dia">Dia — de —</h2><span class="selo estado" id="estado">—</span></div>
+<div class="prazos"><p>Dias restantes: <strong id="restantes">—</strong></p><p>Data de parada: <strong id="parada">—</strong></p></div>
+</section>
+<section class="vidro bloco" aria-labelledby="t-funil">
+<h2 class="rot" id="t-funil">Funil</h2>
+<dl class="funil">
+<div class="etapa"><dt>Leads</dt><dd id="leads">—</dd></div>
+<div class="etapa"><dt>Contatados</dt><dd id="contatados">—</dd></div>
+<div class="etapa"><dt>Respostas</dt><dd id="respostas">—</dd></div>
+<div class="etapa"><dt>Demos</dt><dd><span id="demos">—</span><small>de <span id="meta-demos">—</span></small></dd></div>
+<div class="etapa"><dt>Vendas</dt><dd id="vendas">—</dd></div>
+<div class="etapa receita"><dt>Receita</dt><dd id="receita">—</dd></div>
+</dl>
+</section>
+<section class="vidro bloco" aria-labelledby="t-flow">
+<h2 class="rot" id="t-flow">Tarefas do Flow</h2>
+<p class="vazio" id="tarefas-status" role="status">Carregando…</p>
+<p class="vazio" id="tarefas-vazio" role="status" hidden>Nenhuma tarefa do Flow nos projetos ultron-lp e ultron-videos.</p>
+<ul class="tarefas" id="tarefas" hidden></ul>
+</section>
+<section class="vidro bloco" aria-labelledby="t-leads">
+<h2 class="rot" id="t-leads">Leads</h2>
+<p class="vazio" id="leads-status" role="status">Carregando…</p>
+<ul class="tarefas" id="historico-leads" hidden></ul>
+</section>
+<p class="mono fonte" id="ultima">Horários de Brasília</p>
+</main>
+</div>
+</div>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const TZ = 'America/Sao_Paulo';
+let ocupado = false;
+function hm() { return new Date().toLocaleTimeString('pt-BR',{timeZone:TZ,hour:'2-digit',minute:'2-digit',hourCycle:'h23'}); }
+function el(tag,text,classe) { const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(classe)n.className=classe;return n; }
+function limpar() {
+  $('briefing-texto').textContent='Briefing indisponível.';
+  $('briefing-alertas').replaceChildren();$('briefing-alertas').hidden=true;
+  $('dia').textContent='Dia — de —';$('estado').textContent='—';$('estado').className='selo estado';
+  for(const id of ['restantes','parada','leads','contatados','respostas','demos','meta-demos','vendas','receita'])$(id).textContent='—';
+  $('tarefas').replaceChildren();$('tarefas').hidden=true;$('tarefas-vazio').hidden=true;
+  $('historico-leads').replaceChildren();$('historico-leads').hidden=true;
+  $('leads-status').textContent='Leads indisponíveis.';$('leads-status').hidden=false;
+  $('ultima').textContent='Horários de Brasília';
+}
+function renderizar(j) {
+  renderizarBriefing(j.briefing);
+  $('dia').textContent='Dia '+j.dia+' de '+j.prazo;
+  $('restantes').textContent=String(j.restantes);
+  $('parada').textContent=j.parada.split('-').reverse().join('/');
+  $('estado').textContent=j.estado;
+  const classes={'no prazo':'estado-ok','atenção':'estado-atencao',parado:'estado-parado'};
+  $('estado').className='selo estado '+(classes[j.estado]||'');
+  for(const campo of ['leads','contatados','respostas','demos','vendas'])$(campo).textContent=String(j.funil[campo]);
+  $('meta-demos').textContent=String(j.meta_demos);
+  $('receita').textContent=j.funil.receita.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+  $('tarefas').replaceChildren();
+  for(const t of j.tarefas) {
+    const li=el('li',undefined,'tarefa'), topo=el('div',undefined,'tarefa-topo');
+    topo.append(el('span',t.projeto,'projeto'),el('span',t.estado,'tarefa-estado'));
+    const idade=t.idadeMin===null?'idade desconhecida':t.idadeMin<60?'há '+t.idadeMin+' min':'há '+Math.floor(t.idadeMin/60)+' h';
+    li.append(topo,el('p',t.resumo,'resumo'),el('p',idade,'mono'));
+    $('tarefas').append(li);
+  }
+  $('tarefas').hidden=!j.tarefas.length;$('tarefas-vazio').hidden=!!j.tarefas.length;$('tarefas-status').hidden=true;
+  renderizarLeads(j.leads);
+}
+function renderizarBriefing(briefing) {
+  const texto=$('briefing-texto'), alertas=$('briefing-alertas');
+  texto.replaceChildren();alertas.replaceChildren();alertas.hidden=true;
+  if(!briefing){texto.textContent='Briefing indisponível.';return;}
+  for(const linha of briefing.texto)texto.append(el('p',linha));
+  for(const alerta of briefing.alertas)alertas.append(el('li',alerta.texto,'aviso'));
+  alertas.hidden=!briefing.alertas.length;
+  if(!briefing.alertas.length)texto.append(el('p','Sem alertas de pipeline.'));
+}
+function renderizarLeads(leads) {
+  const lista=$('historico-leads'), status=$('leads-status');
+  lista.replaceChildren();lista.hidden=true;status.hidden=false;
+  if(!Array.isArray(leads)){status.textContent='Leads indisponíveis.';return;}
+  if(!leads.length){status.textContent='Nenhum lead registrado.';return;}
+  const tipos={enviada:'Enviada',respondeu:'Respondeu',follow_up:'Follow-up',parar:'Parar'};
+  for(const lead of leads) {
+    const li=el('li',undefined,'tarefa'), topo=el('div',undefined,'tarefa-topo');
+    topo.append(el('h3',lead.slug,'projeto'),el('span',tipos[lead.statusContato]||lead.statusContato,'tarefa-estado'));
+    li.append(topo);
+    if(!lead.eventos.length)li.append(el('p','Nenhum evento registrado.','resumo'));
+    const eventos=el('ol',undefined,'tarefas');
+    for(const evento of [...lead.eventos].sort((a,b)=>a.em.localeCompare(b.em)).reverse()) {
+      const item=el('li',undefined,'tarefa');
+      const data=el('time',new Date(evento.em).toLocaleString('pt-BR',{timeZone:TZ,dateStyle:'short',timeStyle:'short'})+' · Brasília','mono');
+      data.dateTime=evento.em;
+      item.append(el('p',tipos[evento.tipo]||evento.tipo,'resumo'),data);
+      if(evento.nota)item.append(el('p',evento.nota,'resumo'));
+      eventos.append(item);
+    }
+    li.append(eventos);lista.append(li);
+  }
+  lista.hidden=false;status.hidden=true;
+}
+async function atualizar() {
+  if(ocupado)return;ocupado=true;$('atualizar').disabled=true;
+  $('fonte-status').hidden=true;
+  let mensagem='Jarvis indisponível';
+  try {
+    const r=await fetch('/dados/ultron',{cache:'no-store',signal:AbortSignal.timeout(10000)});
+    const j=await r.json();
+    if(r.status!==200){mensagem=typeof j.error==='string'&&j.error?j.error:mensagem;throw new Error(mensagem);}
+    renderizar(j);
+    $('conexao').textContent='SINCRONIZADO';$('ultima').textContent='Atualizado às '+hm()+' · Brasília';
+  } catch {
+    limpar();$('conexao').textContent='SEM ATUALIZAÇÃO';
+    $('fonte-status').textContent=mensagem;
+    $('fonte-status').hidden=false;$('tarefas-status').textContent='Tarefas indisponíveis.';$('tarefas-status').hidden=false;
+  } finally { ocupado=false;$('atualizar').disabled=false; }
+}
+function relogio() {
+  $('hora').textContent=hm();$('data').textContent=new Date().toLocaleDateString('pt-BR',{timeZone:TZ,weekday:'long',day:'numeric',month:'long'})+' · Brasília';
+}
+$('atualizar').addEventListener('click',atualizar);
+relogio();setInterval(relogio,1000);atualizar();
+</script>
+</body>
+</html>

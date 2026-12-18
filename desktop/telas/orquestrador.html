@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jarvis · Orquestrador</title>
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#04070C;color:#F2F2F0;font-family:'Space Grotesk',system-ui,sans-serif;font-variant-numeric:tabular-nums}button,input,textarea{font:inherit;color:inherit}button,a,input,textarea{touch-action:manipulation}a{color:#C8C9CB;text-decoration:none}a:hover{color:#9CEBFF}button,a{min-height:44px}button{cursor:pointer}button:disabled{cursor:wait}button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid #9CEBFF;outline-offset:3px}[hidden]{display:none!important}p{margin:0}ul{list-style:none;padding:0;margin:0}
+.app{position:relative;isolation:isolate;min-height:100vh;display:flex;flex-direction:column;border:1px solid rgba(255,255,255,.22);background:radial-gradient(900px 600px at 55% 30%,rgba(60,140,220,.16),transparent 70%),radial-gradient(520px 380px at 50% 46%,rgba(60,215,255,.10),transparent 70%),radial-gradient(600px 460px at 0% 100%,rgba(40,90,180,.16),transparent 70%),radial-gradient(500px 380px at 100% 0%,rgba(60,215,255,.08),transparent 70%),#04070C}
+.app::before,.app::after{content:"";position:absolute;inset:0;pointer-events:none}.app::before{z-index:-1;background-image:radial-gradient(rgba(60,215,255,.12) 1px,transparent 1.4px);background-size:24px 24px}.app::after{z-index:5;background:repeating-linear-gradient(0deg,rgba(255,255,255,.018) 0 1px,transparent 1px 3px)}
+header{position:relative;min-height:60px;display:flex;align-items:center;gap:16px;padding:8px 16px 8px 22px;border-bottom:1px solid rgba(255,255,255,.14);background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.02))}.marca{display:flex;align-items:center;gap:16px;font-size:20px;font-weight:700;letter-spacing:.42em}.logo{width:28px;height:28px;flex-shrink:0;border-radius:50%;background:radial-gradient(circle,#fff 0 18%,rgba(255,255,255,.9) 30%,transparent 62%);border:1px solid rgba(255,255,255,.7);box-shadow:0 0 16px 3px rgba(60,215,255,.6),inset 0 0 8px rgba(60,215,255,.8)}.mono{font:11px 'JetBrains Mono',monospace;letter-spacing:.06em;color:#B4B6B9}.selo{padding:6px 12px;border:1px solid rgba(160,230,255,.35);color:#C8C9CB;font-size:12px;font-weight:700;letter-spacing:.12em}.selo.ok{color:#CBF7DE;border-color:rgba(127,230,170,.35);background:rgba(127,230,170,.10)}.relogio{margin:auto;display:grid;text-align:center;gap:2px}#hora{font-size:28px;line-height:1;letter-spacing:.08em;font-weight:700;text-shadow:0 0 20px rgba(60,215,255,.75)}.busca{display:flex;align-items:center;gap:8px;width:290px;min-width:0;min-height:44px;padding:0 12px;border-radius:12px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.20)}.busca input{width:100%;min-width:0;min-height:44px;border:0;background:transparent;font-size:13px}.busca input::placeholder{color:#B4B6B9}.tecla{white-space:nowrap;border:1px solid rgba(255,255,255,.25);border-radius:6px;padding:1px 6px}.sr{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
+.corpo{position:relative;flex:1;display:flex;gap:16px;padding:16px;min-width:0}.vidro{position:relative;background:linear-gradient(155deg,rgba(255,255,255,.06),rgba(255,255,255,.012) 45%,rgba(60,215,255,.035));border:1px solid rgba(160,230,255,.16);border-radius:20px;-webkit-backdrop-filter:blur(14px) saturate(140%);backdrop-filter:blur(14px) saturate(140%);box-shadow:inset 0 1px 0 rgba(255,255,255,.26),inset 0 0 40px rgba(60,215,255,.05),0 24px 60px -30px rgba(0,0,0,.55)}.vidro::before{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(118deg,rgba(255,255,255,.10),transparent 28%);pointer-events:none}.hud::after{content:"";position:absolute;inset:-1px;border-radius:inherit;pointer-events:none;background:linear-gradient(#3CD7FF,#3CD7FF) top left/18px 2px no-repeat,linear-gradient(#3CD7FF,#3CD7FF) top left/2px 18px no-repeat,linear-gradient(#3CD7FF,#3CD7FF) top right/18px 2px no-repeat,linear-gradient(#3CD7FF,#3CD7FF) top right/2px 18px no-repeat,linear-gradient(#3CD7FF,#3CD7FF) bottom left/18px 2px no-repeat,linear-gradient(#3CD7FF,#3CD7FF) bottom left/2px 18px no-repeat,linear-gradient(#3CD7FF,#3CD7FF) bottom right/18px 2px no-repeat,linear-gradient(#3CD7FF,#3CD7FF) bottom right/2px 18px no-repeat}
+nav{width:88px;flex-shrink:0;padding:10px 8px;display:flex;flex-direction:column;align-items:center;gap:4px}.nav{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;width:72px;min-height:64px;border-radius:14px;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#B4B6B9}.nav svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8}.nav small{font-size:10px;letter-spacing:0;text-transform:none}.nav[aria-current]{background:rgba(60,215,255,.14);color:#F2F2F0;box-shadow:inset 0 0 0 1px rgba(60,215,255,.45),0 0 18px -4px rgba(60,215,255,.6)}a.nav:hover{background:rgba(60,215,255,.08)}.nav[aria-disabled]{cursor:default}
+
+.app::before{background-image:linear-gradient(rgba(60,215,255,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(60,215,255,.055) 1px,transparent 1px);background-size:48px 48px}
+header{min-height:56px}.marca{font-size:16px;letter-spacing:.4em}.logo{width:22px;height:22px}.atualizacao{margin-left:auto}.selo{font-family:'JetBrains Mono',monospace;color:#9CEBFF;background:rgba(60,215,255,.08);font-size:11px;letter-spacing:.04em}
+main{flex:1;min-width:0;display:flex;flex-direction:column;gap:16px}section{min-width:0}.bloco{padding:16px;display:flex;flex-direction:column;gap:12px}.cab{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.rot{margin:0;display:flex;align-items:center;gap:8px;font-size:12px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:#C8C9CB}.rot::before{content:"";width:6px;height:6px;flex-shrink:0;background:#3CD7FF;box-shadow:0 0 8px #3CD7FF}.vazio{color:#B4B6B9;font-size:13px;line-height:1.6;padding:8px 0}.erro,.falhou,.interrompida,.recusada{color:#FFB8C8}.ativo,.rodando{color:#9CEBFF}.caixa{padding:12px 14px;border-radius:12px;background:rgba(4,7,12,.24);border:1px solid rgba(60,215,255,.25);min-width:0}.caixa p+p{margin-top:6px}.caixa p{font-size:14px}.caixa .mono{font-size:11px}.caixa.jev{border-color:rgba(255,255,255,.4);box-shadow:0 0 24px -8px rgba(255,255,255,.25)}
+.roteamento{padding:16px 20px}.caminho{display:grid;grid-template-columns:.8fr .55fr 1.15fr .85fr 1.15fr .55fr 1.2fr;align-items:center;margin-top:2px}.fio{position:relative;height:1px;background:rgba(255,255,255,.28)}.fio::after{content:"";position:absolute;right:0;top:-3px;border:3px solid transparent;border-left:6px solid #B4B6B9}.fio .mono{position:absolute;bottom:10px;left:0;right:0;text-align:center;font-size:10px}.destinos{display:flex;flex-direction:column;gap:6px}.destino{display:flex;justify-content:space-between;gap:8px;padding:8px 12px;font-size:14px}.destino.escolhido{border-color:#3CD7FF;background:rgba(60,215,255,.12);box-shadow:0 0 20px -6px rgba(60,215,255,.5)}.destino.escolhido .mono{color:#9CEBFF}.regras{line-height:1.6}.decisoes summary{display:flex;align-items:center;min-height:44px;cursor:pointer;color:#C8C9CB;font-size:12px}.decisoes summary::before{content:'▸';margin-right:8px}.decisoes[open] summary::before{content:'▾'}.decisoes ul{display:grid;gap:6px;max-height:180px;overflow:auto}.decisoes li{font-size:12px;padding:8px 10px;border-left:2px solid #3CD7FF;background:rgba(4,7,12,.35);overflow-wrap:anywhere}
+.workspace{display:grid;grid-template-columns:240px minmax(0,1fr) 260px;gap:16px;min-height:calc(100vh - 360px)}.tarefas{gap:10px}.lista-tarefas{display:flex;flex-direction:column;gap:10px;height:240px;max-height:240px;min-height:0;overflow:auto}.tarefa{width:100%;min-width:0;flex:0 0 104px;height:104px;overflow:hidden;text-align:left;display:flex;flex-direction:column;gap:8px;padding:12px;border-radius:12px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.03);font-size:14px;line-height:1.4}.tarefa-pedido{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;overflow:hidden;min-width:0;flex:0 0 2.8em;overflow-wrap:anywhere}.tarefa-estado{flex-shrink:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tarefa:hover{background:rgba(60,215,255,.09)}.tarefa[aria-pressed=true]{border-color:rgba(60,215,255,.7);background:rgba(60,215,255,.08)}.mini{display:flex;flex-shrink:0;gap:3px;height:3px}.mini i{flex:1;background:#66727F}.mini .ok{background:#F2F2F0}.mini .rodando{background:#3CD7FF;box-shadow:0 0 6px #3CD7FF}.mini .falhou{background:#FFB8C8}.historico{display:flex;flex-wrap:wrap;gap:8px;line-height:1.6}.historico span{flex:1;padding:8px;border:1px solid rgba(255,255,255,.15);border-radius:10px;font-size:12px}.novo{margin-top:auto;display:flex;flex-direction:column;gap:8px}textarea{width:100%;min-height:72px;padding:10px 12px;border-radius:10px;border:1px solid #66727F;background:rgba(0,0,0,.35);resize:vertical;font-size:13px}textarea::placeholder{color:#B4B6B9}.enviar{min-height:44px;border-radius:10px;border:1px solid #3CD7FF;background:linear-gradient(180deg,rgba(60,215,255,.35),rgba(60,215,255,.18));color:#EAFBFF;font-size:13px;font-weight:700;letter-spacing:.14em;box-shadow:0 0 24px -6px rgba(60,215,255,.6)}#flow-status{font-size:12px;line-height:1.5;overflow-wrap:anywhere;white-space:pre-wrap}#flow-status:empty{display:none}
+.pipeline{padding:18px 22px;gap:18px}.pipeline .cab{align-items:baseline;justify-content:flex-start}.pipeline>.cab{flex-wrap:nowrap}.pipeline>.cab .rot{flex-shrink:0}.pedido-titulo{font-size:18px;font-weight:600;margin:0}.pedido-titulo,#log-tarefa{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:1 1 auto}.meta{margin-left:auto;overflow-wrap:anywhere}.pipeline .cab .meta{flex-shrink:0;white-space:nowrap}.nos{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:12px;margin-top:10px}.no{position:relative;display:flex;align-items:center;flex-direction:column;gap:8px;text-align:center;min-width:0}.tile{width:58px;height:58px;display:grid;place-items:center;border-radius:14px;border:1px dashed #89929C;font-size:22px;font-weight:600;color:#C8C9CB}.no:not(:last-child)::after{content:'›';position:absolute;top:21px;left:calc(100% - 3px);width:18px;color:#C8C9CB}.no strong{font-size:11px;letter-spacing:.03em;text-transform:uppercase}.no .mono{font-size:10px;overflow-wrap:anywhere}.no.ok .tile{border:1.5px solid #F2F2F0;background:rgba(255,255,255,.08);color:#F2F2F0}.no.rodando .tile{border:1.5px solid #3CD7FF;background:rgba(60,215,255,.16);color:#EAFBFF;animation:pulsa 1.6s ease-in-out infinite}.no.falhou .tile{border:1.5px solid #FFB8C8;color:#FFB8C8}.no.pulado .tile{border-style:dotted}.no.rodando .estado{color:#9CEBFF}.no.falhou .estado{color:#FFB8C8}.laco{width:43%;margin:8px 12% 0 auto;height:24px;border:1px dashed #71818E;border-top:0;border-radius:0 0 12px 12px;position:relative}.laco span{position:absolute;top:28px;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:10px}.tempo{margin-top:20px;padding-top:16px;border-top:1px solid rgba(255,255,255,.15)}.tempo .cab .mono{font-size:10px}.linhas-tempo{display:grid;grid-template-columns:minmax(100px,.6fr) minmax(0,1fr);gap:10px 14px;align-items:center;margin-top:12px}.tempo-nome{min-height:44px;border:0;background:transparent;text-align:left;padding:6px 0;font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.tempo-nome[aria-pressed=true]{color:#9CEBFF}.trilho{display:flex;height:14px;background:rgba(0,0,0,.18)}.segmento{flex-shrink:0;background:#C8C9CB;border-right:1px solid #04070C}.segmento.especificação,.segmento.preparando{background:#909CA9}.segmento.gate{background:#B4B6B9}.segmento.revisão{background:#71BCD2}.segmento.correção{background:#AFBFDE}.segmento.aberto{background:#3CD7FF;box-shadow:0 0 10px rgba(60,215,255,.45)}.legenda{margin-top:10px;font-size:10px;line-height:1.7}
+.log{margin-top:auto;padding:12px 14px;border-radius:12px;background:rgba(0,0,0,.45);border:1px solid rgba(255,255,255,.15)}pre{min-height:48px;margin:8px 0 0;font:12px/1.6 'JetBrains Mono',monospace;color:#C8C9CB;white-space:pre-wrap;overflow-wrap:anywhere;max-height:220px;overflow:auto}.agentes ul{display:flex;flex-direction:column}.agente{padding:12px 0;border-top:1px solid rgba(255,255,255,.12)}.agente-cab{display:flex;align-items:center;gap:10px;font-size:14px}.agente-cab strong{flex:1;font-weight:500}.agente .tile,.voce .tile{width:32px;height:32px;font-size:14px;border-radius:8px;border-style:solid}.agente .mono{font-size:10px}.papel{margin:6px 0 0 42px;line-height:1.6}.uso{margin:6px 0 0 42px}.barra{height:3px;background:rgba(255,255,255,.16);margin:5px 0}.barra i{display:block;height:100%;background:#3CD7FF}.voce{margin-top:auto;padding:12px;border:1px dashed #71818E;border-radius:12px}.sistema{display:flex;flex-wrap:wrap;gap:8px;padding-top:12px;border-top:1px solid rgba(255,255,255,.15)}.sistema span{flex:1;font-size:10px;white-space:nowrap}.modelos{overflow-wrap:anywhere;line-height:1.6;font-size:10px}.falha-fonte{padding:10px 14px;border:1px solid #FFB8C8;border-radius:10px;background:#18202C;font-size:13px}.sr{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
+@keyframes pulsa{50%{box-shadow:0 0 18px rgba(60,215,255,.4)}}
+@media(min-width:1201px){.workspace{flex:1}.tarefas,.pipeline,.agentes{min-height:570px}}
+@media(max-width:1200px){.workspace{grid-template-columns:200px minmax(0,1fr)}.agentes{grid-column:1/-1}.agentes ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 18px}.voce{margin-top:0}.nos{gap:8px}.pipeline{padding:18px 14px}.no .tile{width:48px;height:48px}.no strong{font-size:10px;letter-spacing:0}.no:not(:last-child)::after{top:16px;left:calc(100% - 2px);width:12px}.caminho{grid-template-columns:.75fr 20px 1fr 72px 1fr 20px 1fr}.fio .mono{font-size:9px}.caixa{padding:10px}.caixa p{font-size:13px}.caixa .mono,.destino .mono{font-size:10px}.destino{flex-direction:column;gap:4px}.tarefas,.pipeline{min-height:540px}.regras{font-size:10px}}
+@media(max-width:950px){.corpo{padding:12px;gap:12px}main{gap:12px}.workspace{gap:12px;grid-template-columns:180px minmax(0,1fr)}.caminho{grid-template-columns:.7fr 12px 1fr 60px 1fr 12px 1fr}.roteamento{padding:16px 14px}.nos{gap:5px}.no .mono{font-size:9px}.laco span{font-size:9px}.linhas-tempo{grid-template-columns:120px minmax(0,1fr)}.meta{margin-left:0}.selo{margin-left:auto}.atualizacao{width:100%;text-align:right}header{flex-wrap:wrap;gap:10px}.papel{margin-left:0}}
+@media(max-width:760px){.corpo{flex-direction:column}nav{width:100%;flex-direction:row;flex-wrap:wrap;justify-content:space-around}.nav{width:60px;font-size:10px;letter-spacing:0}.workspace{display:flex;flex-direction:column}.tarefas,.pipeline{min-height:0}.lista-tarefas{max-height:240px}.novo{margin-top:8px}.caminho{display:flex;flex-wrap:wrap;gap:12px}.caminho>.caixa{flex:1;min-width:140px}.caminho>.fio{display:none}.destinos{width:100%;flex-direction:row}.destino{flex:1}.nos{grid-template-columns:repeat(4,minmax(0,1fr));gap:22px 8px}.no:nth-child(4)::after{display:none}.laco{width:60%;margin-bottom:12px}.log{margin-top:8px}.agentes ul{grid-template-columns:repeat(2,minmax(0,1fr))}.marca{font-size:14px}.atualizacao{text-align:left}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+@media(max-width:950px){.pipeline>.cab{flex-wrap:wrap}.pipeline .cab .meta{flex-basis:100%;white-space:normal}}
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+<a class="marca" href="/central.html" aria-label="Jarvis Central"><span class="logo" aria-hidden="true"></span>JARVIS</a>
+<span class="mono">/ ORQUESTRADOR</span>
+<span class="selo" id="conexao" role="status">CONECTANDO</span>
+<span class="mono atualizacao" id="atualizacao">ATUALIZA A CADA 3 S</span>
+</header>
+<div class="corpo">
+<script src="/menu.js"></script>
+<main aria-label="Orquestrador do Jarvis">
+<p id="fonte-status" class="falha-fonte erro" role="status" hidden></p>
+<section class="vidro hud bloco roteamento" aria-labelledby="t-rota">
+  <div class="cab"><h2 class="rot" id="t-rota">Roteamento</h2><span class="mono" id="ultima-rota">Sem decisões registradas</span></div>
+  <div class="caminho">
+    <div class="caixa"><p class="mono">ENTRADA</p><p>Voz ou chat</p></div><div class="fio" aria-hidden="true"></div>
+    <div class="caixa jev"><p class="mono">1 · JEV (TYPESAFE)</p><p>Decide a rota em até 3 s</p><p class="mono">CONFIANÇA ≥ 0,85 → DIRETO</p></div>
+    <div class="fio" aria-hidden="true"><span class="mono">DÚVIDA OU FALHA</span></div>
+    <div class="caixa"><p class="mono">2 · OLLAMA LOCAL</p><p>qwen2.5:7b, reserva</p><p class="mono">PROCESSAMENTO LOCAL</p></div><div class="fio" aria-hidden="true"></div>
+    <div class="destinos"><div class="caixa destino" id="rota-chat"><span>Chat</span><span class="mono">AÇÃO PESSOAL</span></div><div class="caixa destino" id="rota-flow"><span>Flow</span><span class="mono">CÓDIGO</span></div><div class="caixa destino" id="rota-esclarecer"><span>Esclarecer</span><span class="mono">FALTA INFO</span></div></div>
+  </div>
+  <details class="decisoes"><summary id="decisoes-n">Últimas decisões · sem registros</summary><p class="mono regras">Flow direto pela Jev exige conversa sem histórico. Pedidos mistos pedem esclarecimento; falha no modelo local também. O registro não informa qual roteador decidiu.</p><ul id="decisoes"></ul></details>
+</section>
+<div class="workspace">
+  <section class="vidro bloco tarefas" aria-labelledby="t-tarefas">
+    <div class="cab"><h2 class="rot" id="t-tarefas">Tarefas</h2><span class="mono" id="tarefas-n"></span></div>
+    <div class="lista-tarefas" id="tarefas"><p class="vazio">Carregando tarefas…</p></div>
+    <p class="mono">HISTÓRICO</p><div class="historico" id="historico"></div>
+    <form class="novo" id="flow-form"><label class="mono" for="pedido">NOVO PEDIDO</label><textarea id="pedido" rows="2" maxlength="8000" placeholder="O que o Flow deve fazer?" required></textarea><button class="enviar" id="enviar-flow" type="submit">ENVIAR AO FLOW</button><p id="flow-status" role="status"></p></form>
+  </section>
+  <section class="vidro hud bloco pipeline" aria-labelledby="t-pipeline">
+    <div class="cab"><h2 class="rot" id="t-pipeline">Pipeline</h2><h3 class="pedido-titulo" id="pedido-titulo">Nenhuma tarefa selecionada</h3><span class="mono meta" id="meta"></span></div>
+    <p class="vazio" id="motivo"></p><div id="pipeline"><p class="vazio">O pipeline aparece quando houver uma tarefa.</p></div>
+    <div class="tempo"><div class="cab"><h3 class="rot">Linha do tempo</h3><span class="mono" id="escala">MESMA ESCALA PARA TODAS</span></div><div class="linhas-tempo" id="tempo"></div><p class="mono legenda">PREPARANDO · ESPECIFICAÇÃO · DEV · GATE · REVISÃO · CORREÇÃO</p></div>
+    <div class="log"><div class="cab"><h3 class="rot">Log ao vivo</h3><span class="mono" id="log-tarefa"></span></div><pre id="log" tabindex="0" aria-label="Log da tarefa selecionada">Sem log disponível.</pre></div>
+  </section>
+  <section class="vidro bloco agentes" aria-labelledby="t-agentes"><div class="cab"><h2 class="rot" id="t-agentes">Agentes</h2><span class="mono">PAPEL · CARGA</span></div><ul id="agentes"><li class="vazio">Carregando agentes…</li></ul><div class="sistema" id="sistema"></div><p class="mono modelos" id="modelos"></p><div class="voce"><div class="agente-cab"><span class="tile" aria-hidden="true">V</span><strong>Você</strong><span class="mono" id="aprovacoes">Sem tarefas</span></div><p class="mono papel">APROVA O QUE VAI PRO CÓDIGO</p></div></section>
+</div>
+</main>
+</div>
+</div>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const TZ = 'America/Sao_Paulo';
+const nomes = {claude:'Claude',codex:'Codex',gemini:'Gemini',local:'Local',voce:'Você'};
+const iniciais = {claude:'C',codex:'X',gemini:'G',ollama:'L'};
+const estados = {rodando:'● RODANDO',ok:'✓ OK',pulado:'PULADO',pendente:'PENDENTE',falhou:'FALHOU'};
+let escolhida = null, dados = null, consulta = null, temporizador, tentativa = null, enviando = false;
+function el(tag, props = {}, ...filhos) { const e=document.createElement(tag);Object.assign(e,props);e.append(...filhos);return e; }
+function vazio(texto) { return el('p',{className:'vazio'},texto); }
+function hora(data) { return new Date(data).toLocaleString('pt-BR',{timeZone:TZ,day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit'}); }
+function dur(ms) { const s=Math.round(ms/1000);return s>=60 ? Math.floor(s/60)+'m'+String(s%60).padStart(2,'0') : s+'s'; }
+function pct(n) { return Number.isFinite(n) ? n.toLocaleString('pt-BR',{maximumFractionDigits:1})+'%' : 'sem dados'; }
+function reset(ts) { const d=new Date(typeof ts==='number' ? ts*1000 : ts);return Number.isNaN(d.getTime()) ? 'Renovação indisponível' : 'Renova '+hora(d); }
+function nomeCurto(pedido) {
+  const primeira=pedido.trim().split(/[\r\n]|[.!?](?:\s|$)/,1)[0].trim();
+  return primeira.length>60 ? primeira.slice(0,59).trimEnd()+'…' : primeira;
+}
+function estado(t) { return t.estado==='interrompida' && t.iniciou===false ? 'NÃO INICIADA' : t.estado==='aprovacao' ? 'AGUARDANDO APROVAÇÃO' : t.estado.toUpperCase(); }
+async function api(url, corpo, signal) {
+  const r=await fetch(url,{cache:'no-store',signal,...(corpo===undefined ? {} : {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(corpo)})});
+  const texto=await r.text();let j;try{j=JSON.parse(texto);}catch{j={};}if(!r.ok)throw new Error(j.error || 'indisponível');return j;
+}
+function selecionar(id) {
+  escolhida=id;
+  $('log').textContent='Carregando log da tarefa selecionada…';
+  if(dados)renderTarefas(dados);
+  atualizar();
+}
+function renderRota(r) {
+  const ultima=r.decisoes[0];
+  $('ultima-rota').textContent=ultima ? 'ÚLTIMA DECISÃO · '+(ultima.em===null ? 'sem horário' : hora(ultima.em)) : 'SEM DECISÕES REGISTRADAS';
+  for(const id of r.destinos){const e=$('rota-'+id);e.classList.toggle('escolhido',ultima?.rota===id);e.setAttribute('aria-label',id+(ultima?.rota===id ? ': última rota escolhida' : ''));}
+  $('decisoes-n').textContent='Últimas decisões · '+r.decisoes.length+' registros';
+  $('decisoes').replaceChildren(...r.decisoes.map(d=>el('li',{},el('span',{className:'mono'},(d.em===null ? 'Sem horário' : hora(d.em))+' · '+(d.rota || 'Rota não registrada')+' · '+(d.status || 'Estado indisponível')),el('p',{},d.msg || 'Sem detalhes'))));
+}
+function renderTarefas(d) {
+  const foco=document.activeElement?.dataset?.tarefa;
+  const ativas=d.tarefas.filter(t=>t.estado==='rodando').length;
+  $('tarefas-n').textContent=ativas+' ATIVAS';
+  $('conexao').textContent=ativas+' TAREFAS NO FLOW';
+  $('tarefas').replaceChildren(...(d.tarefas.length ? d.tarefas.map(t=>{
+    const atual=t.pipeline.find(n=>n.estado==='rodando');
+    const mini=el('span',{className:'mini',ariaHidden:'true'},...t.pipeline.map(n=>el('i',{className:n.estado})));
+    const b=el('button',{className:'tarefa',type:'button',title:t.pedido,ariaLabel:t.pedido},el('span',{className:'tarefa-pedido',title:t.pedido},t.pedido),mini,el('span',{className:'mono tarefa-estado '+t.estado},atual ? atual.id.toUpperCase()+' · '+(nomes[atual.fornecedor] || atual.fornecedor).toUpperCase() : estado(t)));
+    b.setAttribute('aria-pressed',String(t.id===escolhida));b.dataset.tarefa=t.id;b.addEventListener('click',()=>selecionar(t.id));return b;
+  }) : [vazio('Nenhuma tarefa registrada no Flow.')]));
+  if(foco)$('tarefas').querySelectorAll('button').forEach(b=>{if(b.dataset.tarefa===foco)b.focus({preventScroll:true});});
+  $('historico').replaceChildren(...[['aprovada','Aprovadas'],['recusada','Recusadas'],['falhou','Falhas'],['interrompida','Interrompidas']].map(([s,n])=>el('span',{},n+' · '+d.tarefas.filter(t=>t.estado===s).length)));
+  const t=d.tarefas.find(t=>t.id===escolhida);
+  $('pedido-titulo').textContent=t ? nomeCurto(t.pedido) : 'Nenhuma tarefa selecionada';
+  $('pedido-titulo').title=t?.pedido || '';
+  $('meta').textContent=t ? [t.projeto && 'PROJETO '+t.projeto,t.nivel && 'NÍVEL '+t.nivel,t.dev && 'DEV '+t.dev].filter(Boolean).join(' · ').toUpperCase() : '';
+  $('motivo').textContent=t?.motivo || (t ? estado(t) : '');$('motivo').classList.toggle('erro',['falhou','interrompida','recusada'].includes(t?.estado));$('motivo').hidden=!t;
+  if(!t){$('pipeline').replaceChildren(vazio('O pipeline aparece quando houver uma tarefa.'));return;}
+  const nos=el('div',{className:'nos'},...t.pipeline.map(n=>{
+    const nome=n.id==='especificação' ? 'Especif.' : n.id;
+    const no=el('div',{className:'no '+n.estado,title:n.id},el('div',{className:'tile',ariaHidden:'true'},n.inicial),el('strong',{},nome),el('span',{className:'mono'},(nomes[n.fornecedor] || n.fornecedor).toUpperCase()+(n.dur===null ? '' : ' · '+dur(n.dur))),el('span',{className:'mono estado'},estados[n.estado]));
+    no.setAttribute('aria-label',n.id+': '+n.estado);return no;
+  }));
+  $('pipeline').replaceChildren(nos,el('div',{className:'laco'},el('span',{className:'mono'},'↶ CORREÇÃO VOLTA AO GATE')));
+}
+function renderTempo(d) {
+  $('escala').textContent='MESMA ESCALA · '+dur(d.maior);
+  const linhas=[];
+  for(const t of d.tarefas){
+    const b=el('button',{type:'button',className:'tempo-nome',title:t.pedido},t.pedido);b.setAttribute('aria-pressed',String(t.id===escolhida));b.addEventListener('click',()=>selecionar(t.id));
+    const trilho=el('div',{className:'trilho',role:'img',ariaLabel:t.pedido+': '+dur(t.duracao)});
+    for(const s of t.segmentos){const ativo=s.fim===null && t.estado==='rodando';const seg=el('span',{className:'segmento '+s.tipo+(ativo?' aberto':''),title:s.fase+' · '+dur(s.dur)});seg.style.width=(100*s.dur/d.maior)+'%';trilho.append(seg);}
+    linhas.push(b,trilho);
+  }
+  $('tempo').replaceChildren(...(linhas.length ? linhas : [vazio('Sem fases registradas.')]));
+}
+function renderAgentes(d) {
+  const papeis={claude:'ESPECIFICA · DEV · REVISA',codex:'DEV · REVISA',gemini:'PESQUISA',ollama:'GATE · OLLAMA DE RESERVA'};
+  const cards=d.agentes.map(a=>{
+    const estado=a.carga ? a.papeis.join(' · ').toUpperCase() : a.estado.toUpperCase();
+    const li=el('li',{className:'agente'},el('div',{className:'agente-cab'},el('span',{className:'tile',ariaHidden:'true'},iniciais[a.id]),el('strong',{},a.id==='ollama' ? 'Local' : a.nome),el('span',{className:'mono '+(a.carga?'ativo':'')},estado)),el('p',{className:'mono papel'},papeis[a.id]+' · '+a.carga+' ATIVAS'));
+    for(const u of a.usos || []){const barra=el('div',{className:'barra',ariaHidden:'true'},el('i'));barra.firstChild.style.width=Math.max(0,Math.min(100,u.used_percentage))+'%';li.append(el('div',{className:'uso'},barra,el('p',{className:'mono'},u.janela+' · '+pct(u.used_percentage)),el('p',{className:'mono'},reset(u.resets_at))));}
+    if(a.id!=='ollama' && !a.usos?.length)li.append(el('p',{className:'mono papel'},'Cotas indisponíveis'));
+    return li;
+  });
+  cards.push(el('li',{className:'agente'},el('div',{className:'agente-cab'},el('span',{className:'tile',ariaHidden:'true'},'J'),el('strong',{},'Jev'),el('span',{className:'mono'},'SEM TELEMETRIA')),el('p',{className:'mono papel'},'ROTEADOR · ATÉ 3 S')));
+  $('agentes').replaceChildren(...cards);
+  $('aprovacoes').textContent=d.tarefas.filter(t=>t.estado==='aprovacao').length+' ESPERANDO';
+  $('sistema').replaceChildren(...[['CPU',d.sistema.cpu],['RAM',d.sistema.ram],['GPU',d.sistema.gpu?.used_percentage]].map(([n,v])=>el('span',{className:'mono'},n+' · '+pct(v))));
+  const local=d.agentes.find(a=>a.id==='ollama');$('modelos').textContent=!local?.online ? 'Ollama indisponível' : local.modelos?.length ? 'OLLAMA · '+local.modelos.map(m=>m.nome).join(' · ') : 'Ollama online · nenhum modelo carregado';
+}
+async function atualizar() {
+  clearTimeout(temporizador);consulta?.abort();const atual=new AbortController();consulta=atual;
+  try{
+    const d=await api('/dados/orquestrador'+(escolhida ? '?id='+encodeURIComponent(escolhida) : ''),undefined,atual.signal);
+    if(atual.signal.aborted)return;
+    dados=d;if(!escolhida || !d.tarefas.some(t=>t.id===escolhida))escolhida=d.log.id;
+    renderRota(d.roteamento);renderTarefas(d);renderTempo(d);renderAgentes(d);
+    const pedidoLog=d.tarefas.find(t=>t.id===d.log.id)?.pedido || '';
+    $('log-tarefa').textContent=nomeCurto(pedidoLog);$('log-tarefa').title=pedidoLog;
+    $('log').textContent=d.log.texto || 'Sem log disponível para esta tarefa.';
+    $('atualizacao').textContent='ATUALIZA A CADA 3 S · '+hora(d.agora);$('fonte-status').hidden=true;
+  }catch(erro){if(erro.name!=='AbortError'){$('conexao').textContent='SEM CONEXÃO';$('fonte-status').textContent='Leitura indisponível. '+(dados?'Exibindo a última leitura; os estados podem ter mudado.':'Nenhuma leitura recebida.');$('fonte-status').hidden=false;}}
+  finally{if(consulta===atual)temporizador=setTimeout(atualizar,3000);}
+}
+$('flow-form').addEventListener('submit',async e=>{
+  e.preventDefault();const pedido=$('pedido').value.trim();if(!pedido || enviando)return;
+  if(!tentativa || tentativa.pedido!==pedido)tentativa={pedido,reqId:crypto.randomUUID()};
+  enviando=true;$('enviar-flow').disabled=true;$('pedido').readOnly=true;$('flow-status').textContent='Enviando ao Jarvis…';
+  try{const d=await api('/api/assistant',{...tentativa,messages:[]});$('flow-status').textContent=d.msg || d.pergunta || 'O Jarvis não encaminhou o pedido ao Flow. Consulte o Jarvis no navegador.';atualizar();}
+  catch(erro){$('flow-status').textContent='Jarvis indisponível: '+erro.message+'. Consulte o painel antes de mudar ou reenviar o pedido.';}
+  finally{enviando=false;$('enviar-flow').disabled=false;$('pedido').readOnly=false;}
+});
+atualizar();
+</script>
+</body>
+</html>

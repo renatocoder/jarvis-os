@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jarvis · Agenda</title>
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#04070C;color:#F2F2F0;font-family:'Space Grotesk',system-ui,sans-serif;font-variant-numeric:tabular-nums}button{font:inherit;color:inherit;cursor:pointer}button,a{min-height:44px;touch-action:manipulation}button:disabled{cursor:default;opacity:.6}button:focus-visible,a:focus-visible{outline:2px solid #9CEBFF;outline-offset:3px}a{color:#C8C9CB;text-decoration:none}a:hover{color:#9CEBFF}[hidden]{display:none!important}p,h1,h2{margin:0}ul,ol{list-style:none;margin:0;padding:0}
+.app{position:relative;isolation:isolate;min-height:100vh;display:flex;flex-direction:column;border:1px solid rgba(255,255,255,.22);background:radial-gradient(900px 600px at 55% 30%,rgba(60,140,220,.16),transparent 70%),radial-gradient(520px 380px at 50% 46%,rgba(60,215,255,.10),transparent 70%),radial-gradient(600px 460px at 0% 100%,rgba(40,90,180,.16),transparent 70%),#04070C}.app::before,.app::after{content:"";position:absolute;inset:0;pointer-events:none}.app::before{z-index:-1;background-image:radial-gradient(rgba(60,215,255,.12) 1px,transparent 1.4px);background-size:24px 24px}.app::after{z-index:5;background:repeating-linear-gradient(0deg,rgba(255,255,255,.018) 0 1px,transparent 1px 3px)}
+header{display:flex;align-items:center;gap:20px;min-height:72px;padding:12px 24px;border-bottom:1px solid rgba(255,255,255,.14);background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.02))}.marca{display:flex;align-items:center;gap:16px;font-size:20px;font-weight:700;letter-spacing:.42em}.logo{width:28px;height:28px;flex-shrink:0;border-radius:50%;background:radial-gradient(circle,#fff 0 18%,rgba(255,255,255,.9) 30%,transparent 62%);border:1px solid rgba(255,255,255,.7);box-shadow:0 0 16px 3px rgba(60,215,255,.6),inset 0 0 8px rgba(60,215,255,.8)}.mono{font:11px/1.6 'JetBrains Mono',monospace;letter-spacing:.06em;color:#B4B6B9}.selo{padding:6px 12px;border:1px solid rgba(160,230,255,.35);color:#9CEBFF;font-size:11px;letter-spacing:.12em}.relogio{margin-left:auto;display:grid;text-align:right}#hora{font-size:24px;letter-spacing:.08em;text-shadow:0 0 20px rgba(60,215,255,.6)}
+.corpo{flex:1;display:flex;gap:20px;padding:20px;min-width:0}.vidro{position:relative;background:linear-gradient(155deg,rgba(255,255,255,.06),rgba(255,255,255,.012) 45%,rgba(60,215,255,.035));border:1px solid rgba(160,230,255,.16);border-radius:20px;-webkit-backdrop-filter:blur(14px) saturate(140%);backdrop-filter:blur(14px) saturate(140%);box-shadow:inset 0 1px 0 rgba(255,255,255,.26),inset 0 0 40px rgba(60,215,255,.05),0 24px 60px -30px rgba(0,0,0,.55)}.vidro::before{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(118deg,rgba(255,255,255,.10),transparent 28%);pointer-events:none}.hud::after{content:"";position:absolute;inset:-1px;border-radius:inherit;pointer-events:none;background:linear-gradient(#3CD7FF,#3CD7FF) top left/18px 2px no-repeat,linear-gradient(#3CD7FF,#3CD7FF) top left/2px 18px no-repeat,linear-gradient(#3CD7FF,#3CD7FF) bottom right/18px 2px no-repeat,linear-gradient(#3CD7FF,#3CD7FF) bottom right/2px 18px no-repeat}
+nav{width:88px;flex-shrink:0;padding:10px 8px;display:flex;flex-direction:column;align-items:center;gap:4px}.nav{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;width:72px;min-height:64px;border-radius:14px;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#B4B6B9}.nav svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8}.nav[aria-current]{background:rgba(60,215,255,.14);color:#F2F2F0;box-shadow:inset 0 0 0 1px rgba(60,215,255,.45),0 0 18px -4px rgba(60,215,255,.6)}a.nav:hover{background:rgba(60,215,255,.08)}
+main{min-width:0;flex:1;display:flex;flex-direction:column;gap:20px}.titulo{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}h1{font-size:32px;letter-spacing:.12em;font-weight:500}.titulo p{margin-top:4px}.simples{padding:8px 14px;border:1px solid rgba(160,230,255,.3);border-radius:10px;background:rgba(4,7,12,.45);font-size:12px}.simples:hover{background:rgba(60,215,255,.12)}.rot{font-size:13px;letter-spacing:.18em;text-transform:uppercase;font-weight:600;color:#C8C9CB;display:flex;align-items:center;gap:10px}.rot::before{content:"";width:6px;height:6px;background:#3CD7FF;transform:rotate(45deg);box-shadow:0 0 8px #3CD7FF}.bloco{padding:24px;min-width:0}.vazio{padding:22px 0;color:#B4B6B9;font-size:14px;line-height:1.6}.fonte{line-height:1.7}.aviso{padding:12px 16px;border:1px solid #FFB8C8;border-radius:12px;color:#FFB8C8;background:rgba(30,15,26,.6);font-size:14px;line-height:1.6}
+.grade{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start}.criacao{grid-column:1/-1}.hoje{grid-column:1;grid-row:2}.atrasadas{grid-column:1;grid-row:3}.proximos{grid-column:2;grid-row:2/4}.cab{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:16px}.alternar{display:flex;gap:6px}.alternar button{min-width:84px}.alternar [aria-pressed=true]{background:rgba(60,215,255,.16);border-color:#9CEBFF;color:#9CEBFF}form{display:grid;grid-template-columns:minmax(0,2fr) repeat(3,minmax(0,1fr)) auto;gap:12px;align-items:end}label{display:flex;flex-direction:column;gap:8px;font-size:13px;color:#C8C9CB;min-width:0}input{width:100%;min-width:0;min-height:44px;padding:10px;border:1px solid rgba(160,230,255,.3);border-radius:10px;color:#F2F2F0;background:rgba(4,7,12,.6);font:inherit;color-scheme:dark}input:focus-visible{outline:2px solid #9CEBFF;outline-offset:3px}form button{min-height:44px}.ajuda{margin-top:12px;font-size:13px;line-height:1.6;color:#B4B6B9}#acao-status{margin-top:12px;line-height:1.6;overflow-wrap:anywhere}#acao-status.erro{color:#FFB8C8}.dias{display:grid;gap:16px}.dia{min-width:0;padding-top:16px;border-top:1px solid rgba(160,230,255,.16)}h3{margin:0 0 12px;font-size:14px;font-weight:500;color:#9CEBFF}.item{padding:14px 0;border-bottom:1px solid rgba(160,230,255,.12);overflow-wrap:anywhere}.item:last-child{border-bottom:0}.nome{font-size:15px;line-height:1.5}.detalhe{margin-top:5px;font-size:11px}.evento .nome::before{content:'◇ ';color:#9CEBFF}.tarefa .nome::before{content:'○ ';color:#B4B6B9}.atrasadas .detalhe{color:#FFB8C8}.item .vazio{font-size:12px}.dias .vazio{font-size:13px;padding:8px 0}.enviar{background:rgba(60,215,255,.16);border-color:#9CEBFF}
+@media(min-width:1300px){.grade{grid-template-columns:260px minmax(0,1fr)}.criacao{grid-column:1;grid-row:1}.atrasadas{grid-column:1;grid-row:2}.hoje{grid-column:2;grid-row:1}.proximos{grid-column:2;grid-row:2/4}.dias{grid-template-columns:repeat(7,minmax(0,1fr));gap:12px}.proximos{padding:20px}.dia h3{font-size:12px}.dias .nome{font-size:13px}.dias .detalhe{font-size:10px}.criacao form{grid-template-columns:minmax(0,1fr)}.criacao .cab{align-items:flex-start}}
+@media(max-width:1050px){.corpo,main,.grade{gap:16px}.bloco{padding:20px}form{grid-template-columns:repeat(2,minmax(0,1fr))}.campo-titulo{grid-column:1/-1}}
+@media(max-width:760px){header{padding:12px;gap:10px;flex-wrap:wrap}.marca{font-size:16px}.selo{font-size:10px}.relogio{width:100%;text-align:left}.corpo{padding:12px;flex-direction:column;gap:16px}nav{width:100%;flex-direction:row;flex-wrap:wrap;justify-content:space-around;padding:6px}.nav{width:60px;font-size:10px;letter-spacing:0}.bloco{padding:18px}h1{font-size:26px}}
+@media(max-width:760px){.grade{display:flex;flex-direction:column}.grade>section{width:100%}.criacao{order:0}.hoje{order:1}.atrasadas{order:2}.proximos{order:3}form{grid-template-columns:minmax(0,1fr)}.campo-titulo{grid-column:auto}.alternar{width:100%}.alternar button{flex:1}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+.semana{min-width:0}.semana-dias{display:grid;gap:16px}.semana+.semana{padding-top:16px;border-top:1px solid rgba(160,230,255,.3)}.dia h4{margin:0 0 12px;font-size:14px;font-weight:500;color:#9CEBFF}
+@media(min-width:1300px){.dias{grid-template-columns:minmax(0,1fr)}.semana-dias{grid-template-columns:repeat(7,minmax(0,1fr));gap:12px}.dia h4{font-size:12px}}
+.cal-cab{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}.cal-cab h2{margin:0 auto 0 0;font-size:20px;font-weight:500;letter-spacing:.08em}.cal-grade{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}.cal-sem{font:11px 'JetBrains Mono',monospace;color:#B4B6B9;text-align:center;padding:4px 0}.celula{display:flex;flex-direction:column;align-items:stretch;gap:2px;min-height:96px;padding:6px;border:1px solid rgba(160,230,255,.14);border-radius:10px;background:rgba(4,7,12,.35);text-align:left;overflow:hidden}.celula:hover{background:rgba(60,215,255,.08)}.celula.fora{opacity:.4}.celula.hoje-c{border-color:#3CD7FF;box-shadow:inset 0 0 0 1px rgba(60,215,255,.5)}.celula.sel{background:rgba(60,215,255,.16)}.celula .num{font-size:12px;font-weight:600}.chip{display:block;font-size:11px;line-height:1.35;padding:1px 5px;border-radius:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.chip.evento{background:rgba(60,140,220,.35)}.chip.tarefa{background:rgba(255,255,255,.12)}.chip.atrasada{background:rgba(255,184,200,.22);color:#FFB8C8}.mais{font-size:10px;color:#B4B6B9}.painel-dia{margin-top:16px;padding-top:16px;border-top:1px solid rgba(160,230,255,.2)}.painel-dia li{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid rgba(160,230,255,.1)}.apagar{min-height:36px;padding:4px 10px;border:1px solid rgba(255,184,200,.5);border-radius:8px;background:transparent;color:#FFB8C8;font-size:12px}.apagar:hover{background:rgba(255,184,200,.12)}
+@media(max-width:760px){.celula{min-height:56px;padding:3px}.chip{font-size:9px;padding:0 3px}.cal-cab h2{font-size:16px}}
+.vistas{margin:0 0 16px}[data-vista=semana] .proximos{grid-column:1/-1;grid-row:1}[data-vista=semana] .criacao{grid-row:2}[data-vista=semana] .atrasadas{grid-column:1/-1;grid-row:3}@media(min-width:1300px){[data-vista=semana] .proximos{grid-column:2;grid-row:1/3}[data-vista=semana] .criacao{grid-column:1;grid-row:1}[data-vista=semana] .atrasadas{grid-column:1;grid-row:2}}[data-vista=hoje] #calendario,[data-vista=hoje] .proximos,[data-vista=semana] #calendario,[data-vista=semana] .hoje,[data-vista=mes] .hoje,[data-vista=mes] .atrasadas,[data-vista=mes] .proximos{display:none}
+</style>
+</head>
+<body>
+<div class="app">
+<header><a class="marca" href="/central.html" aria-label="Jarvis Central"><span class="logo" aria-hidden="true"></span>JARVIS</a><span class="mono">/ AGENDA</span><span class="selo" id="conexao" role="status">CONECTANDO</span><div class="relogio"><time id="hora"></time><span class="mono" id="data">Brasília</span></div></header>
+<div class="corpo">
+<script src="/menu.js"></script>
+<main id="raiz">
+<div class="titulo"><div><h1>AGENDA</h1><p class="mono">COMPROMISSOS E PRAZOS</p></div><button class="simples" id="atualizar" type="button">Atualizar</button></div>
+<div class="alternar vistas" role="group" aria-label="Visualização"><button class="simples" type="button" id="vista-hoje">Hoje</button><button class="simples" type="button" id="vista-semana">Semana</button><button class="simples" type="button" id="vista-mes">Mês</button></div>
+<p id="fonte-status" class="aviso" role="alert" hidden></p>
+<p id="google-status" class="aviso" role="status" hidden></p>
+<button class="simples" id="google-conectar" type="button" hidden>Conectar Google</button>
+<section class="vidro hud bloco" id="calendario" aria-labelledby="t-cal">
+  <div class="cal-cab"><h2 id="t-cal">Mês</h2><button class="simples" id="cal-ant" type="button" aria-label="Mês anterior">‹</button><button class="simples" id="cal-hoje" type="button">Hoje</button><button class="simples" id="cal-prox" type="button" aria-label="Próximo mês">›</button></div>
+  <div class="cal-grade" id="cal-grade"><p class="vazio">Carregando…</p></div>
+  <div class="painel-dia" id="painel-dia" hidden><div class="cab"><h3 class="rot" id="painel-titulo"></h3><button class="simples" id="painel-add" type="button">Adicionar neste dia</button></div><ul id="painel-lista"></ul></div>
+</section>
+<div class="grade">
+  <section class="vidro hud bloco criacao" aria-labelledby="t-criar">
+    <div class="cab"><h2 class="rot" id="t-criar">Adicionar</h2><div class="alternar" role="group" aria-label="Tipo de compromisso"><button class="simples" type="button" id="tipo-tarefa" aria-pressed="true">Tarefa</button><button class="simples" type="button" id="tipo-evento" aria-pressed="false">Evento</button></div></div>
+    <form id="criar">
+      <label class="campo-titulo" for="titulo">Título<input id="titulo" name="titulo" maxlength="200" required autocomplete="off"></label>
+      <label for="prazo">Data<input id="prazo" name="data" type="date"></label>
+      <label for="inicio"><span id="inicio-label">Hora (opcional)</span><input id="inicio" name="inicio" type="time"></label>
+      <label id="campo-fim" for="fim" hidden>Fim (opcional)<input id="fim" name="fim" type="time"></label>
+      <button class="simples enviar" id="enviar" type="submit" disabled>Criar tarefa</button>
+    </form>
+    <p class="ajuda" id="form-aviso">Horários de Brasília</p>
+    <p id="acao-status" role="status" aria-live="polite"></p>
+  </section>
+  <section class="vidro bloco hoje" aria-labelledby="t-hoje"><div class="cab"><h2 class="rot" id="t-hoje">Hoje</h2><span class="mono" id="hoje-data"></span></div><ul id="hoje"><li class="vazio">Carregando…</li></ul></section>
+  <section class="vidro bloco atrasadas" id="bloco-atrasadas" aria-labelledby="t-atrasadas" hidden><div class="cab"><h2 class="rot" id="t-atrasadas">Atrasadas</h2><span class="mono" id="atrasadas-n"></span></div><ul id="atrasadas"></ul></section>
+  <section class="vidro bloco proximos" aria-labelledby="t-proximos"><div class="cab"><h2 class="rot" id="t-proximos">Próximos 14 dias</h2></div><div class="dias" id="dias"><p class="vazio">Carregando…</p></div></section>
+</div>
+<p class="mono fonte" id="ultima">Horários de Brasília · atualização a cada 20 s</p>
+</main>
+</div>
+</div>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const TZ = 'America/Sao_Paulo';
+let dados = null, ocupado = false, enviando = false, desatualizado = true, tipo = 'tarefa', timer;
+const tentativas = new Map();
+function el(tag, classe, texto) { const e=document.createElement(tag);if(classe)e.className=classe;if(texto!==undefined)e.textContent=texto;return e; }
+function vazio(texto='Nada na agenda ainda.', tag='li') { return el(tag,'vazio',texto); }
+function dia() { return new Date().toLocaleDateString('sv-SE',{timeZone:TZ}); }
+function hm() { return new Date().toLocaleTimeString('pt-BR',{timeZone:TZ,hour:'2-digit',minute:'2-digit',hourCycle:'h23'}); }
+function rotulo(date) { return new Date(date+'T12:00:00-03:00').toLocaleDateString('pt-BR',{timeZone:TZ,weekday:'short',day:'2-digit',month:'2-digit'}).replace('.', ''); }
+async function api(url, corpo) {
+  const r=await fetch(url,{cache:'no-store',signal:AbortSignal.timeout(10000),...(corpo===undefined ? {} : {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(corpo)})});
+  let j;try{j=await r.json();}catch{throw new Error('Resposta indisponível. Atualize a agenda.');}
+  if(!r.ok)throw new Error(j.error || 'Jarvis indisponível.');return j;
+}
+async function ler() {
+  const d=await api('/dados/agenda'+(mes && mes!==dia().slice(0,7) ? '?mes='+mes : ''));
+  const tarefaValida=t=>t && typeof t.name==='string' && typeof t.due==='string' && (t.time===null || typeof t.time==='string');
+  const eventoValido=e=>e && typeof e.title==='string' && (e.start===null || typeof e.start==='string') && (e.end===null || typeof e.end==='string');
+  if(!d || d.date!==dia() || typeof d.escrita!=='boolean' || typeof d.conectado!=='boolean' || !Array.isArray(d.dias) || d.dias.length!==15 || !Array.isArray(d.atrasadas) || !d.atrasadas.every(tarefaValida) || d.dias.some(x=>!x || typeof x.date!=='string' || !Array.isArray(x.eventos) || !x.eventos.every(eventoValido) || !Array.isArray(x.tarefas) || !x.tarefas.every(tarefaValida)))throw new Error('Dados do dia indisponíveis. Atualize a agenda.');
+  dados=d;desatualizado=false;
+  $('fonte-status').hidden=true;$('conexao').textContent='SINCRONIZADO';
+  $('ultima').textContent='Atualizado às '+hm()+' · Brasília · atualização a cada 20 s';
+  if(d.sincronizadoEm){const t=new Date(d.sincronizadoEm);if(!Number.isNaN(t.getTime()))$('ultima').textContent+=' · Google: '+t.toLocaleString('pt-BR',{timeZone:TZ});}
+  $('google-status').hidden=d.conectado && d.escrita && !d.erroGoogle;
+  $('google-conectar').hidden=d.conectado && d.escrita && !d.erroGoogle;$('google-conectar').textContent=d.conectado?'Reconectar Google':'Conectar Google';
+  $('google-status').textContent=[!d.conectado?'Google desconectado':!d.escrita?'Google em modo de leitura. Clique em Reconectar Google para criar eventos.':'',d.erroGoogle || ''].filter(Boolean).join(' · ');
+  if(d.erroGoogle){$('conexao').textContent='SEM ATUALIZAÇÃO';$('fonte-status').textContent='Google sem atualização. Exibindo os eventos da última sincronização.';$('fonte-status').hidden=false;}
+}
+function falha(e) {
+  desatualizado=true;$('conexao').textContent='SEM ATUALIZAÇÃO';
+  $('fonte-status').textContent=(dados ? 'Exibindo a última leitura. ' : '')+e.message;
+  $('fonte-status').hidden=false;
+}
+function travar() {
+  $('atualizar').disabled=ocupado || enviando;
+  const semEscrita=tipo==='evento' && !(dados?.conectado && dados?.escrita);
+  for(const id of ['titulo','prazo','inicio','fim'])$(id).disabled=enviando || semEscrita;
+  $('tipo-tarefa').disabled=enviando;$('tipo-evento').disabled=enviando;
+  $('enviar').disabled=ocupado || enviando || desatualizado || semEscrita;
+  $('enviar').textContent=enviando?'Salvando…':tipo==='evento'?'Criar evento':'Criar tarefa';
+  $('form-aviso').textContent=semEscrita?'Reconecte o Google (botão no topo)':'Horários de Brasília';
+}
+function item(nome, detalhe, classe, acao) {
+  const li=el('li','item '+classe);li.append(el('p','nome',nome),el('p','mono detalhe',detalhe));if(acao)li.append(acao);return li;
+}
+function itens(d) {
+  const xs=[...d.eventos.map(e=>item(e.title,e.start ? e.start+(e.end?' – '+e.end:'')+' · Evento':'Dia inteiro · Evento','evento',botaoApagar(e,'evento'))),
+    ...d.tarefas.map(t=>item(t.name,[t.time || 'Sem horário','Tarefa',t.area].filter(Boolean).join(' · '),'tarefa',botaoApagar(t,'tarefa')))];
+  return xs.length?xs:[vazio()];
+}
+function render() {
+  renderCal();
+  if(!dados){if(desatualizado){$('hoje').replaceChildren(vazio('Agenda indisponível.'));$('dias').replaceChildren(vazio('Agenda indisponível.','p'));}return;}
+  $('hoje-data').textContent=rotulo(dados.date);
+  $('hoje').replaceChildren(...itens(dados.dias[0]));
+  $('bloco-atrasadas').hidden=!dados.atrasadas.length;
+  $('atrasadas-n').textContent=String(dados.atrasadas.length);
+  $('atrasadas').replaceChildren(...(dados.atrasadas.length?dados.atrasadas.map(t=>item(t.name,[rotulo(t.due),t.time,t.area].filter(Boolean).join(' · '),'tarefa',botaoApagar(t,'tarefa'))):[vazio('Sem atrasadas.')]));
+  $('dias').replaceChildren(...[1,8].map((inicio,i)=>{
+    const dias=dados.dias.slice(inicio,inicio+7);
+    const semana=el('section','semana');const grade=el('div','semana-dias');
+    semana.append(el('h3','','Semana '+(i+1)+' · '+rotulo(dias[0].date)+' – '+rotulo(dias[6].date)));
+    grade.append(...dias.map(d=>{
+      const section=el('section','dia');const titulo=el('h4','',rotulo(d.date));const lista=el('ul');lista.append(...itens(d));section.append(titulo,lista);return section;
+    }));semana.append(grade);return semana;
+  }));
+}
+function agendar() { clearTimeout(timer);timer=setTimeout(atualizar,20000); }
+
+let mes=null, diaSel=null;
+const MESES=['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
+function moveMes(n) { const [a,m]=(mes||dia().slice(0,7)).split('-').map(Number);mes=new Date(Date.UTC(a,m-1+n,1)).toISOString().slice(0,7);diaSel=null;atualizar(); }
+async function apagar(corpo) {
+  try{const r=await api('/api/agenda',{acao:'apagar',...corpo});$('acao-status').textContent=r.msg;await atualizar();}
+  catch(e){$('acao-status').textContent=e.message;}
+}
+const corpoApagar=(x,tipo)=>tipo==='evento'?{tipo,cal:x.cal,eid:x.eid}:{tipo,file:x.file};
+function botaoApagar(x,tipo) {
+    if(tipo==='evento'&&(!x.cal||!x.eid||!dados?.escrita))return null;
+  const b=el('button','apagar',tipo==='tarefa'&&x.moodle?'Concluir':'Apagar');b.type='button';b.addEventListener('click',()=>{if(b.dataset.ok!=='1'){b.dataset.ok='1';b.textContent='Confirmar?';setTimeout(()=>{b.dataset.ok='';b.textContent=tipo==='tarefa'&&x.moodle?'Concluir':'Apagar';},4000);return;}apagar(corpoApagar(x,tipo));});return b;
+}
+function chips(d) {
+  const xs=[...d.eventos.map(e=>el('span','chip evento',(e.start?e.start+' ':'')+e.title)),
+    ...d.tarefas.map(t=>el('span','chip tarefa'+(dados&&(t.due<dados.date||(t.due===dados.date&&t.time&&t.time<dados.now))?' atrasada':''),(t.time?t.time+' ':'')+t.name))];
+  return xs.length>3?[...xs.slice(0,3),el('span','mais','+'+(xs.length-3)+' mais')]:xs;
+}
+function renderCal() {
+  const m=dados?.mes;
+  if(!m){$('cal-grade').replaceChildren(vazio('Calendário indisponível.','p'));return;}
+  const [a,n]=m.ym.split('-').map(Number);
+  $('t-cal').textContent=MESES[n-1]+' '+a;
+  const cels=['dom','seg','ter','qua','qui','sex','sáb'].map(s=>el('span','cal-sem',s));
+  for(const d of m.dias) {
+    const c=el('button','celula'+(d.date.slice(0,7)!==m.ym?' fora':'')+(d.date===dados.date?' hoje-c':'')+(d.date===diaSel?' sel':''));
+    c.type='button';c.setAttribute('aria-label',rotulo(d.date));
+    c.append(el('span','num',String(Number(d.date.slice(8)))),...chips(d));
+    c.addEventListener('click',()=>{diaSel=d.date;renderCal();});
+    cels.push(c);
+  }
+  $('cal-grade').replaceChildren(...cels);
+  const sel=m.dias.find(d=>d.date===diaSel);
+  $('painel-dia').hidden=!sel;
+  if(sel) {
+    $('painel-titulo').textContent=rotulo(sel.date);
+    const lis=[...sel.eventos.map(e=>[e,'evento']),...sel.tarefas.map(t=>[t,'tarefa'])].map(([x,tipo])=>{
+      const li=el('li');const txt=el('div');
+      txt.append(el('p','nome',x.title||x.name),el('p','mono detalhe',(tipo==='evento'?(x.start?x.start+(x.end?' – '+x.end:'')+' · Evento':'Dia inteiro · Evento'):[x.time||'Sem horário','Tarefa',x.area].filter(Boolean).join(' · '))));
+      li.append(txt);const b=botaoApagar(x,tipo);if(b)li.append(b);return li;
+    });
+    $('painel-lista').replaceChildren(...(lis.length?lis:[vazio('Nada neste dia.')]));
+  }
+}
+$('cal-ant').addEventListener('click',()=>moveMes(-1));
+$('cal-prox').addEventListener('click',()=>moveMes(1));
+$('cal-hoje').addEventListener('click',()=>{mes=dia().slice(0,7);diaSel=dia();atualizar();});
+$('painel-add').addEventListener('click',()=>{if(diaSel){$('prazo').value=diaSel;if($('titulo').focus)$('titulo').focus();}});
+async function salvar(e) {
+  e.preventDefault();
+  if(ocupado || enviando || desatualizado || (tipo==='evento' && !(dados?.conectado && dados?.escrita)))return;
+  if(!$('criar').reportValidity())return;
+  const corpo=tipo==='tarefa'?{tipo,titulo:$('titulo').value,prazo:$('prazo').value,hora:$('inicio').value}:{tipo,titulo:$('titulo').value,data:$('prazo').value,inicio:$('inicio').value,fim:$('fim').value};
+  const assinatura=JSON.stringify(corpo);
+  if(!tentativas.has(assinatura))tentativas.set(assinatura,crypto.randomUUID());
+  enviando=true;clearTimeout(timer);travar();$('acao-status').className='';$('acao-status').textContent='Salvando…';
+  try {
+    const r=await api('/api/agenda',{...corpo,chave:tentativas.get(assinatura)});
+    if(r.ok!==true)throw new Error('Não foi possível confirmar a criação.');
+    tentativas.delete(assinatura);$('criar').reset();$('prazo').value=dia();
+    $('acao-status').textContent=r.msg || 'Criado.';
+    try{await ler();}catch(erro){falha(erro);}
+  }catch(erro){$('acao-status').className='erro';$('acao-status').textContent=erro.message;falha(erro);}
+  finally{enviando=false;render();travar();agendar();}
+}
+async function atualizar() {
+  if(ocupado || enviando)return;ocupado=true;travar();
+  try{await ler();}
+  catch(e){falha(e);}
+  finally{ocupado=false;render();travar();agendar();}
+}
+function alternar(novo) {
+  if(enviando)return;tipo=novo;
+  $('tipo-tarefa').setAttribute('aria-pressed',String(tipo==='tarefa'));$('tipo-evento').setAttribute('aria-pressed',String(tipo==='evento'));
+  $('campo-fim').hidden=tipo==='tarefa';$('fim').required=false;$('prazo').required=tipo==='evento';
+  $('inicio-label').textContent=tipo==='tarefa'?'Hora (opcional)':'Início (opcional)';travar();
+}
+function vista(v) {
+  if(!['hoje','semana','mes'].includes(v))v='hoje';
+  $('raiz').setAttribute('data-vista',v);
+  for(const n of ['hoje','semana','mes'])$('vista-'+n).setAttribute('aria-pressed',String(n===v));
+  try{localStorage.setItem('agenda-vista',v);}catch{}
+}
+for(const n of ['hoje','semana','mes'])$('vista-'+n).addEventListener('click',()=>vista(n));
+let vInicial='hoje';try{vInicial=localStorage.getItem('agenda-vista')||'hoje';}catch{}
+vista(vInicial);
+function relogio() {
+  $('hora').textContent=hm();$('data').textContent=new Date().toLocaleDateString('pt-BR',{timeZone:TZ,weekday:'long',day:'numeric',month:'long'})+' · Brasília';
+  if(dados && dados.date!==dia() && !desatualizado){falha(new Error('O dia mudou. Atualize a agenda.'));travar();atualizar();}
+}
+$('google-conectar').addEventListener('click',async()=>{const b=$('google-conectar');b.disabled=true;
+  try{await api('/dados/google/conectar',{});$('google-status').hidden=false;$('google-status').textContent='Login aberto no navegador. Autorize o Google e volte aqui; esta tela atualiza sozinha.';}
+  catch(e){$('google-status').hidden=false;$('google-status').textContent=e.message;}
+  finally{b.disabled=false;}});
+$('atualizar').addEventListener('click',atualizar);
+$('tipo-tarefa').addEventListener('click',()=>alternar('tarefa'));$('tipo-evento').addEventListener('click',()=>alternar('evento'));
+$('criar').addEventListener('submit',salvar);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)atualizar();});
+window.addEventListener('online',atualizar);window.addEventListener('offline',()=>{falha(new Error('Sem conexão. Atualize a agenda quando voltar à rede.'));travar();});
+$('prazo').value=dia();relogio();setInterval(relogio,1000);atualizar();
+</script>
+</body>
+</html>

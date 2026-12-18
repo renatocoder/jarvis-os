@@ -1,0 +1,13 @@
+[Unit]
+Description=Jarvis por voz (escuta "hey Jarvis" no microfone do PC)
+After=jarvis.service pipewire.service
+
+[Service]
+WorkingDirectory=%h/projetos/jarvis/financeiro/voz
+ExecStart=%h/projetos/jarvis/financeiro/voz/.venv/bin/python -u jarvis_voz.py
+Restart=on-failure
+RestartSec=10
+MemoryMax=600M
+
+[Install]
+WantedBy=default.target

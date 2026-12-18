@@ -1,0 +1,12 @@
+[Unit]
+Description=Jarvis desktop (telas Vidro em 127.0.0.1:3100)
+After=jarvis.service
+
+[Service]
+WorkingDirectory=%h/projetos/jarvis/financeiro
+ExecStart=/usr/bin/python3 desktop/servidor.py
+Restart=on-failure
+RestartSec=3
+
+[Install]
+WantedBy=default.target

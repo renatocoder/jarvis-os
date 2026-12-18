@@ -1,0 +1,12 @@
+[Unit]
+Description=Jarvis: leitor da balança (BLE passivo) -> Saúde
+After=jarvis.service bluetooth.service
+
+[Service]
+WorkingDirectory=%h/projetos/jarvis/financeiro
+ExecStart=%h/.local/share/jarvis-balanca/venv/bin/python scripts/balanca.py
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=default.target

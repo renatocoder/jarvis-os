@@ -1,0 +1,96 @@
+{
+  "jarvis": {
+    "dir": "~/projetos/jarvis/financeiro",
+    "gate": [
+      [
+        "tipos",
+        "npm",
+        "run",
+        "typecheck",
+        "--silent"
+      ],
+      [
+        "lint",
+        "npm",
+        "run",
+        "lint",
+        "--silent"
+      ],
+      [
+        "testes",
+        "npm",
+        "test",
+        "--silent"
+      ]
+    ],
+    "sensivel": "^(lib/(data|sync|auth|vault)\\.ts|proxy\\.ts)$",
+    "copiar": [
+      "next-env.d.ts",
+      ".next/types"
+    ],
+    "publicar": "npm run build && systemctl --user restart jarvis"
+  },
+  "webapp": {
+    "dir": "~/projetos/webapp",
+    "gate": [
+      [
+        "tipos",
+        "npm",
+        "run",
+        "typecheck",
+        "--silent"
+      ],
+      [
+        "testes",
+        "npm",
+        "test",
+        "--silent"
+      ]
+    ],
+    "sensivel": "^(migrations/|wrangler\\.toml$|scripts/(deploy|backup|setup)|src/.*(auth|session|tenant|lgpd|consent|review|nota|rating|google))",
+    "copiar": [],
+    "publicar": "NÃO publicado: deploy do WebApp é seu (npm run deploy, com o guard); o flow só entra na master"
+  },
+  "ultron-videos": {
+    "dir": "~/projetos/ultron-videos",
+    "gate": [
+      [
+        "tipos",
+        "npm",
+        "run",
+        "typecheck",
+        "--silent"
+      ],
+      [
+        "testes",
+        "npm",
+        "test",
+        "--silent"
+      ]
+    ],
+    "sensivel": "^(\\.env|src/(postar|publicar))",
+    "copiar": [],
+    "publicar": "NÃO publicado: postar vídeo é decisão manual (interruptor ~/.cache/jarvis-flow/postar-ligado, desligado)"
+  },
+  "ultron-lp": {
+    "dir": "~/projetos/ultron-lp",
+    "gate": [
+      [
+        "tipos",
+        "npm",
+        "run",
+        "typecheck",
+        "--silent"
+      ],
+      [
+        "testes",
+        "npm",
+        "test",
+        "--silent"
+      ]
+    ],
+    "sensivel": "^(leads/|\\.env|src/(enviar|whatsapp))",
+    "copiar": [],
+    "publicar": "NÃO publicado: deploy da landing e envio de WhatsApp são decisões manuais (contato 1 a 1)"
+  }
+}

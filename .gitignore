@@ -1,0 +1,45 @@
+# Segredos: nunca no git (só o modelo vazio)
+.env
+.env.*
+!.env.example
+*.pem
+credentials*.json
+token*.json
+
+# Dados bancários locais (SQLite com o extrato real)
+/data/
+/data/ultron-leads.json
+
+# Node / Next.js
+/node_modules
+/.next/
+/out/
+/build
+/coverage
+.vercel
+*.tsbuildinfo
+next-env.d.ts
+.pnp
+.pnp.*
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/versions
+
+# Python (módulos futuros)
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Ferramentas, sistema, editor
+.impeccable/
+.claude/council-cache/
+.DS_Store
+.vscode/
+.idea/
+*.log
+
+# graphify (grafo de código, gerado por `graphify update .`)
+graphify-out/

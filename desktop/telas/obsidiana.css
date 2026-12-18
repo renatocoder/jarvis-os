@@ -1,0 +1,146 @@
+:root {
+  --fundo: #05070B;
+  --vidro: rgba(255,255,255,.035);
+  --borda: #333B47;
+  --texto: #F2F2F0;
+  --texto-secundario: #C8C9CB;
+  --controle: #8E9196;
+  --ciano: #3CD7FF;
+  --painel: #10151D;
+  --elevado: #1B222C;
+  --atraso: #FF453A;
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --radius-card: 14px;
+  --hit: 44px;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  min-height: 100dvh;
+  background: var(--fundo);
+  color: var(--texto);
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", Inter, system-ui, sans-serif;
+  font-size: 1rem;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.5;
+}
+a { color: inherit; text-decoration: none; touch-action: manipulation; }
+:is(a, iframe, button, select, input, textarea, summary, [tabindex]):focus-visible { outline: 2px solid var(--ciano); outline-offset: 2px; }
+h1, p { margin: 0; }
+h1 { font-size: 2.75rem; font-weight: 600; line-height: 1.25; letter-spacing: -0.02em; overflow-wrap: anywhere; }
+p { color: var(--texto-secundario); }
+header {
+  padding: 12px 24px;
+  border-bottom: 1px solid var(--borda);
+  background: color-mix(in srgb, var(--painel) 92%, transparent);
+  backdrop-filter: blur(24px);
+}
+.marca { display: inline-flex; align-items: center; min-height: 44px; font-size: 1.25rem; font-weight: 700; letter-spacing: .08em; }
+.corpo { display: flex; align-items: flex-start; gap: 24px; padding: 24px; }
+.vidro {
+  border: 1px solid var(--borda);
+  border-radius: var(--radius-card);
+  background: var(--painel);
+}
+.corpo > nav.vidro, dialog, .toast { background: color-mix(in srgb, var(--painel) 92%, transparent); backdrop-filter: blur(24px); }
+.corpo > nav { display: flex; flex-direction: column; flex-shrink: 0; width: 108px; padding: 8px; gap: 4px; }
+.nav { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; min-height: 64px; border-radius: 16px; font-size: 0.875rem; color: var(--texto-secundario); }
+.nav svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; }
+.nav[aria-current], .abas a[aria-current] { background: rgba(60,215,255,.1); color: var(--ciano); box-shadow: inset 0 0 0 1px var(--ciano); }
+.nav:hover, .abas a:hover, .abrir:hover { background: rgba(255,255,255,.06); color: var(--ciano); }
+main { flex: 1; min-width: 0; }
+.titulo { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); flex-wrap: wrap; margin-bottom: var(--space-6); }
+.titulo p { margin-top: 4px; }
+.abrir { display: inline-flex; align-items: center; min-height: 44px; padding: 10px 16px; border: 1px solid var(--controle); border-radius: 16px; background: var(--vidro); }
+.abas { display: flex; flex-wrap: wrap; gap: 4px; padding: 6px; margin-bottom: 16px; }
+.abas a { display: flex; align-items: center; min-height: 44px; padding: 10px 14px; border-radius: 16px; color: var(--texto-secundario); }
+iframe { display: block; width: 100%; height: calc(100dvh - 270px); min-height: 540px; border: 1px solid var(--borda); border-radius: 20px; background: var(--fundo); }
+
+/* Os nomes dos blocos são o contrato HTML de components/ui.tsx e DESIGN.md. */
+.card, .card-hero { min-width: 0; padding: var(--space-5); border: 1px solid var(--borda); border-radius: var(--radius-card); background: var(--painel); overflow-wrap: anywhere; }
+.lista-agrupada > .linha { position: relative; display: flex; align-items: center; gap: var(--space-3); min-width: 0; min-height: 3rem; padding: var(--space-2) var(--space-4); background: var(--painel); }
+.lista-agrupada > .linha::after { content: ""; position: absolute; bottom: 0; left: var(--space-4); right: var(--space-4); height: 1px; background: var(--borda); pointer-events: none; }
+.lista-agrupada > .linha:last-child::after { display: none; }
+.lista-agrupada > .linha:first-child { border-radius: var(--radius-card) var(--radius-card) 0 0; }
+.lista-agrupada > .linha:last-child { border-bottom-left-radius: var(--radius-card); border-bottom-right-radius: var(--radius-card); }
+.lista-agrupada { margin: 0; padding: 0; list-style: none; }
+.card.lista-agrupada { padding: 0; }
+/* Os controles nativos só mudam nas telas que já adotaram os blocos. */
+:where(.tela-obsidiana) :where(button, select, input, textarea) { font: inherit; color: inherit; min-width: 0; min-height: var(--hit); touch-action: manipulation; }
+:where(.tela-obsidiana) :where(button, select, input, textarea) { border: 1px solid var(--controle); border-radius: 12px; padding: var(--space-2) var(--space-3); background: var(--painel); }
+:where(.tela-obsidiana) :where(button) { min-width: var(--hit); cursor: pointer; }
+:where(.tela-obsidiana) :where(button:hover) { background: var(--elevado); }
+:where(.tela-obsidiana) :where(select, input, textarea) { max-width: 100%; }
+:where(.tela-obsidiana) :where(input, textarea) { width: 100%; }
+:where(.tela-obsidiana) :where(input[type=checkbox]) { width: 20px; height: 20px; min-height: 20px; flex-shrink: 0; padding: 0; accent-color: var(--ciano); }
+:where(.tela-obsidiana) :where(input[readonly]) { color: var(--texto-secundario); }
+.btn-primary, .btn-secondary, .btn-ghost { display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2); min-width: var(--hit); min-height: var(--hit); padding: var(--space-2) var(--space-4); border: 1px solid transparent; border-radius: 12px; font-size: 0.875rem; font-weight: 600; cursor: pointer; transition: background-color 150ms, color 150ms; }
+.btn-primary { background: var(--ciano); color: var(--fundo); }
+.btn-primary:hover { background: var(--ciano); opacity: .9; }
+.btn-secondary { border-color: var(--controle); background: transparent; color: var(--texto); }
+.btn-ghost { background: transparent; color: var(--texto-secundario); }
+.btn-secondary:hover, .btn-ghost:hover { background: var(--elevado); color: var(--texto); }
+:where(.tela-obsidiana) button:disabled { cursor: not-allowed; background: var(--elevado); color: var(--texto-secundario); opacity: 1; }
+.segmentado { display: inline-flex; flex-wrap: wrap; max-width: 100%; gap: var(--space-1); padding: var(--space-1); border-radius: var(--radius-card); background: var(--elevado); }
+.chip { display: inline-flex; align-items: center; justify-content: center; min-width: var(--hit); min-height: var(--hit); padding: var(--space-2) var(--space-4); border: 0; border-radius: 999px; background: var(--elevado); color: var(--texto-secundario); font-size: 0.875rem; font-weight: 500; }
+.chip:hover { color: var(--texto); }
+.segmentado :is([aria-selected=true], [aria-pressed=true], [aria-current=page]) { background: var(--ciano); color: var(--fundo); }
+.progresso, .barra { display: block; appearance: none; width: 100%; height: var(--space-2); overflow: hidden; border: 1px solid var(--controle); border-radius: var(--radius-card); background: var(--elevado); color: var(--ciano); }
+.barra > :is(i, span) { display: block; height: 100%; border-radius: inherit; background: var(--ciano); }
+.barra-alerta { border-color: var(--ciano); }
+.barra-estouro > :is(i, span) { background: var(--atraso); }
+.cota-estourou { color: var(--atraso); }
+.progresso::-webkit-progress-bar { background: var(--elevado); }
+.progresso::-webkit-progress-value { background: var(--ciano); }
+.progresso::-moz-progress-bar { background: var(--ciano); }
+.selo { display: inline-flex; align-items: center; gap: var(--space-1); padding: var(--space-1) var(--space-2); border: 1px solid var(--borda); border-radius: var(--radius-card); background: var(--elevado); color: var(--texto); font-size: 0.75rem; font-weight: 600; }
+.selo[data-estado=atrasado] { color: var(--atraso); }
+.vazio { padding: var(--space-4) 0; color: var(--texto-secundario); overflow-wrap: anywhere; }
+.erro { color: var(--texto); overflow-wrap: anywhere; }
+.skel { min-height: 3rem; border-radius: var(--radius-card); background: var(--elevado); }
+.hit { min-width: var(--hit); min-height: var(--hit); }
+.fixa { font-family: "SF Mono", "DejaVu Sans Mono", Menlo, Consolas, "Courier New"; font-size: 0.8125rem; overflow-wrap: anywhere; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
+@media (prefers-reduced-transparency: reduce) {
+  header, .corpo > nav.vidro, dialog, .toast { background: var(--painel); backdrop-filter: none; }
+}
+
+@media (max-width: 760px) {
+  header { padding: 8px 12px; }
+  .corpo { flex-direction: column; padding: 12px; gap: 20px; }
+  .corpo > nav { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); width: 100%; padding: 6px; }
+  main { width: 100%; }
+  h1 { font-size: 2.125rem; }
+  .card, .card-hero { padding: var(--space-4); }
+  iframe { height: 70dvh; min-height: 480px; }
+}
+
+/* Adoção dos blocos em Site, Carro e Voz, sem alcançar telas legadas. */
+/* Mantém as linhas em bloco do Controle ao restringir o seletor compartilhado. */
+.sessoes.lista-agrupada > .linha, .avisos.lista-agrupada > .linha { display: block; }
+:is(.tela-site, .tela-carro, .tela-voz) [hidden] { display: none !important; }
+:is(.tela-site, .tela-carro, .tela-voz) .corpo { min-width: 0; gap: var(--space-5); padding: var(--space-5); }
+:is(.tela-site, .tela-carro, .tela-voz) header { padding: var(--space-3) var(--space-5); }
+:is(.tela-site, .tela-carro, .tela-voz) .titulo p { margin-top: var(--space-2); }
+:is(.tela-carro, .tela-voz) header { display: flex; align-items: center; flex-wrap: wrap; gap: var(--space-4); }
+:is(.tela-carro, .tela-voz) :is(h2, h3) { margin: 0; font-size: 0.9375rem; font-weight: 600; }
+:is(.tela-carro, .tela-voz) .mono { font-size: 0.875rem; color: var(--texto-secundario); }
+:is(.tela-carro, .tela-voz) .relogio { display: grid; margin-left: auto; text-align: right; }
+:is(.tela-carro, .tela-voz) #hora { font-size: 1.5rem; font-weight: 600; }
+:is(.tela-carro, .tela-voz) .acoes { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.tela-voz footer { padding: var(--space-3) var(--space-5); border-top: 1px solid var(--borda); }
+@media (max-width: 760px) {
+  :is(.tela-site, .tela-carro, .tela-voz) .corpo { padding: var(--space-3); gap: var(--space-4); }
+  :is(.tela-site, .tela-carro, .tela-voz) header, .tela-voz footer { padding: var(--space-2) var(--space-3); }
+  :is(.tela-carro, .tela-voz) .relogio { width: 100%; margin-left: 0; text-align: left; }
+}

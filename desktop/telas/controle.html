@@ -1,0 +1,398 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jarvis · Controle</title>
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="stylesheet" href="/obsidiana.css">
+<style>
+[hidden]{display:none!important}h2,h3{margin:0;font-weight:600}h2{font-size:1.125rem}h3{font-size:0.9375rem}
+main{display:flex;flex-direction:column;gap:var(--space-5)}.titulo{margin-bottom:0}
+.bloco{min-width:0}.cab{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.mono{font-variant-numeric:tabular-nums;font-size:0.875rem;color:var(--texto-secundario)}
+.ok{color:var(--texto)}.rodando{color:var(--ciano)}.aviso-fonte{margin-bottom:12px}
+.progresso-texto{display:block;margin-bottom:8px;color:var(--texto);font-size:0.875rem}
+.filtros{display:flex;gap:16px;flex-wrap:wrap;margin:var(--space-5) 0 var(--space-3)}.filtros label{display:flex;flex-direction:column;gap:8px;font-size:0.875rem}
+.rolagem{overflow-x:auto;max-width:100%;padding:4px;border-radius:12px}table{border-collapse:collapse;width:100%;table-layout:fixed;text-align:left;overflow-wrap:anywhere}
+caption{text-align:left;padding:8px 12px;color:var(--texto-secundario);font-size:0.875rem}th{font-size:0.875rem;font-weight:600;color:var(--texto-secundario)}
+th,td{padding:12px;vertical-align:top;border-bottom:1px solid var(--borda)}tbody tr{background:var(--painel)}tr.selecionada{background:var(--elevado)}
+.pedido{text-align:left;border-color:transparent;background:transparent;padding:8px 0;width:100%;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.pedido[aria-pressed=true]{color:var(--ciano)}th:nth-child(2),th:nth-child(3){width:12%}th:nth-child(4){width:18%}th:last-child{width:24%}.ajuda{margin-top:12px;font-size:0.875rem}
+.acoes{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.acoes .fixa{color:var(--texto-secundario)}
+.nos{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:12px;margin-top:16px}
+.no{display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;padding:12px 8px;border:1px solid var(--borda);border-radius:12px;overflow-wrap:anywhere}
+.tile{display:grid;place-items:center;width:44px;height:44px;border:1px dashed var(--controle);border-radius:12px;font-size:1.25rem}
+.no.ok .tile,.no.pulado .tile{border-color:var(--texto)}.no.rodando .tile{border-color:var(--ciano)}.no.falhou .tile{border-color:var(--controle)}
+.selo:empty{display:none}.meta{margin-top:8px;overflow-wrap:anywhere}.log{margin-top:16px}summary{min-height:44px;cursor:pointer;padding:10px 0}
+pre{margin:0;max-height:240px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;padding:12px;background:var(--painel);border-radius:12px;color:var(--texto-secundario);font:inherit;font-size:0.875rem;line-height:1.6}
+.cartoes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-5)}.amplo{grid-column:span 2}.inteiro{grid-column:1/-1}
+.agentes{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}.agente{min-width:0;padding:12px;border:1px solid var(--borda);border-radius:12px}
+.agente p{margin-top:8px}.uso{margin-top:12px}.uso .barra{margin:8px 0}.sistema{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-5)}
+.sistema dt{color:var(--texto-secundario);font-size:0.875rem}.sistema dd{margin:4px 0 0;font-size:1.5rem;font-weight:600;letter-spacing:-0.02em;color:var(--texto)}dl{margin:0}
+.sessoes,.avisos{list-style:none;padding:0;margin:0;display:grid;max-height:400px;overflow:auto}
+.ses,.aviso{display:block;overflow-wrap:anywhere}.ses p+p,.aviso p+p{margin-top:8px}
+.tag{color:var(--ciano)}.detalhe-voz{margin-top:12px}.voz-link{margin-top:16px}.lido{color:var(--texto-secundario)}
+.falta{margin-top:var(--space-4);list-style:none;padding:0}.falta>.linha{display:block}
+.flow-form{display:grid;gap:16px}.flow-form label{display:grid;gap:8px;font-size:0.875rem}
+.flow-form textarea{resize:vertical;min-height:132px}.flow-acoes{display:flex;align-items:end;gap:16px;flex-wrap:wrap}
+.flow-acoes label{flex:1;min-width:160px}.flow-acoes select{width:100%}
+@media(max-width:1100px){.cartoes{grid-template-columns:repeat(2,minmax(0,1fr))}.amplo{grid-column:1/-1}}
+@media(max-width:900px){table{min-width:760px}}
+@media(max-width:760px){table{min-width:0}thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}table,tbody,tr,td,caption{display:block}tbody tr{margin-bottom:12px;border:1px solid var(--borda);border-radius:12px}td{border-bottom:0;padding:8px 12px}td[data-rotulo]::before{content:attr(data-rotulo);display:block;font-size:0.875rem;color:var(--texto-secundario)}.corpo>nav{grid-template-columns:repeat(3,minmax(0,1fr))}.cartoes{grid-template-columns:minmax(0,1fr)}.bloco{padding:16px}.filtros label{flex:1;min-width:130px}}
+</style>
+</head>
+<body class="tela-obsidiana">
+<header><a class="marca" href="/controle.html">JARVIS</a></header>
+<div class="corpo">
+<script src="/menu.js"></script>
+<main>
+  <div class="titulo"><div><h1>Controle</h1><p>Flow, agentes e leituras locais</p></div><p class="mono" id="atualizado" role="status">Carregando leituras…</p><a class="btn-secondary" href="/controle.html">Atualizar</a></div>
+  <section class="card-hero bloco" aria-labelledby="t-fila">
+    <div class="cab"><h2 id="t-fila">Fila do dia</h2><span class="mono">Horários de Brasília</span></div>
+    <p id="flow-status" class="aviso-fonte erro" role="status" hidden></p>
+    <span class="progresso-texto" id="fila-texto" role="status">Carregando fila…</span>
+    <div class="barra" id="fila-progresso" role="progressbar" aria-label="Fila do dia" aria-valuemin="0" aria-valuemax="1" aria-valuenow="0" aria-valuetext="Carregando fila" hidden><i></i></div>
+    <div class="filtros">
+      <label for="projeto">Projeto<select id="projeto"><option value="">Todos os projetos</option><option value="ultron">Ultron</option><optgroup label="Projetos" id="opcoes-projetos"></optgroup></select></label>
+      <label for="estado">Estado<select id="estado"><option value="">Todos os estados</option><option value="rodando">Rodando</option><option value="aprovacao">Aprovação</option><option value="aprovada">Aprovada</option><option value="falhou">Falhou</option><option value="recusada">Recusada</option><option value="interrompida">Interrompida</option></select></label>
+    </div>
+    <p id="projetos-status" class="mono" role="status"></p>
+    <p id="ultron-status" class="mono" role="status"></p>
+    <div class="rolagem" tabindex="0" role="region" aria-label="Tabela de tarefas do Flow">
+      <table><caption>Tarefas do Flow · selecione um pedido para ver o pipeline</caption><thead><tr><th scope="col">Pedido</th><th scope="col">Projeto</th><th scope="col">Estado</th><th scope="col">Andamento</th><th scope="col">Ações</th></tr></thead><tbody id="tarefas"><tr><td colspan="5" role="status" class="vazio">Carregando tarefas…</td></tr></tbody></table>
+    </div>
+    <p id="tarefas-corte" class="ajuda" role="status"></p>
+    <p class="ajuda">Sem leitura? Tente Atualizar no topo.</p>
+    <p class="ajuda">Andamento: especificação → dev → gate → revisão → integração → publicação. Publicação exige prova no registro.</p>
+  </section>
+  <section class="card bloco" aria-labelledby="t-operacao">
+    <div class="cab"><h2 id="t-operacao">Operação</h2></div>
+    <p id="op-status" role="status" aria-live="polite">Carregando operação…</p>
+    <div class="acoes">
+      <button class="hit btn-secondary" id="op-auto" type="button" disabled>Auto-aprovar</button>
+      <button class="hit btn-secondary" id="op-fila" type="button" disabled>Fila</button>
+      <button class="hit btn-secondary" id="op-reiniciar" type="button">Reiniciar Jarvis</button>
+    </div>
+    <p class="ajuda">Auto-aprovar vale só para pedidos novos. Reiniciar derruba o Jarvis por alguns segundos.</p>
+    <p class="ajuda">Sem leitura? Tente Atualizar no topo.</p>
+  </section>
+  <section class="card bloco" aria-labelledby="t-nova-flow">
+    <div class="cab"><h2 id="t-nova-flow">Nova tarefa para o Flow</h2></div>
+    <form id="flow-form" class="flow-form">
+      <label for="flow-pedido">Pedido<textarea id="flow-pedido" name="pedido" rows="4" minlength="3" maxlength="2000" required aria-describedby="flow-modo" placeholder="Descreva o que você quer mudar"></textarea></label>
+      <div class="flow-acoes">
+        <label for="flow-projeto">Projeto<select id="flow-projeto" name="projeto" required disabled><option value="">Carregando projetos…</option></select></label>
+        <button class="btn-primary" id="flow-enviar" type="submit" disabled>Enviar</button>
+      </div>
+      <p id="flow-modo" class="ajuda" role="status">Dinheiro e publicação exigem aprovação manual.</p>
+      <p id="flow-resultado" role="status" aria-live="polite"></p>
+      <p id="flow-catalogo-status" class="ajuda" role="status"></p>
+    </form>
+  </section>
+  <section class="card bloco" aria-labelledby="t-pipeline">
+    <div class="cab"><h2 id="t-pipeline">Pipeline da tarefa selecionada</h2></div>
+    <h3 id="pedido-titulo">Nenhuma tarefa selecionada</h3><p id="meta" class="mono meta"></p><p id="motivo" class="meta selo" role="status"></p>
+    <div id="pipeline"><p class="vazio">Selecione uma tarefa na tabela.</p></div>
+    <p class="ajuda">Sem leitura? Tente Atualizar no topo.</p>
+    <details class="log"><summary>Log da tarefa</summary><pre id="log">Sem tarefa selecionada.</pre></details>
+  </section>
+  <div class="cartoes">
+    <section class="card bloco inteiro" aria-labelledby="t-falta"><div class="cab"><h2 id="t-falta">O que falta</h2></div><p id="falta-sub" role="status">Carregando…</p><ul id="falta" class="falta lista-agrupada"></ul><p class="ajuda">Sem leitura? Tente Atualizar no topo.</p></section>
+    <section class="card bloco amplo" aria-labelledby="t-agentes"><div class="cab"><h2 id="t-agentes">Agentes e cota</h2></div><div id="agentes" class="agentes" role="status"><p class="vazio">Carregando agentes…</p></div><p class="ajuda">Sem leitura? Tente Atualizar no topo.</p></section>
+    <section class="card bloco" aria-labelledby="t-sistema"><div class="cab"><h2 id="t-sistema">Sistema</h2></div><dl id="sistema" class="sistema" role="status"></dl><p id="gpu-memoria" class="mono meta">VRAM · sem dado</p><p class="ajuda">Sem leitura? Tente Atualizar no topo.</p></section>
+    <section class="card bloco amplo" aria-labelledby="t-sessoes"><div class="cab"><h2 id="t-sessoes">Sessões do Claude Code</h2><span id="sessoes-n" class="mono">—</span></div><ul id="sessoes" class="sessoes lista-agrupada" role="status"><li class="vazio">Carregando sessões…</li></ul><p class="ajuda">Sem leitura? Tente Atualizar no topo.</p></section>
+    <section class="card bloco" aria-labelledby="t-voz"><div class="cab"><h2 id="t-voz">Voz</h2></div><p id="voz-estado" role="status">Carregando estado…</p><p id="microfone" class="mono meta">Microfone · sem dado</p><p id="ouvi" class="detalhe-voz"></p><p id="resposta" class="detalhe-voz"></p><a class="btn-secondary voz-link" href="/voz.html">Abrir Voz</a><p class="ajuda">Sem leitura? Tente Atualizar no topo.</p></section>
+    <section class="card bloco inteiro" aria-labelledby="t-avisos"><div class="cab"><h2 id="t-avisos">Avisos</h2><span id="avisos-n" class="mono" role="status">—</span></div><ul id="avisos" class="avisos lista-agrupada" role="status"><li class="vazio">Carregando avisos…</li></ul><p class="ajuda">Sem leitura? Tente Atualizar no topo.</p></section>
+  </div>
+</main>
+</div>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const TZ = 'America/Sao_Paulo';
+const JANELA_H = 6;
+const FASES = ['especificação', 'dev', 'gate', 'revisão', 'integração', 'publicação'];
+const nomes = {claude:'Claude',codex:'Codex',gemini:'Gemini',local:'Local'};
+const estados = {rodando:'Rodando',ok:'OK',pulado:'Pulado',pendente:'Pendente',falhou:'Falhou',aprovacao:'Aprovação',aprovada:'Aprovada',recusada:'Recusada',interrompida:'Interrompida'};
+let escolhida = null, dados = null, consulta = null, temporizador;
+let assinaturaTarefas = null, assinaturaAgentes = null, assinaturaProjetos = null;
+let projetos = [], projetosUltron = [], operacao = null;
+let flowEnviando = false, novaPendente = null;
+function el(tag, props = {}, ...filhos) { const e=document.createElement(tag);Object.assign(e,props);e.append(...filhos);return e; }
+function vazio(texto) { return el('p',{className:'vazio'},texto); }
+function horario(data) {
+  if(data===null || data===undefined || data==='')return '—';
+  const d=new Date(data);return Number.isNaN(d.getTime()) ? '—' : d.toLocaleString('pt-BR',{timeZone:TZ,day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'});
+}
+function dur(ms) { const s=Math.round(ms/1000);return s>=60 ? Math.floor(s/60)+'m'+String(s%60).padStart(2,'0') : s+'s'; }
+function pct(n) { return Number.isFinite(n) ? n.toLocaleString('pt-BR',{maximumFractionDigits:1})+'%' : 'sem dado'; }
+function reset(ts) { return 'Renovação registrada · '+horario(typeof ts==='number' ? ts*1000 : ts); }
+function dia(data) {
+  if(data===null || data===undefined || data==='')return null;
+  const d=new Date(data);return Number.isNaN(d.getTime()) ? null : d.toLocaleDateString('en-CA',{timeZone:TZ});
+}
+function andamento(t) {
+  const feitas=FASES.map((fase,i)=>i<4 ? (t.pipeline || []).some(n=>n.id===fase && ['ok','pulado'].includes(n.estado)) : i===4 ? t.estado==='aprovada' : /publicad/i.test(t.motivo || ''));
+  const concluidas=feitas.filter(Boolean).length, atual=FASES.find((_,i)=>!feitas[i]) || 'concluída';
+  return {concluidas,atual,percentual:Math.round(100*concluidas/FASES.length)};
+}
+function filaDoDia(tarefas, agora=Date.now()) {
+  const hoje=dia(agora), fila=tarefas.filter(t=>hoje && dia(t.em)===hoje);
+  return {concluidas:fila.filter(t=>t.estado==='aprovada').length,total:fila.length};
+}
+function tarefasFiltradas(tarefas, projeto, estado) {
+  return tarefas.filter(t=>(!projeto || (projeto==='ultron' ? ['ultron-lp','ultron-videos'].includes(t.projeto) : t.projeto===projeto)) && (!estado || t.estado===estado));
+}
+function situacaoAviso(a, agora=Date.now()) {
+  const em=Date.parse(a.em), valido=Number.isFinite(em), expirado=valido && em<agora-JANELA_H*3600000;
+  return {expirado,novo:!a.lido && valido && em<=agora && !expirado};
+}
+function preencherBarra(barra, valor, total, texto) {
+  barra.setAttribute('aria-valuemin','0');barra.setAttribute('aria-valuemax',String(total || 1));
+  barra.setAttribute('aria-valuenow',String(valor));barra.setAttribute('aria-valuetext',texto);
+  barra.firstChild.style.width=(total ? 100*valor/total : 0)+'%';
+}
+async function api(url, signal=AbortSignal.timeout(10000)) {
+  const r=await fetch(url,{cache:'no-store',signal});if(!r.ok)throw new Error('indisponível');return r.json();
+}
+function modoNovaFlow() {
+  const texto=$('flow-pedido').value.normalize('NFKD').replace(/\p{M}/gu,'').toLowerCase();
+  const manual=['webapp','ultron-lp','ultron-videos'].includes($('flow-projeto').value) || /preco|cobr|lead|financ|deploy|pag(ar|o|amento)|valor|assinatura|orcamento|publica|stripe|pix|fatura|pluggy|r\$/.test(texto);
+  $('flow-modo').textContent=manual ? 'Aprovação manual · este pedido vai como --manual e exige aprovação por SHA.' : 'Execução automática · este pedido vai como --automatico, com gate e revisão do Flow.';
+}
+async function carregarProjetosFlow() {
+  const select=$('flow-projeto'), anterior=select.value;
+  try {
+    const lista=await api('/dados/flow/projetos');
+    if(!Array.isArray(lista) || !lista.length || !lista.every(p=>typeof p==='string' && p))throw new Error();
+    select.replaceChildren(...lista.map(p=>el('option',{value:p},p)));
+    if(lista.includes(anterior))select.value=anterior;
+    select.disabled=false;$('flow-enviar').disabled=flowEnviando;
+    $('flow-catalogo-status').textContent='';modoNovaFlow();
+  } catch {
+    select.disabled=true;$('flow-enviar').disabled=true;
+    $('flow-catalogo-status').textContent='Projetos indisponíveis. Tentando novamente em 30 s; você pode manter o pedido escrito.';
+  }
+}
+function identificarNovaFlow() {
+  if(!novaPendente)return;
+  const nova=dados.tarefas.find(t=>t.pedido===novaPendente.pedido && t.projeto===novaPendente.projeto && !novaPendente.ids.has(t.id) && t.em>=novaPendente.em);
+  if(!nova)return;
+  escolhida=nova.id;$('flow-resultado').textContent='Tarefa criada · '+nova.id;
+  novaPendente=null;
+}
+async function enviarNovaFlow(evento) {
+  evento.preventDefault();if(flowEnviando || $('flow-projeto').disabled)return;
+  const pedido=$('flow-pedido').value.trim(), projeto=$('flow-projeto').value;
+  if(pedido.length<3){$('flow-resultado').textContent='Pedido precisa ter de 3 a 2000 caracteres.';return;}
+  const envio={pedido,projeto,em:Date.now(),ids:new Set((dados?.tarefas || []).map(t=>t.id))};
+  flowEnviando=true;$('flow-enviar').disabled=true;$('flow-form').setAttribute('aria-busy','true');
+  $('flow-resultado').textContent='Enviando pedido…';
+  try {
+    const r=await fetch('/dados/flow/nova',{method:'POST',headers:{'Content-Type':'application/json','X-Jarvis-Desktop':'1'},body:JSON.stringify({pedido,projeto})});
+    const resposta=await r.json();
+    if(!r.ok){$('flow-resultado').textContent=resposta.error || 'Não consegui enviar o pedido.';return;}
+    novaPendente=envio;
+    $('flow-resultado').textContent='Pedido enviado. Aguardando o ID na fila do Flow.';
+    if($('flow-pedido').value.trim()===pedido)$('flow-pedido').value='';
+    modoNovaFlow();atualizarFlow();
+  } catch {
+    $('flow-resultado').textContent='Não foi possível confirmar o envio. Confira a fila antes de reenviar.';
+  } finally {
+    flowEnviando=false;$('flow-enviar').disabled=$('flow-projeto').disabled;
+    $('flow-form').removeAttribute('aria-busy');
+  }
+}
+function renderProjetos() {
+  const anterior=$('projeto').value;
+  const nomes=[...new Set([...projetos,...projetosUltron,...(dados?.tarefas || []).map(t=>t.projeto)].filter(n=>typeof n==='string' && n))].sort((a,b)=>a.localeCompare(b));
+  const assinatura=nomes.join('|');
+  if(assinatura!==assinaturaProjetos){assinaturaProjetos=assinatura;$('opcoes-projetos').replaceChildren(...nomes.map(n=>el('option',{value:n},n)));}
+  if(anterior && anterior!=='ultron' && !Array.from($('opcoes-projetos').options).some(o=>o.value===anterior))$('opcoes-projetos').append(el('option',{value:anterior},anterior));
+  $('projeto').value=anterior;
+}
+function celula(rotulo, ...filhos) { const td=el('td',{},...filhos);td.setAttribute('data-rotulo',rotulo);return td; }
+async function postar(url, corpo={}) {
+  const r=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json','X-Jarvis-Desktop':'1'},body:JSON.stringify(corpo)});
+  let resposta={};try{resposta=await r.json();}catch{ /* corpo vazio */ }
+  if(!r.ok)throw new Error(resposta.error || 'Não consegui executar a ação.');
+}
+async function executar(rotulo, url, corpo) {
+  $('op-status').textContent=rotulo+'…';
+  try{await postar(url,corpo);$('op-status').textContent=rotulo+' · enviado';}
+  catch(e){$('op-status').textContent=rotulo+' · '+e.message;}
+  atualizarOperacao();atualizarFlow();
+}
+function botaoAcao(texto, aria, fn) {
+  const b=el('button',{type:'button',className:'hit btn-secondary'},texto);b.setAttribute('aria-label',aria);b.addEventListener('click',fn);return b;
+}
+function acoesDaTarefa(t) {
+  const filhos=[], aprovacao=operacao?.aprovacoes?.find(a=>a.id===t.id);
+  if(aprovacao){
+    filhos.push(el('code',{className:'fixa'},aprovacao.sha.slice(0,12)),
+      botaoAcao('Aprovar','Aprovar '+t.id+' no SHA '+aprovacao.sha,()=>executar('Aprovar '+t.id,'/dados/flow/aprovar',{id:t.id,sha:aprovacao.sha})),
+      botaoAcao('Recusar','Recusar '+t.id,()=>executar('Recusar '+t.id,'/dados/flow/recusar',{id:t.id})));
+  }
+  if(['falhou','recusada','interrompida'].includes(t.estado))filhos.push(botaoAcao('Reenfileirar','Reenfileirar '+t.id,()=>executar('Reenfileirar '+t.id,'/dados/flow/reenfileirar',{id:t.id})));
+  return el('div',{className:'acoes'},...(filhos.length ? filhos : ['—']));
+}
+function renderOperacao() {
+  const ok=operacao!==null;
+  $('op-auto').disabled=!ok;$('op-fila').disabled=!ok;
+  $('op-auto').textContent=ok && operacao.autoAprovar ? 'Auto-aprovar: ligado' : 'Auto-aprovar: desligado';
+  $('op-fila').textContent=ok && operacao.filaPausada ? 'Retomar fila' : 'Pausar fila';
+  $('op-auto').setAttribute('aria-pressed',String(ok && operacao.autoAprovar===true));
+  if(!ok && !$('op-status').textContent.includes(' · '))$('op-status').textContent='Operação indisponível.';
+}
+async function atualizarOperacao() {
+  try{
+    const r=await fetch('/dados/flow/operacao',{cache:'no-store',headers:{'X-Jarvis-Desktop':'1'},signal:AbortSignal.timeout(10000)});
+    if(!r.ok)throw new Error();
+    const d=await r.json();if(!Array.isArray(d.aprovacoes))throw new Error();
+    operacao=d;if(/^Carregando|indisponível/.test($('op-status').textContent))$('op-status').textContent='Operação lida.';
+  }catch{operacao=null;}
+  renderOperacao();if(dados)renderTarefas();
+}
+function selecionar(id) {
+  escolhida=id;renderTarefas();atualizarFlow();
+}
+const LIMITE_VISIVEL=30;
+function renderTarefas() {
+  const foco=document.activeElement?.dataset?.tarefa;
+  const lista=tarefasFiltradas(dados?.tarefas || [],$('projeto').value,$('estado').value);
+  if(!lista.some(t=>t.id===escolhida))escolhida=lista.find(t=>t.id===dados?.log?.id)?.id || lista[0]?.id || null;
+  let visiveis=lista.slice(0,LIMITE_VISIVEL);
+  if(escolhida && !visiveis.some(t=>t.id===escolhida)){
+    const extra=lista.find(t=>t.id===escolhida);
+    if(extra)visiveis=[extra,...visiveis];
+  }
+  $('tarefas-corte').textContent=lista.length>visiveis.length ? 'Mostrando '+visiveis.length+' de '+lista.length+' tarefas (as mais recentes) · use os filtros pra achar mais antigas.' : '';
+  $('tarefas').replaceChildren(...(visiveis.length ? visiveis.map(t=>{
+    const p=andamento(t),texto=p.concluidas+' de 6 · '+p.atual+' · '+p.percentual+'%';
+    const barra=el('div',{className:'barra',role:'progressbar'},el('i'));
+    barra.setAttribute('aria-label','Andamento: '+(t.pedido || '—'));preencherBarra(barra,p.concluidas,6,texto);
+    const b=el('button',{className:'pedido',type:'button',title:t.pedido || '—'},t.pedido || '—');b.dataset.tarefa=t.id;
+    b.setAttribute('aria-pressed',String(t.id===escolhida));b.addEventListener('click',()=>selecionar(t.id));
+    return el('tr',{className:t.id===escolhida ? 'selecionada' : ''},celula('Pedido',b),celula('Projeto',t.projeto || '—'),celula('Estado',estados[t.estado] || t.estado || '—'),celula('Andamento',el('span',{className:'progresso-texto'},texto),barra),celula('Ações',acoesDaTarefa(t)));
+  }) : [el('tr',{},el('td',{colSpan:5},dados ? 'Nenhuma tarefa para estes filtros.' : 'Tarefas indisponíveis.'))]));
+  if(foco)$('tarefas').querySelectorAll('button').forEach(b=>{if(b.dataset.tarefa===foco)b.focus({preventScroll:true});});
+  renderPipeline();
+}
+function renderPipeline() {
+  const t=dados?.tarefas.find(t=>t.id===escolhida);
+  $('pedido-titulo').textContent=t?.pedido || 'Nenhuma tarefa selecionada';
+  $('meta').textContent=t ? [t.projeto,t.nivel && 'Nível '+t.nivel,t.dev && 'Dev '+t.dev].filter(Boolean).join(' · ') : '';
+  $('motivo').textContent=t?.motivo || (t ? estados[t.estado] || t.estado || '—' : '');
+  $('motivo').classList.toggle('erro',['falhou','interrompida','recusada'].includes(t?.estado));
+  if(!t){$('pipeline').replaceChildren(vazio('Selecione uma tarefa na tabela.'));$('log').textContent='Sem tarefa selecionada.';return;}
+  const nos=(t.pipeline || []).map(n=>{
+    const fornecedor=nomes[n.fornecedor] || n.fornecedor || '—';
+    const no=el('div',{className:'no '+n.estado},el('div',{className:'tile',ariaHidden:'true'},n.inicial || '—'),el('strong',{},n.id),el('span',{className:'mono'},fornecedor+(Number.isFinite(n.dur) ? ' · '+dur(n.dur) : '')),el('span',{className:'mono estado selo'},estados[n.estado] || n.estado || '—'));
+    no.setAttribute('aria-label',n.id+': '+(estados[n.estado] || n.estado || 'sem dado'));return no;
+  });
+  $('pipeline').replaceChildren(...(nos.length ? [el('div',{className:'nos'},...nos),el('p',{className:'ajuda'},'Correção volta ao gate.')] : [vazio('Sem fases registradas.')]));
+  $('log').textContent=dados.log?.id===t.id ? dados.log.texto || 'Sem log disponível para esta tarefa.' : 'Carregando log da tarefa selecionada…';
+}
+function renderAgentes(lista) {
+  $('agentes').replaceChildren(...(lista?.length ? lista.map(a=>{
+    const carga=Number.isFinite(a.carga) ? a.carga+' ativas' : 'sem dado';
+    const card=el('div',{className:'agente'},el('h3',{},a.nome || '—'),el('p',{className:'mono'},(a.estado || 'sem dado')+' · '+carga),el('p',{className:'mono'},a.papeis?.length ? a.papeis.join(' · ') : 'Papéis · sem dado'));
+    if(a.id==='ollama')card.append(el('p',{className:'mono'},a.online===true ? (a.modelos?.length ? a.modelos.map(m=>m.nome || '—').join(' · ') : 'Online · nenhum modelo carregado') : a.online===false ? 'Offline' : 'sem dado'));
+    for(const u of a.usos || []) {
+      const barra=el('div',{className:'barra',ariaHidden:'true'},el('i'));barra.firstChild.style.width=Number.isFinite(u.used_percentage) ? Math.max(0,Math.min(100,u.used_percentage))+'%' : '0%';
+      card.append(el('div',{className:'uso'},el('p',{className:'mono'},(u.janela || '—')+' · '+pct(u.used_percentage)),barra,el('p',{className:'mono'},reset(u.resets_at))));
+    }
+    if(!a.usos?.length)card.append(el('p',{className:'mono'},'Cota · sem dado'));
+    return card;
+  }) : [vazio('Agentes indisponíveis.')]));
+}
+function renderSistema(s) {
+  $('sistema').replaceChildren(...[['CPU',s?.cpu],['RAM',s?.ram],['Disco',s?.disco],['GPU',s?.gpu?.used_percentage]].map(([nome,valor])=>el('div',{},el('dt',{},nome),el('dd',{},pct(valor)))));
+  const g=s?.gpu;
+  $('gpu-memoria').textContent=g && Number.isFinite(g.memory_used) && Number.isFinite(g.memory_total) ? 'VRAM · '+g.memory_used.toLocaleString('pt-BR')+' / '+g.memory_total.toLocaleString('pt-BR')+' MiB' : 'VRAM · sem dado';
+}
+function renderFalta(h) {
+  $('falta-sub').textContent='indisponível';
+  const ul=$('falta');ul.replaceChildren();
+  const texto=valor=>typeof valor==='string' && valor.trim().length>0;
+  if(!h || !texto(h.titulo) || !Array.isArray(h.linhas) || !h.linhas.every(texto))return false;
+  $('falta-sub').textContent=h.titulo;
+  for(const linha of h.linhas)ul.append(el('li',{className:'linha',textContent:linha}));
+  return true;
+}
+function renderSessoes(lista) {
+  $('sessoes-n').textContent=lista ? lista.length+' sessões' : 'sem dado';
+  $('sessoes').replaceChildren(...(lista?.length ? lista.map(s=>el('li',{className:'ses linha'},el('p',{},el('span',{className:'tag'},s.estado || '—'),' · '+(s.idade || '—')+' · '+(Number.isFinite(s.mb) ? s.mb.toFixed(1)+' MB' : 'sem dado')),el('p',{},s.projeto || '—'),el('p',{},s.titulo || '—'))) : [el('li',{},vazio(lista ? 'Nenhuma sessão nos últimos 30 dias.' : 'Sessões indisponíveis.'))]));
+}
+function renderVoz(d) {
+  const fases={espera:'Em espera',ouvindo:'Ouvindo',pensando:'Pensando',falando:'Falando'};
+  const disponivel=d?.daemon===true && Object.hasOwn(fases,d.fase);
+  $('voz-estado').textContent=disponivel ? fases[d.fase] : d?.daemon===false ? 'Daemon parado' : 'Estado da voz indisponível';
+  $('microfone').textContent=disponivel ? (d.mudo===true ? 'Microfone mudo' : d.mudo===false ? 'Microfone ativo' : 'Microfone · sem dado') : 'Microfone · sem dado';
+  $('ouvi').textContent=disponivel ? d.ouvi || 'Nenhuma fala ouvida' : '';
+  $('resposta').textContent=disponivel ? d.resposta || '' : '';
+}
+function renderAvisos(d, agora=Date.now()) {
+  const lista=Array.isArray(d?.itens) ? d.itens : null;
+  $('avisos-n').textContent=lista ? lista.filter(a=>situacaoAviso(a,agora).novo).length+' novos' : 'sem dado';
+  $('avisos').replaceChildren(...(lista?.length ? lista.map(a=>{
+    const situacao=situacaoAviso(a,agora);
+    const item=el('li',{className:'aviso linha'+(a.lido ? ' lido' : '')},el('p',{},a.titulo || '—'));
+    if(a.texto)item.append(el('p',{},a.texto));
+    item.append(el('p',{className:'mono'},(a.tipo || '—')+' · '+horario(a.em)+(a.lido ? ' · lido' : ' · não lido')+(situacao.expirado ? ' · expirado' : '')));return item;
+  }) : [el('li',{},vazio(lista ? 'Nenhum aviso.' : 'Avisos indisponíveis.'))]));
+}
+async function atualizarFlow() {
+  clearTimeout(temporizador);consulta?.abort();const atual=new AbortController();consulta=atual;
+  const limite=setTimeout(()=>atual.abort(),10000);
+  try {
+    const d=await api('/dados/orquestrador'+(escolhida ? '?id='+encodeURIComponent(escolhida) : ''),atual.signal);
+    if(consulta!==atual)return;
+    if(!Array.isArray(d.tarefas))throw new Error('indisponível');
+    dados=d;identificarNovaFlow();renderProjetos();
+    const assinatura=JSON.stringify(d.tarefas)+'|'+JSON.stringify(d.log);
+    if(assinatura!==assinaturaTarefas){assinaturaTarefas=assinatura;renderTarefas();}
+    const assinaturaAg=JSON.stringify(d.agentes);
+    if(assinaturaAg!==assinaturaAgentes){assinaturaAgentes=assinaturaAg;renderAgentes(d.agentes);}
+    const fila=filaDoDia(d.tarefas,Number.isFinite(d.agora) ? d.agora : Date.now());
+    const texto=fila.concluidas+' de '+fila.total+' concluídas';
+    $('fila-texto').textContent=texto;preencherBarra($('fila-progresso'),fila.concluidas,fila.total,texto);$('fila-progresso').hidden=false;
+    $('flow-status').hidden=true;$('atualizado').textContent='Flow · '+horario(d.agora)+' · a cada 3 s';
+  } catch {
+    if(consulta!==atual)return;
+    dados=null;renderTarefas();renderAgentes(null);$('fila-progresso').hidden=true;$('fila-texto').textContent='Fila indisponível';
+    $('flow-status').textContent='Flow indisponível. Tentando novamente.';$('flow-status').hidden=false;$('atualizado').textContent='Flow sem leitura';
+  } finally {
+    clearTimeout(limite);if(consulta===atual)temporizador=setTimeout(atualizarFlow,3000);
+  }
+}
+async function atualizarCentral() { try{renderSistema((await api('/dados/central')).sistema);}catch{renderSistema(null);} }
+async function atualizarPainel() { try{const d=await api('/dados/painel');renderFalta(d?.handoff);renderSessoes(Array.isArray(d?.sessoes) ? d.sessoes : null);}catch{renderFalta();renderSessoes(null);} }
+async function atualizarVoz() { try{renderVoz(await api('/dados/voz'));}catch{renderVoz(null);} }
+async function atualizarAvisos() { try{renderAvisos(await api('/api/avisos'));}catch{renderAvisos(null);} }
+async function atualizarProjetos() {
+  try{const d=await api('/dados/projetos');if(!Array.isArray(d))throw new Error();projetos=d.map(p=>p.nome);renderProjetos();$('projetos-status').textContent='';}
+  catch{$('projetos-status').textContent='Catálogo de projetos indisponível; filtros mantêm as últimas leituras.';}
+}
+async function atualizarUltron() {
+  try{const d=await api('/dados/ultron');if(!Array.isArray(d.tarefas))throw new Error();projetosUltron=d.tarefas.map(t=>t.projeto);renderProjetos();$('ultron-status').textContent='';}
+  catch{$('ultron-status').textContent='Ultron sem leitura; filtro inclui ultron-lp e ultron-videos.';}
+}
+async function repetir(fn,ms) { if(!document.hidden)await fn();setTimeout(()=>repetir(fn,ms),ms); }
+// Leituras e eventos.
+$('op-auto').addEventListener('click',()=>executar('Auto-aprovar','/dados/flow/interruptor',{ligado:!operacao?.autoAprovar}));
+$('op-fila').addEventListener('click',()=>executar('Fila',operacao?.filaPausada ? '/dados/servico/retomar-fila' : '/dados/servico/pausar-fila'));
+$('op-reiniciar').addEventListener('click',()=>executar('Reiniciar Jarvis','/dados/servico/reiniciar'));
+repetir(atualizarOperacao,5000);
+$('flow-form').addEventListener('submit',enviarNovaFlow);
+$('flow-pedido').addEventListener('input',modoNovaFlow);$('flow-projeto').addEventListener('change',modoNovaFlow);
+repetir(carregarProjetosFlow,30000);
+for(const id of ['projeto','estado'])$(id).addEventListener('change',()=>{const anterior=escolhida;renderTarefas();if(escolhida!==anterior)atualizarFlow();});
+renderSistema(null);atualizarFlow();
+repetir(atualizarCentral,5000);repetir(atualizarPainel,10000);repetir(atualizarVoz,4000);
+repetir(atualizarAvisos,5000);repetir(atualizarProjetos,30000);repetir(atualizarUltron,30000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)atualizarFlow();});
+</script>
+</body>
+</html>

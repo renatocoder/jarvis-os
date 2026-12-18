@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jarvis · Site</title>
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="stylesheet" href="/obsidiana.css">
+<style>
+.tela-site{height:100dvh;display:flex;flex-direction:column}.tela-site .corpo{flex:1;min-height:0;align-items:stretch;overflow:auto}.tela-site main{display:flex;flex-direction:column;min-height:0}.areas-site{flex-shrink:0;margin-bottom:var(--space-4)}.areas-site .chip{flex:1 0 auto}.area-site{flex:1;display:flex;flex-direction:column;min-height:12rem;gap:var(--space-3)}.area-site iframe{flex:1;height:100%;min-height:12rem;border-radius:var(--radius-card)}.estado-site{display:flex;align-items:center;flex-wrap:wrap;gap:var(--space-3);padding:var(--space-4)}.estado-site p{flex:1;min-width:0;overflow-wrap:anywhere}
+</style>
+</head>
+<body class="tela-obsidiana tela-site">
+<header><a class="marca" href="/central.html" aria-label="Jarvis Central">JARVIS</a></header>
+<div class="corpo">
+<script src="/menu.js"></script>
+<main>
+<div class="titulo"><div><h1>Site</h1><p>Suas áreas do Jarvis</p></div><a id="abrir" class="btn-secondary" href="http://127.0.0.1:3000/saude" target="_blank" rel="noopener noreferrer">Abrir no navegador</a></div>
+<nav class="segmentado areas-site" aria-label="Áreas do site">
+<a href="#saude" data-url="/saude" class="chip" aria-current="page">Saúde</a>
+<a href="#estudos" data-url="/estudos" class="chip">Estudos</a>
+<a href="#financeiro" data-url="/financeiro" class="chip">Financeiro</a>
+<a href="#tarefas" data-url="/tarefas" class="chip">Tarefas</a>
+<a href="#faculdade" data-url="/faculdade" class="chip">Faculdade</a>
+<a href="#trabalho" data-url="/trabalho" class="chip">Trabalho</a>
+<a href="#email" data-url="/email" class="chip">Email</a>
+<a href="#mercado" data-url="/mercado" class="chip">Mercado</a>
+</nav>
+<div class="area-site">
+<div id="estado-area" class="card estado-site"><p id="aviso-area" role="status">Carregando Saúde…</p><button id="tentar" class="btn-secondary" type="button" hidden>Tentar de novo</button></div>
+<iframe id="pagina" title="Jarvis · Saúde" src="/saude" aria-busy="true" referrerpolicy="no-referrer" sandbox="allow-scripts allow-same-origin allow-forms allow-modals allow-popups"></iframe>
+</div>
+</main>
+</div>
+<script>
+const abas=[...document.querySelectorAll('.areas-site a')],pagina=document.getElementById('pagina'),abrir=document.getElementById('abrir');
+function selecionar(){
+  const ativa=abas.find(aba=>aba.hash===location.hash)||abas[0];
+  if(location.hash!==ativa.hash)history.replaceState(null,'',ativa.hash);
+  for(const aba of abas){if(aba===ativa)aba.setAttribute('aria-current','page');else aba.removeAttribute('aria-current')}
+  if(pagina.getAttribute('src')!==ativa.dataset.url)pagina.src=ativa.dataset.url;
+  pagina.title='Jarvis · '+ativa.textContent;
+  abrir.href='http://127.0.0.1:3000'+ativa.dataset.url;
+}
+window.addEventListener('hashchange',selecionar);
+selecionar();
+</script>
+<script>
+const estado=document.getElementById('estado-area'),aviso=document.getElementById('aviso-area'),tentar=document.getElementById('tentar');
+let timer;
+function aguardar(){
+  clearTimeout(timer);
+  const ativa=abas.find(aba=>aba.dataset.url===pagina.getAttribute('src'))||abas[0];
+  estado.hidden=false;tentar.hidden=true;aviso.textContent='Carregando '+ativa.textContent+'…';
+  pagina.setAttribute('aria-busy','true');
+  timer=setTimeout(()=>{
+    pagina.setAttribute('aria-busy','false');
+    aviso.textContent='Não foi possível abrir a área. Tente de novo.';tentar.hidden=false;
+  },10000);
+}
+pagina.addEventListener('load',()=>{
+  // Páginas internas de falha do navegador e about:blank não confirmam a abertura.
+  try{if(!pagina.contentDocument || pagina.contentDocument.URL==='about:blank')return;}catch{return;}
+  clearTimeout(timer);estado.hidden=true;pagina.setAttribute('aria-busy','false');
+});
+new MutationObserver(aguardar).observe(pagina,{attributes:true,attributeFilter:['src']});
+tentar.addEventListener('click',()=>{pagina.src=pagina.getAttribute('src');});
+aguardar();
+</script>
+</body>
+</html>

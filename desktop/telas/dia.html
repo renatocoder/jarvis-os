@@ -1,0 +1,386 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jarvis · Dia</title>
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="stylesheet" href="/obsidiana.css">
+<style>
+[hidden]{display:none!important}h2,h3{margin:0;font-weight:600}h2{font-size:1.25rem}h3{font-size:0.9375rem}ul,ol{padding:0;margin:0;list-style:none}.layout{display:grid;grid-template-columns:minmax(250px,300px) minmax(0,1fr);gap:24px;align-items:start}.lateral{display:grid;gap:var(--space-6)}.lateral section{min-width:0}.lateral h2{margin-bottom:12px}.cab{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.acoes{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.muted{color:var(--texto-secundario);font-size:0.875rem}.aviso{margin-bottom:16px;overflow-wrap:anywhere}.habito{display:flex;align-items:center;gap:var(--space-3);min-height:44px;font-size:0.875rem}.habito small{margin-left:auto;color:var(--texto-secundario)}.linha label{display:flex;align-items:center;justify-content:center;min-width:var(--hit);min-height:var(--hit);padding:4px}.editar{min-width:var(--hit);flex:1;text-align:left;border:0;border-radius:6px;padding:4px 2px;overflow-wrap:anywhere}.editar span{display:block}.detalhe{font-size:0.875rem;color:var(--texto-secundario);font-variant-numeric:tabular-nums}.apagar{flex-shrink:0;border:0;color:var(--texto-secundario);padding:4px}.apagar:hover{color:var(--texto)}.feito .nome{text-decoration:line-through;color:var(--texto-secundario)}.rotina-texto{min-width:0;flex:1;overflow-wrap:anywhere}.calendario{min-width:0}.calendario>.segmentado{margin-bottom:var(--space-5)}.navegacao{margin-bottom:16px}.navegacao h2{font-size:1.125rem}.rolagem{overflow:auto;max-height:72vh;scrollbar-color:var(--controle) var(--fundo);position:relative;border-top:1px solid var(--borda)}.dias-grade{display:grid;min-width:300px;grid-template-columns:48px minmax(0,1fr)}.cab-dia{position:sticky;top:0;z-index:4;background:var(--fundo);border-bottom:1px solid var(--borda);padding:10px 6px;text-align:center;font-size:0.875rem}.cab-dia.hoje{color:var(--ciano)}.dia-coluna{min-width:0;border-left:1px solid var(--borda)}.dia-inteiro{min-height:88px;padding:8px;overflow-wrap:anywhere;font-size:0.875rem}.dia-inteiro .linha{padding:0}.dia-inteiro .editar{font-size:0.875rem}.dia-inteiro .detalhe{font-size:0.875rem}.horas{position:relative;height:2304px;margin-top:88px;color:var(--texto-secundario);font-size:0.875rem;font-variant-numeric:tabular-nums}.hora{position:absolute;right:8px;transform:translateY(-50%)}.trilha{position:relative;height:2304px;background:repeating-linear-gradient(to bottom,var(--borda) 0 1px,transparent 1px 96px)}.compromisso{min-height:var(--hit);position:absolute;display:flex;align-items:flex-start;gap:4px;overflow:hidden;border:1px solid var(--controle);border-radius:8px;padding:4px;background:var(--elevado);min-width:0}.compromisso.evento{background:var(--painel)}.compromisso.rotina{background:var(--elevado);border-style:dashed}.compromisso .editar{padding:0;min-height:var(--hit);align-self:stretch;font-size:0.875rem}.compromisso .detalhe{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.compromisso label{display:flex;min-width:var(--hit);min-height:var(--hit);align-items:center}.compromisso .apagar{padding:0}.compromisso .rotina-texto{font-size:0.875rem}.compromisso .nome{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.agora{position:absolute;left:0;right:0;border-top:1px solid var(--ciano);pointer-events:none;z-index:2}.mes{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));min-width:560px;gap:4px}.mes .dia-mes{min-height:108px;min-width:0;display:flex;flex-direction:column;align-items:stretch;text-align:left;border-color:var(--borda);border-radius:8px;padding:8px;gap:4px}.dia-mes.hoje{border-color:var(--ciano)}.dia-mes.fora{color:var(--texto-secundario)}.agenda-item{display:block;min-width:0;min-height:0;padding:0;border-radius:0;background:transparent;font-size:0.875rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.dia-mes strong{font-size:0.875rem;font-weight:600}.semana-nome{text-align:center;font-size:0.875rem;padding:8px 0;color:var(--texto-secundario)}.desfazer-lista{position:fixed;bottom:20px;right:24px;z-index:6;display:grid;gap:8px;max-width:calc(100vw - 32px)}.toast{display:flex;align-items:center;gap:12px;padding:8px 14px;border:1px solid var(--controle);border-radius:14px;box-shadow:0 8px 30px rgba(0,0,0,.35)}.toast button{border:0;color:var(--ciano)}dialog{width:min(480px,calc(100% - 24px));max-height:90vh;overflow:auto;color:var(--texto);border:1px solid var(--controle);border-radius:var(--radius-card);padding:24px}dialog::backdrop{background:rgba(0,0,0,.7);backdrop-filter:blur(6px)}dialog form{display:grid;gap:16px}dialog label{display:grid;gap:8px;font-size:0.875rem}.horarios{display:grid;grid-template-columns:1fr 1fr;gap:12px}.check{display:flex;align-items:center;gap:8px}dialog .check{display:flex}.ajuda{margin-bottom:var(--space-4);font-size:0.875rem;color:var(--texto-secundario)}#form-erro{overflow-wrap:anywhere}::selection{background:rgba(60,215,255,.28)}
+@media(max-width:1100px){.layout{grid-template-columns:minmax(220px,260px) minmax(0,1fr);gap:16px}.lateral,.calendario{padding:16px}}
+@media(max-width:900px){.layout{display:flex;flex-direction:column-reverse}.lateral,.calendario{width:100%}.lateral{grid-template-columns:repeat(2,minmax(0,1fr))}.lateral section:last-child{grid-column:1/-1}.desfazer-lista{right:12px;bottom:12px}.rolagem{max-height:65vh}}
+@media(max-width:480px){.lateral{grid-template-columns:minmax(0,1fr)}.calendario{padding:12px}.navegacao .acoes{gap:4px}.segmentado{width:100%;display:flex}.segmentado .chip{flex:1}.titulo{gap:var(--space-3)}.horarios{gap:8px}}
+.compromisso.curto .rotina-texto{display:flex;align-items:center;gap:8px}.compromisso.curto .detalhe{flex-shrink:0}.compromisso.curto .nome{min-width:0}.compromisso.curto .editar{display:flex;align-items:center}
+textarea{resize:vertical}
+.dias-grade.semana{min-width:1392px;grid-template-columns:48px repeat(7,minmax(192px,1fr))}
+
+.compromisso:is(:hover,:focus-within){z-index:5;min-width:14rem;height:auto!important;overflow:visible;flex-wrap:wrap}.compromisso:is(:hover,:focus-within) .nome,.compromisso:is(:hover,:focus-within) .detalhe{white-space:normal;overflow-wrap:anywhere}.compromisso:is(:hover,:focus-within) .editar{flex-basis:8rem}.rolagem{padding:4px}.habito{padding:var(--space-2) 0}.check{min-height:var(--hit)}
+</style>
+</head>
+<body class="tela-obsidiana">
+<header><a class="marca" href="/controle.html">JARVIS</a></header>
+<div class="corpo">
+<script src="/menu.js"></script>
+<main>
+  <div class="titulo"><div><h1>Dia</h1><p id="data-hoje">Rotina e compromissos · Brasília</p></div><div class="acoes"><button id="atualizar" type="button" class="btn-secondary">Atualizar</button><button id="adicionar" type="button" class="primario btn-primary" disabled>Adicionar</button></div></div>
+  <p id="status" class="aviso" role="status" aria-live="polite">Carregando seu dia…</p>
+  <p class="ajuda">Sem leitura? Tente Atualizar no topo. Para um novo compromisso, escolha Adicionar.</p>
+  <p id="falha" class="aviso erro" role="alert" hidden></p>
+  <div class="layout">
+    <aside class="lateral card" aria-label="Rotina de hoje">
+      <section><h2>Hábitos</h2><div id="habitos" role="status"><p class="vazio">Carregando…</p></div></section>
+      <section><h2>Tarefas de hoje</h2><ul id="tarefas" role="status"><li class="vazio">Carregando…</li></ul><div id="atrasadas"></div></section>
+      <section><h2>Linha do tempo</h2><p class="muted">Blocos da rotina de hoje</p><ol id="rotina" role="status"><li class="vazio">Carregando…</li></ol></section>
+    </aside>
+    <section class="calendario card" aria-label="Agenda">
+      <div class="segmentado" role="tablist" aria-label="Visualização da agenda">
+        <button class="chip" id="tab-hoje" role="tab" aria-selected="true" aria-controls="agenda" type="button">Hoje</button>
+        <button class="chip" id="tab-semana" role="tab" aria-selected="false" aria-controls="agenda" tabindex="-1" type="button">Semana</button>
+        <button class="chip" id="tab-mes" role="tab" aria-selected="false" aria-controls="agenda" tabindex="-1" type="button">Mês</button>
+      </div>
+      <div class="cab navegacao"><h2 id="periodo">Hoje</h2><div class="acoes"><button class="btn-secondary" id="anterior" aria-label="Período anterior" type="button">‹</button><button class="btn-secondary" id="voltar-hoje" type="button">Hoje</button><button class="btn-secondary" id="proximo" aria-label="Próximo período" type="button">›</button></div></div>
+      <p id="google" class="muted aviso" role="status"></p><p id="sem-rotina" class="aviso vazio" hidden></p>
+      <div id="agenda" role="tabpanel" aria-labelledby="tab-hoje" tabindex="0"><p class="vazio" role="status">Carregando agenda…</p></div>
+    </section>
+  </div>
+</main>
+</div>
+<div id="desfazer" class="desfazer-lista" role="status" aria-live="polite"></div>
+<dialog id="editor" aria-labelledby="form-titulo">
+  <form id="formulario">
+    <div class="cab"><h2 id="form-titulo">Adicionar</h2><button class="btn-secondary" id="fechar" aria-label="Fechar edição" type="button">✕</button></div>
+    <label>Tipo<select id="tipo"><option value="tarefa">Tarefa</option><option value="evento">Evento</option></select></label>
+    <label>Título<input id="titulo" required maxlength="200" autocomplete="off" aria-describedby="edicao-ajuda"></label>
+    <p id="edicao-ajuda" class="ajuda"></p>
+    <label>Data<input id="data" type="date" required></label>
+    <label class="check" id="campo-dia-todo"><input id="dia-todo" type="checkbox">Dia inteiro</label>
+    <div class="horarios"><label>Hora de início<input id="inicio" type="time"></label><label id="campo-fim">Hora de fim<input id="fim" type="time"></label></div>
+    <label id="campo-descricao">Descrição<textarea id="descricao" maxlength="2000" rows="3" aria-describedby="descricao-ajuda"></textarea></label>
+    <p class="ajuda" id="descricao-ajuda">Descrição em uma linha. Horários de Brasília.</p>
+    <p id="form-erro" class="erro" role="alert" hidden></p>
+    <button id="salvar" type="submit" class="primario btn-primary">Salvar</button>
+  </form>
+</dialog>
+<script>
+// Funções puras, também exercitadas sem navegador.
+function parseData(iso) {
+  const [ano, mes, dia] = iso.split('-').map(Number);
+  return new Date(Date.UTC(ano, mes - 1, dia, 12));
+}
+function somarDias(iso, n) { const d = parseData(iso); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); }
+function somarMes(iso, n) { const d = parseData(iso.slice(0, 7) + '-01'); d.setUTCMonth(d.getUTCMonth() + n); return d.toISOString().slice(0, 10); }
+function minutos(hm) { const [h, m] = hm.split(':').map(Number); return h * 60 + m; }
+function posicao(inicio, fim) {
+  const s = Math.max(0, Math.min(1439, minutos(inicio)));
+  const e = Math.min(1440, Math.max(s + 1, fim ? minutos(fim) : s + 30));
+  return { s, e, top: s / 1440, height: (e - s) / 1440 };
+}
+function subcolunas(itens) {
+  const saida = [];
+  let grupo = [], fins = [], limite = -1;
+  const fechar = () => { for (const i of grupo) i.n = fins.length; grupo = []; fins = []; limite = -1; };
+  for (const item of [...itens].sort((a, b) => a.s - b.s || b.e - a.e)) {
+    if (item.s >= limite) fechar();
+    let col = fins.findIndex((fim) => fim <= item.s);
+    if (col < 0) col = fins.push(0) - 1;
+    fins[col] = item.e;
+    limite = Math.max(limite, item.e);
+    const bloco = { ...item, col, n: 1 };
+    grupo.push(bloco); saida.push(bloco);
+  }
+  fechar(); return saida;
+}
+function filaDesfazer(enviar, agendar = setTimeout, cancelar = clearTimeout, mudou = () => {}) {
+  const pendentes = new Map();
+  function expirar(id, saida = false) {
+    const p = pendentes.get(id);
+    if (!p) return;
+    pendentes.delete(id); cancelar(p.timer); mudou(); enviar(id, p.payload, saida);
+  }
+  return {
+    adicionar(id, payload) {
+      if (pendentes.has(id)) return;
+      pendentes.set(id, { payload, timer: agendar(() => expirar(id), 5000) }); mudou();
+    },
+    cancelar(id) { const p = pendentes.get(id); if (!p) return; cancelar(p.timer); pendentes.delete(id); mudou(); },
+    expirar,
+    flush() { for (const id of [...pendentes.keys()]) expirar(id, true); },
+    listar() { return [...pendentes.entries()].map(([id, p]) => ({ id, payload: p.payload })); },
+  };
+}
+function itensDoDia(dia) {
+  return [
+    ...(dia.rotina || []).map((r) => ({ tipo: 'rotina', nome: r.text, inicio: r.start, fim: r.end, done: r.done, original: r, date: dia.date, id: 'rotina:' + dia.date + ':' + r.line })),
+    ...(dia.eventos || []).map((e) => ({ tipo: 'evento', nome: e.title, inicio: e.start, fim: e.end, original: e, date: dia.date, id: 'evento:' + e.cal + ':' + (e.eid || e.id) })),
+    ...(dia.tarefas || []).map((t) => ({ tipo: 'tarefa', nome: t.name, inicio: t.time, fim: null, done: !!t.done, original: t, date: t.due || dia.date, id: 'tarefa:' + t.file })),
+  ];
+}
+const ROTULOS = { rotina: 'Rotina', evento: 'Evento', tarefa: 'Tarefa' };
+const ICONES = { rotina: '<circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/>', evento: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>', tarefa: '<rect x="4" y="4" width="16" height="16" rx="2"/><path d="m8 12 3 3 5-6"/>' };
+
+// Leituras e eventos.
+const $ = (id) => document.getElementById(id);
+let rotina = null, agenda = null, vista = 'hoje', selecionado = '', mes = '', editando = null, chaveCriacao = null, leituraEmCurso = null, periodoRenderizado = '';
+const ocultos = new Set();
+const operacoes = new Set();
+function el(tag, texto, classe) { const e = document.createElement(tag); if (texto !== undefined) e.textContent = texto; if (classe) e.className = classe; return e; }
+function botao(texto, acao, classe) { const b = el('button', texto, classe); b.type = 'button'; b.onclick = acao; return b; }
+function erro(msg) { $('falha').textContent = msg; $('falha').hidden = !msg; }
+function dataTexto(d, opcoes = { day: 'numeric', month: 'long' }) { return parseData(d).toLocaleDateString('pt-BR', { ...opcoes, timeZone: 'UTC' }); }
+async function ler(url) {
+  const r = await fetch(url, { cache: 'no-store', signal: AbortSignal.timeout(12000) });
+  const j = await r.json(); if (!r.ok || j.error) throw new Error(j.error || 'Leitura indisponível.'); return j;
+}
+async function post(url, payload, saida = false) {
+  const r = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload), keepalive: saida });
+  const j = await r.json(); if (!r.ok || j.error) throw new Error(j.error || 'Não foi possível salvar.'); return j;
+}
+const fila = filaDesfazer(async (id, payload, saida) => {
+  try {
+    await post('/api/agenda', payload, saida);
+    if (leituraEmCurso) await leituraEmCurso;
+    if (await atualizar()) ocultos.delete(id);
+    renderizar();
+  } catch (e) { ocultos.delete(id); erro('Não foi possível apagar: ' + e.message); renderizar(); }
+}, setTimeout, clearTimeout, renderizarDesfazer);
+function renderizarDesfazer() {
+  const avisos = fila.listar().map(({ id }) => {
+    const p = el('div', undefined, 'toast'); p.append(el('span', 'Apagado ·'), botao('Desfazer', () => { ocultos.delete(id); fila.cancelar(id); renderizar(); })); return p;
+  });
+  $('desfazer').replaceChildren(...avisos);
+}
+function apagar(item) {
+  if (ocultos.has(item.id)) return;
+  const o = item.original;
+  const payload = { acao: 'apagar', tipo: item.tipo, ...(item.tipo === 'tarefa' ? { file: o.file } : { cal: o.cal, eid: o.eid }) };
+  ocultos.add(item.id); fila.adicionar(item.id, payload); renderizar();
+}
+async function marcar(payload, id) {
+  if (operacoes.has(id)) return;
+  operacoes.add(id); renderizar();
+  try { await post('/api/rotina', payload); if (leituraEmCurso) await leituraEmCurso; await atualizar(); }
+  catch (e) { erro(e.message); }
+  finally { operacoes.delete(id); renderizar(); }
+}
+function check(item) {
+  const label = el('label'), input = el('input'); input.type = 'checkbox'; input.checked = item.done;
+  input.setAttribute('aria-label', 'Feito: ' + item.nome);
+  input.disabled = item.date !== agenda.date || operacoes.has(item.id);
+  if (item.date !== agenda.date) label.title = 'O check está disponível na rotina de hoje.';
+  input.onchange = () => marcar({ tipo: item.tipo, date: item.date,
+    ...(item.tipo === 'rotina' ? item.original : { file: item.original.file }), done: input.checked }, item.id);
+  label.append(input); return label;
+}
+function rotulo(item) {
+  const span = el('span', undefined, 'detalhe');
+  const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  svg.setAttribute('viewBox', '0 0 24 24'); svg.setAttribute('aria-hidden', 'true');
+  svg.setAttribute('width', '14'); svg.setAttribute('height', '14'); svg.setAttribute('fill', 'none'); svg.setAttribute('stroke', 'currentColor'); svg.setAttribute('stroke-width', '1.8');
+  // Somente os três desenhos fixos acima; conteúdo do vault entra por textContent.
+  svg.innerHTML = ICONES[item.tipo];
+  span.append(svg, document.createTextNode(' ' + ROTULOS[item.tipo] + ' · ' + (item.inicio ? item.inicio + (item.fim ? '–' + item.fim : '') : item.tipo === 'evento' ? 'Dia inteiro' : 'Sem horário')));
+  return span;
+}
+function linha(item, bloco = false) {
+  const node = el(bloco ? 'div' : 'li', undefined, (bloco ? 'compromisso ' : 'linha ') + item.tipo + (item.done ? ' feito' : ''));
+  node.title = ROTULOS[item.tipo] + ' · ' + item.nome + (item.inicio ? ' · ' + item.inicio + (item.fim ? '–' + item.fim : '') : '');
+  if (item.tipo === 'rotina' || (item.tipo === 'tarefa' && item.date === agenda.date)) node.append(check(item));
+  const texto = el('span', undefined, 'rotina-texto'); texto.append(rotulo(item), el('span', item.nome, 'nome'));
+  if (item.tipo === 'rotina') node.append(texto);
+  else {
+    const editar = botao('', () => abrirEditor(item), 'editar btn-ghost'); editar.setAttribute('aria-label', 'Editar ' + item.nome); editar.append(texto); node.append(editar);
+    const excluir = botao('✕', () => apagar(item), 'apagar hit btn-ghost'); excluir.setAttribute('aria-label', 'Apagar ' + item.nome);
+    excluir.disabled = item.tipo === 'evento' && (!agenda.escrita || !item.original.cal || !item.original.eid); node.append(excluir);
+  }
+  return node;
+}
+function dia(d) { return agenda.mes?.dias.find((x) => x.date === d) || agenda.dias.find((x) => x.date === d); }
+function visiveis(d) { return itensDoDia(d).filter((i) => !ocultos.has(i.id)); }
+function renderizarLateral() {
+  if (!rotina) return;
+  $('data-hoje').textContent = dataTexto(rotina.date, { weekday: 'long', day: 'numeric', month: 'long' }) + ' · Brasília';
+  $('habitos').replaceChildren(...rotina.habitos.map((h) => {
+    const label = el('label', undefined, 'habito'), input = el('input'); input.type = 'checkbox'; input.checked = h.done;
+    input.disabled = h.auto || operacoes.has(h.key); input.onchange = () => marcar({ tipo: 'habito', key: h.key, date: rotina.date, done: input.checked }, h.key);
+    label.append(input, el('span', h.label)); if (h.auto) label.append(el('small', h.by === 'relógio' ? 'Pelo relógio' : 'Pela rotina')); return label;
+  }));
+  const atuais = new Map((dia(rotina.date)?.tarefas || []).map((t) => [t.file, t]));
+  const tarefas = rotina.tarefas.map((t) => ({ ...t, ...atuais.get(t.file), due: rotina.date }));
+  const lista = visiveis({ date: rotina.date, tarefas });
+  $('tarefas').replaceChildren(...(lista.length ? lista.map((t) => linha(t)) : [el('li', 'Nenhuma tarefa para hoje.', 'vazio')]));
+  const atrasadas = agenda.atrasadas.filter((t) => t.due < agenda.date);
+  $('atrasadas').replaceChildren();
+  if (atrasadas.length) {
+    const ul = el('ul'); ul.append(...visiveis({ date: rotina.date, tarefas: atrasadas }).map((t) => linha(t)));
+    $('atrasadas').append(el('h3', 'Pendentes de outros dias'), ul);
+  }
+  const blocos = visiveis({ date: rotina.date, rotina: rotina.rotina });
+  $('rotina').replaceChildren(...(blocos.length ? blocos.map((b) => linha(b)) : [el('li', rotina.temRotina ? 'Rotina sem blocos horários.' : 'Sem rotina para hoje.', 'vazio')]));
+}
+function gerarBotao() {
+  const b = botao('Gerar rotina', () => marcar({ acao: 'gerar', date: agenda.date }, 'gerar'), 'primario');
+  b.disabled = operacoes.has('gerar'); return b;
+}
+function renderizarAgenda() {
+  $('agenda').replaceChildren();
+  $('agenda').setAttribute('aria-labelledby', 'tab-' + vista);
+  const faltaHoje = rotina ? !rotina.temRotina : dia(agenda.date)?.temRotina === false;
+  $('sem-rotina').hidden = !faltaHoje;
+  $('sem-rotina').replaceChildren();
+  if (faltaHoje) $('sem-rotina').append(el('span', 'Sem rotina para hoje. '), gerarBotao());
+  $('google').textContent = agenda.erroGoogle ? 'Google: ' + agenda.erroGoogle : !agenda.conectado || !agenda.escrita ? 'Reconecte o Google em Site → Tarefas para editar eventos. Tarefas e rotina continuam disponíveis.' : 'Horários de Brasília · Clique em uma tarefa ou evento para editar.';
+  if (vista === 'mes') { renderizarMes(); return; }
+  const inicio = vista === 'semana' ? somarDias(selecionado, -parseData(selecionado).getUTCDay()) : selecionado;
+  const datas = Array.from({ length: vista === 'semana' ? 7 : 1 }, (_, i) => somarDias(inicio, i));
+  $('periodo').textContent = vista === 'semana' ? dataTexto(inicio) + ' – ' + dataTexto(datas[6]) : dataTexto(selecionado, { weekday: 'long', day: 'numeric', month: 'long' });
+  const rolagem = el('div', undefined, 'rolagem'); rolagem.tabIndex = 0; rolagem.setAttribute('aria-label', 'Grade de horários, de 00:00 a 24:00');
+  const grade = el('div', undefined, 'dias-grade' + (vista === 'semana' ? ' semana' : ''));
+  grade.append(el('div', 'Hora', 'cab-dia'));
+  for (const data of datas) grade.append(el('h3', dataTexto(data, { weekday: 'short', day: 'numeric' }), 'cab-dia' + (data === agenda.date ? ' hoje' : '')));
+  const horas = el('div', undefined, 'horas');
+  for (let h = 0; h < 24; h++) { const t = el('span', String(h).padStart(2, '0') + ':00', 'hora'); t.style.top = h / 24 * 100 + '%'; horas.append(t); }
+  grade.append(horas);
+  for (const data of datas) {
+    const d = dia(data), coluna = el('div', undefined, 'dia-coluna'), inteiros = el('div', undefined, 'dia-inteiro'), trilha = el('div', undefined, 'trilha');
+    if (!d) inteiros.append(el('p', 'Atualize para carregar este dia.', 'muted'));
+    const itens = d ? visiveis(d) : [];
+    if (d && !d.temRotina) inteiros.append(el('p', data === agenda.date ? 'Sem rotina para hoje' : 'Sem rotina para este dia', 'muted'));
+    const semHora = itens.filter((i) => !i.inicio);
+    if (semHora.length) { const ul = el('ul'); ul.append(...semHora.map((i) => linha(i))); inteiros.append(ul); }
+    if (!semHora.length && d?.temRotina) inteiros.append(el('p', 'Sem itens de dia inteiro', 'muted'));
+    const posicionados = subcolunas(itens.filter((i) => i.inicio).map((i) => ({ ...i, ...posicao(i.inicio, i.fim) })));
+    for (const i of posicionados) {
+      const bloco = linha(i, true); if (i.e - i.s <= 30) bloco.classList.add('curto');
+      bloco.style.top = i.top * 100 + '%'; bloco.style.height = i.height * 100 + '%';
+      bloco.style.left = `calc(${i.col / i.n * 100}% + 2px)`; bloco.style.width = `calc(${100 / i.n}% - 4px)`; trilha.append(bloco);
+    }
+    if (data === agenda.date) { const agora = el('div', undefined, 'agora'); agora.style.top = minutos(agenda.now) / 1440 * 100 + '%'; trilha.append(agora); }
+    coluna.append(inteiros, trilha); grade.append(coluna);
+  }
+  // As faixas de dia inteiro têm a mesma altura: as horas ficam alinhadas entre colunas.
+  rolagem.append(grade); $('agenda').append(rolagem);
+  const faixas = [...grade.querySelectorAll('.dia-inteiro')];
+  const altura = Math.max(88, ...faixas.map((f) => f.offsetHeight));
+  faixas.forEach((f) => { f.style.height = altura + 'px'; }); horas.style.marginTop = altura + 'px';
+  rolagem.scrollTop = 6 * 96;
+}
+function renderizarMes() {
+  const ym = agenda.mes.ym;
+  $('periodo').textContent = dataTexto(ym + '-01', { month: 'long', year: 'numeric' });
+  const rolagem = el('div', undefined, 'rolagem'), grade = el('div', undefined, 'mes');
+  rolagem.tabIndex = 0; rolagem.setAttribute('aria-label', 'Calendário de seis semanas');
+  for (const s of ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb']) grade.append(el('span', s, 'semana-nome'));
+  for (const d of agenda.mes?.dias || []) {
+    const b = botao('', () => { selecionado = d.date; mudarVista('hoje'); }, 'dia-mes' + (d.date === agenda.date ? ' hoje' : '') + (!d.date.startsWith(ym) ? ' fora' : ''));
+    b.setAttribute('aria-label', dataTexto(d.date, { weekday: 'long', day: 'numeric', month: 'long' })); b.append(el('strong', String(Number(d.date.slice(8)))));
+    const itens = visiveis(d);
+    for (const i of itens.slice(0, 3)) b.append(el('span', ROTULOS[i.tipo] + ': ' + i.nome, 'chip agenda-item'));
+    if (itens.length > 3) b.append(el('span', '+' + (itens.length - 3) + ' itens', 'muted')); grade.append(b);
+  }
+  rolagem.append(grade); $('agenda').append(rolagem);
+}
+function renderizar() {
+  if (!agenda) return;
+  const chave = vista + ':' + (vista === 'mes' ? mes : vista === 'semana' ? somarDias(selecionado, -parseData(selecionado).getUTCDay()) : selecionado);
+  const anterior = $('agenda').querySelectorAll('.rolagem')[0];
+  const pos = chave === periodoRenderizado && anterior ? { top: anterior.scrollTop, left: anterior.scrollLeft } : null;
+  renderizarLateral(); renderizarAgenda();
+  const nova = $('agenda').querySelectorAll('.rolagem')[0];
+  if (pos && nova) { nova.scrollTop = pos.top; nova.scrollLeft = pos.left; }
+  periodoRenderizado = chave;
+}
+function atualizar() {
+  if (leituraEmCurso) return leituraEmCurso;
+  leituraEmCurso = carregar().finally(() => { leituraEmCurso = null; $('atualizar').disabled = false; });
+  return leituraEmCurso;
+}
+async function carregar() {
+  $('atualizar').disabled = true;
+  const resultado = await Promise.allSettled([ler('/dados/rotina'), ler('/dados/agenda?mes=' + (mes || new Date().toLocaleDateString('sv-SE', { timeZone: 'America/Sao_Paulo' }).slice(0, 7)))]);
+  const [r, a] = resultado;
+  if (r.status === 'fulfilled') rotina = r.value;
+  if (a.status === 'fulfilled') {
+    const anterior = agenda?.date; agenda = a.value;
+    if (!selecionado || (anterior && anterior !== agenda.date)) selecionado = agenda.date;
+    mes = agenda.mes.ym;
+  }
+  $('status').textContent = resultado.some((r) => r.status === 'rejected') ? 'Sem atualização de ' + resultado.map((r, i) => r.status === 'rejected' ? i === 0 ? 'rotina' : 'agenda' : '').filter(Boolean).join(' e ') + '. Mostrando a última leitura disponível. Tente Atualizar.' : 'Seu dia atualizado · Brasília';
+  $('adicionar').disabled = !agenda;
+  renderizar(); return a.status === 'fulfilled' && r.status === 'fulfilled';
+}
+function mudarVista(nova) {
+  vista = nova;
+  for (const v of ['hoje', 'semana', 'mes']) { $('tab-' + v).setAttribute('aria-selected', String(v === vista)); $('tab-' + v).tabIndex = v === vista ? 0 : -1; }
+  if (selecionado.slice(0, 7) !== mes) { mes = selecionado.slice(0, 7); atualizar(); }
+  renderizar();
+}
+function navegar(n) {
+  if (!agenda || leituraEmCurso) return;
+  selecionado = vista === 'mes' ? somarMes(selecionado, n) : somarDias(selecionado, n * (vista === 'semana' ? 7 : 1));
+  if (mes !== selecionado.slice(0, 7)) { mes = selecionado.slice(0, 7); atualizar(); } else renderizar();
+}
+function atualizarCampos() {
+  const evento = $('tipo').value === 'evento', diaTodo = $('dia-todo').checked;
+  $('campo-dia-todo').hidden = !evento; $('campo-fim').hidden = !evento;
+  $('inicio').disabled = evento && diaTodo; $('fim').disabled = !evento || diaTodo;
+  $('inicio').required = $('fim').required = evento && !diaTodo;
+  if (evento && editando?.fim === '24:00' && !$('fim').value) $('fim').required = false;
+  $('campo-descricao').hidden = !editando;
+  $('descricao-ajuda').hidden = !editando;
+  $('descricao-ajuda').textContent = evento ? 'Horários de Brasília.' : 'Descrição em uma linha. Horários de Brasília.';
+  $('titulo').readOnly = !!editando && !evento;
+  $('descricao').disabled = !!editando?.original.moodle;
+  $('edicao-ajuda').textContent = editando && !evento ? editando.original.moodle ? 'Moodle: somente prazo e hora podem ser editados.' : 'O título é o nome da nota. Renomeie pelo Obsidian.' : editando?.fim === '24:00' ? 'Termina no dia seguinte. Deixe o fim vazio para preservar o período ao editar título ou descrição.' : 'Horários de Brasília.';
+  $('salvar').disabled = evento && !agenda.escrita;
+  if (evento && !agenda.escrita) { $('form-erro').textContent = 'Reconecte o Google em Site → Tarefas para editar eventos.'; $('form-erro').hidden = false; }
+}
+function abrirEditor(item = null) {
+  if (!agenda) return;
+  editando = item; chaveCriacao = crypto.randomUUID(); $('formulario').reset();
+  $('form-erro').hidden = true; $('tipo').disabled = !!item;
+  $('tipo').value = item?.tipo || 'tarefa'; $('form-titulo').textContent = item ? 'Editar ' + ROTULOS[item.tipo].toLowerCase() : 'Adicionar';
+  $('titulo').value = item?.nome || ''; $('data').value = item?.date || selecionado;
+  $('inicio').value = item?.inicio || ''; $('fim').value = item?.fim || '';
+  $('dia-todo').checked = item?.tipo === 'evento' && !item.inicio;
+  $('descricao').value = item?.original.descricao || item?.original.description || '';
+  atualizarCampos(); $('editor').showModal();
+}
+$('formulario').onsubmit = async (e) => {
+  e.preventDefault(); if (!$('formulario').reportValidity()) return;
+  const tipo = $('tipo').value, evento = tipo === 'evento', data = $('data').value;
+  const campos = { titulo: $('titulo').value.trim(), data, inicio: $('inicio').value, fim: $('fim').value || (editando?.fim === '24:00' ? '24:00' : ''), diaTodo: $('dia-todo').checked, descricao: $('descricao').value };
+  let payload;
+  if (editando) {
+    const o = editando.original;
+    payload = evento ? { acao: 'editar', tipo, ...campos, cal: o.cal, eid: o.eid,
+      antes: { title: o.title, date: editando.date, start: o.start, end: o.end, allDay: !o.start, description: o.description } } :
+      { acao: 'editar', tipo, file: o.file, titulo: campos.titulo, prazo: data, hora: campos.inicio, ...(!o.moodle ? { descricao: campos.descricao } : {}) };
+  } else payload = { chave: chaveCriacao, tipo, titulo: campos.titulo, ...(evento ? { data, inicio: campos.diaTodo ? '' : campos.inicio, fim: campos.diaTodo ? '' : campos.fim } : { prazo: data, hora: campos.inicio }) };
+  $('salvar').disabled = true; $('form-erro').hidden = true;
+  try { await post('/api/agenda', payload); $('editor').close(); erro(''); if (leituraEmCurso) await leituraEmCurso; await atualizar(); }
+  catch (e) { $('form-erro').textContent = e.message; $('form-erro').hidden = false; }
+  finally { $('salvar').disabled = false; }
+};
+$('tipo').onchange = atualizarCampos; $('dia-todo').onchange = atualizarCampos;
+$('formulario').oninput = () => { if (!editando) chaveCriacao = crypto.randomUUID(); };
+$('fechar').onclick = () => $('editor').close(); $('adicionar').onclick = () => abrirEditor();
+$('atualizar').onclick = () => atualizar(); $('anterior').onclick = () => navegar(-1); $('proximo').onclick = () => navegar(1);
+$('voltar-hoje').onclick = () => { if (!agenda) return; selecionado = agenda.date; mes = selecionado.slice(0, 7); atualizar(); };
+const vistas = ['hoje', 'semana', 'mes'];
+for (const v of vistas) {
+  $('tab-' + v).onclick = () => mudarVista(v);
+  $('tab-' + v).onkeydown = (e) => {
+    if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(e.key)) return;
+    e.preventDefault(); const i = vistas.indexOf(v);
+    const proxima = e.key === 'Home' ? 'hoje' : e.key === 'End' ? 'mes' : vistas[(i + (e.key === 'ArrowRight' ? 1 : 2)) % 3];
+    mudarVista(proxima); $('tab-' + proxima).focus();
+  };
+}
+window.addEventListener('pagehide', () => fila.flush());
+document.addEventListener('visibilitychange', () => { if (document.hidden) fila.flush(); else atualizar(); });
+setInterval(() => { if (!document.hidden && !$('editor').open) atualizar(); }, 60000);
+atualizar();
+</script>
+</body>
+</html>

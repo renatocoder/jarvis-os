@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jarvis · Carro</title>
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="stylesheet" href="/obsidiana.css">
+<style>
+.tela-carro main{display:grid;gap:var(--space-5)}.tela-carro .titulo{margin-bottom:var(--space-2)}.carro-layout{display:grid;grid-template-columns:minmax(18rem,.85fr) minmax(0,2fr);gap:var(--space-5);align-items:start}.painel-carro,.abaixo{display:grid;gap:var(--space-6)}.abaixo{margin-top:var(--space-6)}.painel-carro>section,.abaixo>section{min-width:0}.veiculo{position:relative;width:100%;aspect-ratio:1672/941;margin:var(--space-5) 0 var(--space-3)}.veiculo img{width:100%;height:auto;display:block;mix-blend-mode:screen}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}.ponto{position:absolute;width:.875rem;height:.875rem;transform:translate(-50%,-50%);stroke:var(--fundo);stroke-width:2;fill:currentColor}
+.tela-carro .estado-ok{color:var(--texto)}.tela-carro .estado-atencao{color:var(--ciano)}.tela-carro .estado-vencido{color:var(--atraso)}.tela-carro .estado-sem-dado{color:var(--texto-secundario)}.identidade{margin:var(--space-5) 0 0;display:grid;gap:var(--space-3)}.dado{display:flex;justify-content:space-between;gap:var(--space-4);align-items:baseline;border-bottom:1px solid var(--borda);padding-bottom:var(--space-3)}.dado dt{color:var(--texto-secundario);font-size:.875rem}.dado dd{margin:0;text-align:right;overflow-wrap:anywhere}.componentes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-3);margin:var(--space-5) 0 0;padding:0;list-style:none;font-size:.875rem}.componente{display:flex;gap:var(--space-2);align-items:center;overflow-wrap:anywhere}.bolinha{width:.5rem;height:.5rem;border-radius:50%;background:currentColor;flex-shrink:0}.legenda{margin-top:var(--space-4)}
+.tabela-scroll{overflow:auto;margin-top:var(--space-4);max-width:100%;padding:var(--space-1)}table{border-collapse:collapse;width:100%;font-size:.875rem;text-align:left}th{color:var(--texto-secundario);font-weight:600}th,td{padding:var(--space-3);border-bottom:1px solid var(--borda);vertical-align:top;overflow-wrap:anywhere}td{min-width:5rem}.prazos,.trocas,.grupos,.pendencias-lista{margin-top:var(--space-4)}.lista-agrupada>.linha-item,.pendencias-lista>.linha{display:grid;gap:var(--space-2);padding:var(--space-3) var(--space-4);overflow-wrap:anywhere}.linha-topo{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:var(--space-2) var(--space-3)}.nome-item{font-weight:600}.estado-texto,.detalhe{font-size:.875rem}.detalhe{color:var(--texto-secundario)}.total{font-size:2.75rem;font-weight:600;letter-spacing:-.02em;line-height:1.25;margin-top:var(--space-4);color:var(--texto);overflow-wrap:anywhere}.pendencia-nome{display:flex;align-items:center;gap:var(--space-3);min-height:2.75rem}.pendencia-nome input{flex-shrink:0}.pendencias-lista .feita{text-decoration:line-through;color:var(--texto-secundario)}
+.editar summary{cursor:pointer;min-height:2.75rem;align-content:center}.forms{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));gap:var(--space-5);margin-top:var(--space-4)}.forms form{display:grid;min-width:0;gap:var(--space-3);align-content:start;padding:var(--space-4);border:1px solid var(--borda);border-radius:var(--radius-card)}.forms label{display:grid;gap:var(--space-1);font-size:.875rem;color:var(--texto-secundario)}.msg{font-size:.875rem;min-height:1.5rem;overflow-wrap:anywhere}.msg.ok{color:var(--ciano)}.msg.erro{color:var(--atraso)}
+@media(max-width:1100px){.carro-layout{grid-template-columns:minmax(0,1fr)}.componentes{grid-template-columns:repeat(4,minmax(0,1fr))}.veiculo{max-width:35rem;margin:var(--space-4) auto}.identidade{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:var(--space-5)}}
+@media(max-width:600px){.componentes{grid-template-columns:repeat(2,minmax(0,1fr))}.identidade{grid-template-columns:minmax(0,1fr)}.total{font-size:2.125rem}}
+</style>
+</head>
+<body class="tela-obsidiana tela-carro">
+<div class="app">
+<header><a class="marca" href="/central.html" aria-label="Jarvis Central">JARVIS</a><span class="selo" id="conexao" role="status">Conectando…</span><div class="relogio"><time id="hora"></time><span class="mono" id="data">Brasília</span></div></header>
+<div class="corpo">
+<script src="/menu.js"></script>
+<main>
+<div class="titulo"><div><h1>Carro</h1><p>Manutenção e despesas</p></div><button class="btn-secondary" id="atualizar" type="button">Atualizar</button></div>
+<p id="fonte-status" class="card erro" role="alert" hidden></p>
+<p class="vazio" id="vazio" role="status">Carregando…</p>
+<div class="carro-layout" id="conteudo" hidden>
+<aside class="card" aria-labelledby="t-carro">
+<h2 class="rot" id="t-carro">Meu Veículo</h2>
+<div class="veiculo" role="group" aria-labelledby="veiculo-titulo veiculo-desc">
+  <span class="sr-only" id="veiculo-titulo">Veículo hatch, vista lateral</span>
+  <span class="sr-only" id="veiculo-desc">Oito pontos indicam o estado de sete componentes. A lista abaixo informa os mesmos estados por escrito.</span>
+  <img src="/veiculo.png" alt="Veículo, vista lateral" width="1672" height="941">
+  <svg id="ponto-motor" data-comp="motor" class="ponto estado-sem-dado" style="left:20%;top:50%" viewBox="0 0 14 14" tabindex="0" role="img"><title>Motor: sem dado</title><circle cx="7" cy="7" r="6"/></svg>
+  <svg id="ponto-pneus" data-comp="pneus" class="ponto estado-sem-dado" style="left:22%;top:75%" viewBox="0 0 14 14" tabindex="0" role="img"><title>Pneus: sem dado</title><circle cx="7" cy="7" r="6"/></svg>
+  <svg data-comp="pneus" class="ponto estado-sem-dado" style="left:75%;top:75%" viewBox="0 0 14 14" tabindex="0" role="img"><title>Pneus: sem dado</title><circle cx="7" cy="7" r="6"/></svg>
+  <svg id="ponto-freios" data-comp="freios" class="ponto estado-sem-dado" style="left:27%;top:66%" viewBox="0 0 14 14" tabindex="0" role="img"><title>Freios: sem dado</title><circle cx="7" cy="7" r="6"/></svg>
+  <svg id="ponto-bateria" data-comp="bateria" class="ponto estado-sem-dado" style="left:24%;top:46%" viewBox="0 0 14 14" tabindex="0" role="img"><title>Bateria: sem dado</title><circle cx="7" cy="7" r="6"/></svg>
+  <svg id="ponto-oleo" data-comp="oleo" class="ponto estado-sem-dado" style="left:30%;top:55%" viewBox="0 0 14 14" tabindex="0" role="img"><title>Óleo: sem dado</title><circle cx="7" cy="7" r="6"/></svg>
+  <svg id="ponto-suspensao" data-comp="suspensao" class="ponto estado-sem-dado" style="left:76%;top:58%" viewBox="0 0 14 14" tabindex="0" role="img"><title>Suspensão: sem dado</title><circle cx="7" cy="7" r="6"/></svg>
+  <svg id="ponto-escapamento" data-comp="escapamento" class="ponto estado-sem-dado" style="left:89%;top:74%" viewBox="0 0 14 14" tabindex="0" role="img"><title>Escapamento: sem dado</title><circle cx="7" cy="7" r="6"/></svg>
+</div>
+<dl class="identidade" id="identidade"></dl>
+<ul class="componentes" id="componentes" aria-label="Estado dos componentes"></ul>
+<p class="mono legenda">Neutro: ok · Ciano: atenção · Vermelho: vencido · Cinza: sem dado</p>
+<div class="abaixo">
+<section aria-labelledby="t-prazos"><h2 class="rot" id="t-prazos">Documentos e revisão</h2><div class="prazos lista-agrupada" id="prazos"></div></section>
+<section aria-labelledby="t-custo"><h2 class="rot" id="t-custo">Custo total</h2><p class="total" id="total"></p><p class="detalhe" id="sem-custo"></p><div class="grupos lista-agrupada" id="por-item"></div></section>
+</div>
+</aside>
+<div class="card painel-carro">
+<section aria-labelledby="t-trocas"><h2 class="rot" id="t-trocas">O que falta trocar</h2><div class="trocas lista-agrupada" id="trocas"></div></section>
+<section aria-labelledby="t-historico"><h2 class="rot" id="t-historico">Histórico</h2><div id="manutencoes"></div></section>
+<section aria-labelledby="t-pendencias"><h2 class="rot" id="t-pendencias">Pendências na oficina</h2><div id="pendencias"></div></section>
+</div>
+</div>
+<details class="card editar" id="editar"><summary>Atualizar dados do veículo</summary>
+<div class="forms">
+<form data-acao="km"><h3>Km atual</h3><label>Km<input name="km" type="number" min="0" max="2000000" step="1" required inputmode="numeric"></label><button class="btn-primary" type="submit">Salvar km</button><p class="msg" role="status"></p></form>
+<form data-acao="dados" id="f-dados"><h3>Dados e prazos</h3>
+<label>Placa<input name="placa" maxlength="20"></label><label>IPVA vence<input name="ipva_venc" type="date"></label><label>Licenciamento vence<input name="licenciamento_venc" type="date"></label><label>Seguradora<input name="seguro_seguradora" maxlength="60"></label><label>Seguro vence<input name="seguro_venc" type="date"></label><label>Próxima revisão (km)<input name="revisao_prox_km" type="number" min="0" step="1" inputmode="numeric"></label><label>Próxima revisão (data)<input name="revisao_prox_data" type="date"></label><button class="btn-primary" type="submit">Salvar dados</button><p class="msg" role="status"></p></form>
+<form data-acao="manutencao"><input type="hidden" name="indice"><h3>Registrar no histórico</h3><label>Data<input name="data" type="date" required></label><label>Km<input name="km" type="number" min="0" step="1" required inputmode="numeric"></label><label>Item<input name="item" required maxlength="200"></label><label>Custo (R$)<input name="custo" inputmode="decimal" placeholder="250,00"></label><label>Oficina<input name="oficina" maxlength="200"></label><button class="btn-primary" type="submit">Registrar</button><p class="msg" role="status"></p></form>
+<form data-acao="troca"><input type="hidden" name="indice"><h3>Troca programada</h3><label>Item<input name="item" required maxlength="200"></label><label>A cada (ex.: 10000 km / 12 meses)<input name="intervalo" maxlength="200"></label><label>Última vez (ex.: 99000 km / 2026-10-01)<input name="ultima" maxlength="200"></label><label>Próxima (ex.: 109000 km / 2027-10-01)<input name="proxima" maxlength="200"></label><button class="btn-primary" type="submit">Adicionar troca</button><p class="msg" role="status"></p></form>
+<form data-acao="pendencia"><input type="hidden" name="indice"><h3>Pendência na oficina</h3><label>O que falta<input name="item" required maxlength="300"></label><button class="btn-primary" type="submit">Adicionar pendência</button><p class="msg" role="status"></p></form>
+</div></details>
+<p class="mono fonte" id="ultima">Horários de Brasília</p>
+</main>
+</div>
+</div>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const TZ = 'America/Sao_Paulo';
+let ocupado = false;
+function hm() { return new Date().toLocaleTimeString('pt-BR',{timeZone:TZ,hour:'2-digit',minute:'2-digit',hourCycle:'h23'}); }
+const sd = v => v === null || v === undefined || v === '' ? 'sem dado' : String(v);
+const classes = {ok:'estado-ok','atenção':'estado-atencao',vencido:'estado-vencido','sem dado':'estado-sem-dado'};
+const componentes = {motor:'Motor',pneus:'Pneus',freios:'Freios',bateria:'Bateria',oleo:'Óleo',suspensao:'Suspensão',escapamento:'Escapamento'};
+function el(tag,text,classe) { const n=document.createElement(tag);if(text!==undefined)n.textContent=sd(text);if(classe)n.className=classe;return n; }
+function dinheiro(v) { return v === 'sem dado' || v == null ? 'sem dado' : Number(v).toLocaleString('pt-BR',{style:'currency',currency:'BRL'}); }
+function dataCivil(v) { return /^\d{4}-\d{2}-\d{2}$/.test(v || '') ? v.split('-').reverse().join('/') : sd(v); }
+function saldo(v,unidade) { return typeof v==='number' ? v.toLocaleString('pt-BR')+' '+unidade : 'sem dado'; }
+function falta(t) { return 'Km restantes: '+saldo(t.km_restantes,'km')+' · Dias restantes: '+saldo(t.dias_restantes,'dias'); }
+function vazio(no) { no.append(el('p','sem dado','vazio')); }
+function tabela(no,colunas,linhas,acoes) {
+  if(!linhas.length){vazio(no);return;}
+  const scroll=el('div',undefined,'tabela-scroll');scroll.tabIndex=0;scroll.setAttribute('role','region');scroll.setAttribute('aria-label','Tabela de '+no.id);
+  const table=el('table'), head=el('thead'), tr=el('tr'), body=el('tbody');
+  for(const c of colunas){const th=el('th',c);th.scope='col';tr.append(th);}if(acoes){const th=el('th','Ações');th.scope='col';tr.append(th);}head.append(tr);
+  for(const [k,linha] of linhas.entries()){const row=el('tr');for(const c of linha)row.append(el('td',c));if(acoes){const td=el('td');td.append(acoes(k));row.append(td);}body.append(row);}
+  table.append(head,body);scroll.append(table);no.append(scroll);
+}
+function linha(no,nome,estado,detalhes) {
+  const row=el('div',undefined,'linha linha-item'), top=el('div',undefined,'linha-topo');
+  top.append(el('span',nome,'nome-item'));if(estado)top.append(el('span',estado,'estado-texto '+(classes[estado]||classes['sem dado'])));
+  row.append(top);for(const d of detalhes)row.append(el('p',d,'detalhe'));no.append(row);
+}
+function grupos(no,grupos) {
+  if(!grupos.length)return;
+  for(const g of grupos){const detalhes=[dinheiro(g.total)];if(g.sem_custo)detalhes.push(g.sem_custo+' registro(s) sem custo informado');linha(no,g.nome,null,detalhes);}
+}
+
+const CAMPOS_FORM={manutencao:['data','km','item','custo','oficina'],troca:['item','intervalo','ultima','proxima'],pendencia:['item']};
+function editar(acao,indice,valores){
+  const f=document.querySelector('#editar form[data-acao="'+acao+'"]');if(!f)return;
+  $('editar').open=true;
+  for(const k of CAMPOS_FORM[acao]){const i=f.elements[k];if(i&&i.type==='checkbox')i.checked=!!valores[k];else if(i){const v=valores[k];i.value=v==null||v==='sem dado'?'':String(v);}}
+  f.elements.indice.value=String(indice);f.querySelector('button').textContent='Salvar alteração';f.scrollIntoView({block:'center'});
+  f.querySelector('input:not([type=hidden])')?.focus({preventScroll:true});
+}
+async function remover(secao,indice){
+  try{await api('/api/carro',{acao:'remover',secao,indice});await ler();}
+  catch{$('fonte-status').textContent='Não foi possível apagar o item. Tente de novo.';$('fonte-status').hidden=false;}
+}
+function botoes(acao,secao,indice,valores,nome){
+  const d=el('div',undefined,'acoes');
+  const e=el('button','Editar','btn-secondary');e.type='button';e.addEventListener('click',()=>editar(acao,indice,valores));
+  const x=el('button','Apagar','btn-secondary');x.type='button';x.addEventListener('click',()=>{if(x.dataset.ok!=='1'){x.dataset.ok='1';x.textContent='Confirmar?';setTimeout(()=>{x.dataset.ok='';x.textContent='Apagar';},4000);return;}remover(secao,indice);});
+  d.append(e,x);return d;
+}
+function renderizar(j) {
+  $('vazio').hidden=false;$('conteudo').hidden=true;
+  if(j.vazio){$('vazio').textContent='Nenhum dado do veículo. Abra “Atualizar dados do veículo” para começar.';return;}
+  for(const id of ['identidade','componentes','prazos','trocas','manutencoes','pendencias','por-item'])$(id).replaceChildren();
+  const c=j.campos;
+  for(const [rotulo,v] of [['Placa',c.placa],['Km atual',c.km_atual==='sem dado'?'sem dado':sd(c.km_atual)+' km'],['Km atualizado em',dataCivil(c.km_atualizado_em)]]){const d=el('div',undefined,'dado');d.append(el('dt',rotulo),el('dd',v));$('identidade').append(d);}
+  for(const [id,nome] of Object.entries(componentes)) {
+    const estado=j.componentes[id]||'sem dado';
+    document.querySelectorAll('[data-comp="'+id+'"]').forEach(ponto=>{
+      ponto.setAttribute('class','ponto '+(classes[estado]||classes['sem dado']));ponto.querySelector('title').textContent=nome+': '+estado;ponto.setAttribute('aria-label',nome+': '+estado);
+    });
+    const li=el('li',undefined,'componente '+(classes[estado]||classes['sem dado']));li.append(el('span',undefined,'bolinha'),el('span',nome+': '+estado));$('componentes').append(li);
+  }
+  for(const v of j.vencimentos){const detalhes=['Prazo: '+dataCivil(v.data),'Dias restantes: '+saldo(v.dias_restantes,'dias')];if(v.tipo==='seguro')detalhes.push('Seguradora: '+sd(c.seguro_seguradora));if(v.tipo==='revisao')detalhes.push('Próximo km: '+sd(c.revisao_prox_km),'Km restantes: '+saldo(v.km_restantes,'km'));linha($('prazos'),v.nome,v.estado,detalhes);}
+  $('total').textContent=dinheiro(j.custos.total);$('sem-custo').textContent=(j.custos.desde==='sem dado'?'Soma de todo o histórico':'Desde '+dataCivil(j.custos.desde))+(j.custos.sem_custo?' · '+j.custos.sem_custo+' registro(s) sem custo informado':'');
+  grupos($('por-item'),j.custos.por_item);
+  if(!j.trocas.length)vazio($('trocas'));
+  for(const t of j.trocas){linha($('trocas'),t.item,t.estado,['A cada: '+sd(t.intervalo),'Última vez: '+sd(t.ultima)+' · Próxima: '+sd(t.proxima),falta(t)]);$('trocas').lastChild.append(botoes('troca','Próximas trocas',t.i,t,t.item));}
+  tabela($('manutencoes'),['Data','Km','Item','Custo','Oficina'],j.manutencoes.map(m=>[dataCivil(m.data),m.km,m.item,dinheiro(m.custo),m.oficina]),k=>{const m=j.manutencoes[k];return botoes('manutencao','Manutenções',m.i,{...m,custo:m.custo==='sem dado'?'':String(m.custo).replace('.',',')},m.item);});
+  const p=j.pendencias;
+  if(p.itens.length){
+    const ul=el('ul',undefined,'pendencias-lista lista-agrupada');
+    for(const it of p.itens){
+      const li=el('li',undefined,'linha'),nome=el(it.lista?'label':'div',undefined,'pendencia-nome');
+      if(it.lista){
+        const c=document.createElement('input');c.type='checkbox';c.checked=it.feita;c.setAttribute('aria-label','Feita: '+it.texto);
+        c.addEventListener('change',async()=>{
+          try{await api('/api/carro',{acao:'pendencia_feita',indice:it.i,feita:c.checked});await ler();}
+          catch{c.checked=!c.checked;$('fonte-status').textContent='Não foi possível salvar a pendência. Tente de novo.';$('fonte-status').hidden=false;}
+        });nome.append(c);
+      }
+      nome.append(el('span',it.texto,it.feita?'feita':''));li.append(nome,botoes('pendencia','Pendências',it.i,{item:it.texto},it.texto));ul.append(li);
+    }
+    $('pendencias').append(ul);
+  }
+  else vazio($('pendencias'));
+  preencher(c);
+  $('vazio').hidden=true;$('conteudo').hidden=false;
+}
+async function api(url,corpo) {
+  const r=await fetch(url,{cache:'no-store',signal:AbortSignal.timeout(10000),...(corpo===undefined?{}:{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(corpo)})});
+  let j;try{j=await r.json();}catch{throw new Error('Resposta indisponível. Atualize o carro.');}
+  if(!r.ok)throw new Error(j.error || 'Jarvis indisponível.');return j;
+}
+async function ler() {
+  renderizar(await api('/dados/carro'));
+  $('fonte-status').hidden=true;$('conexao').textContent='Sincronizado';
+  $('ultima').textContent='Atualizado às '+hm()+' · Brasília';
+}
+async function atualizar() {
+  if(ocupado)return;ocupado=true;$('atualizar').disabled=true;
+  $('vazio').textContent='Carregando…';$('vazio').hidden=false;$('conteudo').setAttribute('aria-busy','true');
+  try{await ler();}
+  catch{$('conexao').textContent='Sem atualização';$('fonte-status').textContent='Não foi possível ler o carro. Tente de novo.';$('fonte-status').hidden=false;if($('conteudo').hidden)$('vazio').textContent='Dados indisponíveis. Escolha Atualizar para tentar de novo.';}
+  finally{ocupado=false;$('atualizar').disabled=false;$('conteudo').setAttribute('aria-busy','false');if(!$('conteudo').hidden)$('vazio').hidden=true;}
+}
+function relogio() {
+  $('hora').textContent=hm();$('data').textContent=new Date().toLocaleDateString('pt-BR',{timeZone:TZ,weekday:'long',day:'numeric',month:'long'})+' · Brasília';
+}
+
+function preencher(c){const f=$('f-dados');for(const i of f.elements){if(i.name&&c[i.name]!==undefined)i.value=c[i.name]==='sem dado'?'':c[i.name];}}
+document.querySelectorAll('#editar form').forEach(form=>form.addEventListener('submit',async e=>{
+  e.preventDefault();const msg=form.querySelector('.msg'),btn=form.querySelector('button');
+  const corpo={acao:form.dataset.acao};
+  for(const i of form.elements){if(!i.name)continue;if(i.name==='indice'){if(i.value!=='')corpo.indice=Number(i.value);continue;}corpo[i.name]=i.type==='checkbox'?i.checked:i.type==='number'&&i.value!==''?Number(i.value):i.value;}
+  if(corpo.acao==='dados'){for(const k of ['revisao_prox_km'])if(typeof corpo[k]==='number')corpo[k]=String(corpo[k]);}
+  if(corpo.acao==='manutencao'&&typeof corpo.custo==='string')corpo.custo=corpo.custo.replace(/\./g,'').replace(',','.');
+  btn.disabled=true;msg.className='msg';msg.textContent='Salvando…';
+  try{await api('/api/carro',corpo);msg.className='msg ok';msg.textContent='Salvo.';if(corpo.acao!=='dados')form.reset();await ler();}
+  catch{msg.className='msg erro';msg.textContent='Não foi possível salvar os dados. Tente de novo.';}
+  finally{btn.disabled=false;}
+}));
+$('atualizar').addEventListener('click',atualizar);
+relogio();setInterval(relogio,1000);atualizar();
+</script>
+</body>
+</html>

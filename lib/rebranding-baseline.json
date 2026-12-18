@@ -1,0 +1,74 @@
+{
+  "app/layout.tsx": {
+    "hex": 2,
+    "bgInkBotao": 0,
+    "fontMono": 0,
+    "textoPequeno": 0,
+    "roundedBorder": 0,
+    "btnPrimary": 0
+  },
+  "app/manifest.ts": {
+    "hex": 2,
+    "bgInkBotao": 0,
+    "fontMono": 0,
+    "textoPequeno": 0,
+    "roundedBorder": 0,
+    "btnPrimary": 0
+  },
+  "app/pin/route.ts": {
+    "hex": 16,
+    "bgInkBotao": 0,
+    "fontMono": 0,
+    "textoPequeno": 0,
+    "roundedBorder": 0,
+    "btnPrimary": 0
+  },
+  "components/IaGraficos.tsx": {
+    "hex": 0,
+    "bgInkBotao": 0,
+    "fontMono": 0,
+    "textoPequeno": 0,
+    "roundedBorder": 1,
+    "btnPrimary": 0
+  },
+  "components/Music.tsx": {
+    "hex": 0,
+    "bgInkBotao": 0,
+    "fontMono": 0,
+    "textoPequeno": 0,
+    "roundedBorder": 2,
+    "btnPrimary": 0
+  },
+  "components/Nav.tsx": {
+    "hex": 0,
+    "bgInkBotao": 0,
+    "fontMono": 0,
+    "textoPequeno": 0,
+    "roundedBorder": 1,
+    "btnPrimary": 0
+  },
+  "components/TerminalFlow.tsx": {
+    "hex": 0,
+    "bgInkBotao": 0,
+    "fontMono": 1,
+    "textoPequeno": 0,
+    "roundedBorder": 0,
+    "btnPrimary": 0
+  },
+  "components/Trabalho.tsx": {
+    "hex": 0,
+    "bgInkBotao": 0,
+    "fontMono": 1,
+    "textoPequeno": 0,
+    "roundedBorder": 0,
+    "btnPrimary": 0
+  },
+  "components/ui.tsx": {
+    "hex": 0,
+    "bgInkBotao": 0,
+    "fontMono": 0,
+    "textoPequeno": 0,
+    "roundedBorder": 1,
+    "btnPrimary": 0
+  }
+}
