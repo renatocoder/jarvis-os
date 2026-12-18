@@ -1,8 +1,22 @@
-# Jarvis OS
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/hero-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/hero-light.svg">
+  <img alt="Jarvis OS" src="./assets/hero-dark.svg" width="100%">
+</picture>
 
-Assistente pessoal **local-first** construído com **Next.js 16, TypeScript, SQLite nativo (`node:sqlite`) e Python**, utilizando um cofre Markdown (Obsidian) como base de dados local legível e modelos locais via **Ollama**.
+<br>
 
-Todos os dados sensíveis (extratos, rotina, saúde, notas e áudio de voz) permanecem em `127.0.0.1` (ou rede privada Tailscale com autenticação por PIN assinado via HMAC).
+Assistente pessoal **local-first** que utiliza um cofre Markdown (Obsidian) e **SQLite nativo** como base de dados local legível, integrando modelos locais via **Ollama**, daemon de voz offline e orquestração de agentes autônomos isolados em sandbox Linux (`bubblewrap`).
+
+Todos os dados permanecem em `127.0.0.1` (ou rede privada Tailscale com autenticação por PIN assinado via HMAC-SHA256).
+
+## Visão Geral da Arquitetura
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/arch-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/arch-light.svg">
+  <img alt="Arquitetura do Jarvis OS" src="./assets/arch-dark.svg" width="100%">
+</picture>
 
 ## Arquitetura e módulos
 

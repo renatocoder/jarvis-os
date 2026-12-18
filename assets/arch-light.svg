@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 258" width="880" height="258" role="img" aria-label="Arquitetura de fluxos">
+  <defs>
+    <linearGradient id="pbg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#F8FAFC"/>
+    </linearGradient>
+  </defs>
+  <rect x="1" y="1" width="878" height="256" rx="16" fill="url(#pbg)" stroke="#E2E8F0" stroke-width="1"/>
+  <circle cx="38" cy="30" r="3.5" fill="#0A84FF"/>
+<text x="50" y="34" fill="#0F172A" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="11" font-weight="600" letter-spacing="1.1">CAMADA DE DADOS &amp; ASSISTENTE LOCAL (127.0.0.1 / TAILSCALE)</text>
+
+  <g transform="translate(32, 46)">
+    <rect x="0" y="0" width="152" height="64" rx="10" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1"/>
+    <rect x="0" y="0" width="3" height="64" rx="1.5" fill="#0A84FF" opacity="0.85"/>
+    <text x="13" y="25" fill="#0A84FF" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10.5" font-weight="600">01 · FONTE LOCAL</text>
+    <text x="13" y="45" fill="#0F172A" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="500">Cofre Markdown</text>
+  </g>
+<line x1="186" y1="78" x2="195" y2="78" stroke="#64748B" stroke-width="1.4"/><polyline points="192,75 195,78 192,81" fill="none" stroke="#64748B" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <g transform="translate(198, 46)">
+    <rect x="0" y="0" width="152" height="64" rx="10" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1"/>
+    <rect x="0" y="0" width="3" height="64" rx="1.5" fill="#0A84FF" opacity="0.85"/>
+    <text x="13" y="25" fill="#0A84FF" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10.5" font-weight="600">02 · RELACIONAL</text>
+    <text x="13" y="45" fill="#0F172A" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="500">SQLite (Open Finance)</text>
+  </g>
+<line x1="352" y1="78" x2="361" y2="78" stroke="#64748B" stroke-width="1.4"/><polyline points="358,75 361,78 358,81" fill="none" stroke="#64748B" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <g transform="translate(364, 46)">
+    <rect x="0" y="0" width="152" height="64" rx="10" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1"/>
+    <rect x="0" y="0" width="3" height="64" rx="1.5" fill="#0A84FF" opacity="0.85"/>
+    <text x="13" y="25" fill="#0A84FF" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10.5" font-weight="600">03 · ROTINA</text>
+    <text x="13" y="45" fill="#0F172A" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="500">Motor Determinístico</text>
+  </g>
+<line x1="518" y1="78" x2="527" y2="78" stroke="#64748B" stroke-width="1.4"/><polyline points="524,75 527,78 524,81" fill="none" stroke="#64748B" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <g transform="translate(530, 46)">
+    <rect x="0" y="0" width="152" height="64" rx="10" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1"/>
+    <rect x="0" y="0" width="3" height="64" rx="1.5" fill="#0A84FF" opacity="0.85"/>
+    <text x="13" y="25" fill="#0A84FF" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10.5" font-weight="600">04 · INFERÊNCIA</text>
+    <text x="13" y="45" fill="#0F172A" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="500">Ollama (Qwen Local)</text>
+  </g>
+<line x1="684" y1="78" x2="693" y2="78" stroke="#64748B" stroke-width="1.4"/><polyline points="690,75 693,78 690,81" fill="none" stroke="#64748B" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <g transform="translate(696, 46)">
+    <rect x="0" y="0" width="152" height="64" rx="10" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1"/>
+    <rect x="0" y="0" width="3" height="64" rx="1.5" fill="#0A84FF" opacity="0.85"/>
+    <text x="13" y="25" fill="#0A84FF" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10.5" font-weight="600">05 · VOZ OFFLINE</text>
+    <text x="13" y="45" fill="#0F172A" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="500">Whisper GPU + Piper</text>
+  </g>
+  <line x1="32" y1="132" x2="848" y2="132" stroke="#E2E8F0" stroke-width="1"/>
+  <circle cx="38" cy="154" r="3.5" fill="#0284C7"/>
+<text x="50" y="158" fill="#0F172A" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="11" font-weight="600" letter-spacing="1.1">FLOW · ORQUESTRADOR DE AGENTES AUTÔNOMOS EM SANDBOX</text>
+
+  <g transform="translate(32, 170)">
+    <rect x="0" y="0" width="152" height="64" rx="10" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1"/>
+    <rect x="0" y="0" width="3" height="64" rx="1.5" fill="#0284C7" opacity="0.85"/>
+    <text x="13" y="25" fill="#0284C7" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10.5" font-weight="600">01 · FILA &amp; COTA</text>
+    <text x="13" y="45" fill="#0F172A" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="500">Roteamento Multi-IA</text>
+  </g>
+<line x1="186" y1="202" x2="195" y2="202" stroke="#64748B" stroke-width="1.4"/><polyline points="192,199 195,202 192,205" fill="none" stroke="#64748B" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <g transform="translate(198, 170)">
+    <rect x="0" y="0" width="152" height="64" rx="10" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1"/>
+    <rect x="0" y="0" width="3" height="64" rx="1.5" fill="#0284C7" opacity="0.85"/>
+    <text x="13" y="25" fill="#0284C7" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10.5" font-weight="600">02 · ISOLAMENTO</text>
+    <text x="13" y="45" fill="#0F172A" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="500">Git Worktree Limpa</text>
+  </g>
+<line x1="352" y1="202" x2="361" y2="202" stroke="#64748B" stroke-width="1.4"/><polyline points="358,199 361,202 358,205" fill="none" stroke="#64748B" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <g transform="translate(364, 170)">
+    <rect x="0" y="0" width="152" height="64" rx="10" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1"/>
+    <rect x="0" y="0" width="3" height="64" rx="1.5" fill="#0284C7" opacity="0.85"/>
+    <text x="13" y="25" fill="#0284C7" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10.5" font-weight="600">03 · JAULA LINUX</text>
+    <text x="13" y="45" fill="#0F172A" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="500">Bubblewrap (bwrap)</text>
+  </g>
+<line x1="518" y1="202" x2="527" y2="202" stroke="#64748B" stroke-width="1.4"/><polyline points="524,199 527,202 524,205" fill="none" stroke="#64748B" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <g transform="translate(530, 170)">
+    <rect x="0" y="0" width="152" height="64" rx="10" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1"/>
+    <rect x="0" y="0" width="3" height="64" rx="1.5" fill="#0284C7" opacity="0.85"/>
+    <text x="13" y="25" fill="#0284C7" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10.5" font-weight="600">04 · GATE</text>
+    <text x="13" y="45" fill="#0F172A" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="500">Tipos, Lint &amp; Testes</text>
+  </g>
+<line x1="684" y1="202" x2="693" y2="202" stroke="#64748B" stroke-width="1.4"/><polyline points="690,199 693,202 690,205" fill="none" stroke="#64748B" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <g transform="translate(696, 170)">
+    <rect x="0" y="0" width="152" height="64" rx="10" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1"/>
+    <rect x="0" y="0" width="3" height="64" rx="1.5" fill="#0284C7" opacity="0.85"/>
+    <text x="13" y="25" fill="#0284C7" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10.5" font-weight="600">05 · REVISÃO</text>
+    <text x="13" y="45" fill="#0F172A" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="500">Aprovação Cruzada</text>
+  </g>
+</svg>

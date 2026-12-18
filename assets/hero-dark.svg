@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 208" width="880" height="208" role="img" aria-label="Jarvis OS">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0B0F17"/>
+      <stop offset="100%" stop-color="#111827"/>
+    </linearGradient>
+    <linearGradient id="topline" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0A84FF" stop-opacity="0.95"/>
+      <stop offset="45%" stop-color="#38BDF8" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#38BDF8" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="88%" cy="12%" r="55%">
+      <stop offset="0%" stop-color="#0A84FF" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#0A84FF" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect x="1" y="1" width="878" height="206" rx="16" fill="url(#bg)" stroke="#1E293B" stroke-width="1"/>
+  <rect x="1" y="1" width="878" height="206" rx="16" fill="url(#glow)"/>
+  <rect x="24" y="1" width="420" height="2" rx="1" fill="url(#topline)"/>
+
+  <text x="36" y="46" fill="#38BDF8" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="11" font-weight="600" letter-spacing="1.4">LOCAL-FIRST PERSONAL OS  ·  SQLITE &amp; OBSIDIAN  ·  LINUX AGENT SANDBOX</text>
+  <text x="36" y="88" fill="#F8FAFC" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, Helvetica, Arial, sans-serif" font-size="31" font-weight="700" letter-spacing="-0.5">Jarvis OS</text>
+  <text x="36" y="120" fill="#94A3B8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, Helvetica, Arial, sans-serif" font-size="14.5" font-weight="400">Assistente pessoal local-first com banco SQLite, inferência via Ollama, voz offline e agentes em sandbox.</text>
+  
+    <g transform="translate(36, 148)">
+      <rect x="0" y="0" width="205" height="32" rx="8" fill="#131C2B" stroke="#22314A" stroke-width="1"/>
+      <circle cx="15" cy="16" r="3.5" fill="#0A84FF"/>
+      <text x="27" y="20" fill="#F8FAFC" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="500">SQLite + Cofre Markdown</text>
+    </g>
+    <g transform="translate(253, 148)">
+      <rect x="0" y="0" width="213" height="32" rx="8" fill="#131C2B" stroke="#22314A" stroke-width="1"/>
+      <circle cx="15" cy="16" r="3.5" fill="#38BDF8"/>
+      <text x="27" y="20" fill="#F8FAFC" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="500">Ollama GPU + Voz Offline</text>
+    </g>
+    <g transform="translate(478, 148)">
+      <rect x="0" y="0" width="184" height="32" rx="8" fill="#131C2B" stroke="#22314A" stroke-width="1"/>
+      <circle cx="15" cy="16" r="3.5" fill="#64748B"/>
+      <text x="27" y="20" fill="#F8FAFC" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="500">Bubblewrap + systemd</text>
+    </g>
+</svg>
